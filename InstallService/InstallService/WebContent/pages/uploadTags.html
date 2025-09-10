@@ -1,0 +1,91 @@
+<div style="width:100%;border: 0px;padding:0px" class="container">
+<div style="width:100%;" class="row">
+	<table>
+	<tr>
+		<td width="52%">
+			<div class="col-sm-6" style="width: 100%;padding-left: 20px;" align="left">
+				<div style="width:100%">
+					<label class="headings" id="createProjectHeading">Tag Uploads</label>
+				</div>
+			</div>
+		</td>
+
+	</tr>
+	</table>
+	</div>
+	</div>
+
+	<div class="row" style="width:99%;padding:0px;border:0px;margin-left:0%;" align="center">
+	<div id="dataSourceTabs">
+		<!-- <ul id="defaultUl" style="border-bottom: 1px solid #CCCCCC;width:100%;padding-left:0px">
+			<li id="designerTabId" class="defaultLi"><a href="#designerTab" style="padding-left:15px;padding-right:15px;">Stores</a></li>
+			<li id="developerTabId" class="defaultLi"><a href="#developerTab" >Assigned Stores</a></li>
+		</ul> -->
+	
+								<!--Interactive Traits Search  -->
+								
+					
+				<div style="width:100%;padding:0px;height: 20px" class="row"></div>
+				<!--Upload Stores Side Heading  -->
+					<div style="width:100%;padding:0px;" class="row">
+						<div class="col-sm-6" style="width: 22%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="60px">
+									<td class="headings" align="center">
+										Upload Selection:
+									</td>
+								</tr>
+							</table>
+						</div>
+						<div class="col-sm-6" style="width: 78%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="40px">
+									<td width="100%">
+										<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<!--Upload stores Excel  -->
+					<div style="width:100%;padding:0px;" class="row">
+						<div class="col-sm-6" style="width: 10%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="40px">
+									<td class="headings" align="center">
+										<img src="../images/home/export_img.png" height="29px" width="29px">
+									</td>
+								</tr>
+							</table>
+						</div>
+						<div class="col-sm-6" style="width: 90%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="40px">
+									<td width="100%">
+										<form>
+										 <input type="file" style="display:none" id="uploadTagExcel" onchange="document.getElementById('fileName').value = this.value; "> 	
+											<input type="text" id="fileName" class="textBox">
+											<input type="button" value="Browse" class="btn" onclick="document.getElementById('uploadTagExcel').click();" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+											<input type="button" value="Upload" class="btn" onclick="onUploadExcelTag()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+											<input type="hidden" id="tagType" />
+											<a onclick="onDownloadExcelTagTemplate()" style="font-weight: bold;margin-left: 10px;text-decoration: underline;cursor:pointer;">Download Template</a>
+										</form>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				
+				
+				
+				
+		
+			
+					
+		
+			
+				</div>
+			</div>
+		
+	
+

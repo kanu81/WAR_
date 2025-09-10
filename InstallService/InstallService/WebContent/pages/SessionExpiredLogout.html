@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>ESCloudWeb</title>
+<link rel="icon" type="image/ico" href="../images/surfbi-icon.ico"/>
+<link rel="stylesheet" type="text/css" href="../css/login.css" />
+<link rel="shortcut icon" href="../images/surfbi-icon.ico" />
+<script type="text/javascript">
+	function onLoad() {
+		window.history.forward(-1);
+		var licenseMessage = getUrlVar("licenseMessage");
+		var error = getUrlVar("error");
+		var forgotPasswordMsg = getUrlVar("forgotPasswordMsg");
+
+		var email = getUrlVar("email");
+		if (error != null && error != "") {
+			error = error.split('+').join(' ');
+			document.getElementById('passwordUpdated').innerHTML = error;
+			document.getElementById('passwordUpdated').setAttribute("class",
+					"err_msg");
+		} else if (forgotPasswordMsg != null && forgotPasswordMsg != "") {
+			forgotPasswordMsg = decodeURIComponent(forgotPasswordMsg);
+			forgotPasswordMsg = forgotPasswordMsg.split('+').join(' ');
+			document.getElementById('passwordUpdated').innerHTML = forgotPasswordMsg;
+			document.getElementById('passwordUpdated').setAttribute("class",
+					"forgotPassword");
+		} else if (licenseMessage != null && licenseMessage != "") {
+			document.getElementById('passwordUpdated').innerHTML = decodeURIComponent(licenseMessage);
+			document.getElementById('passwordUpdated').setAttribute("class",
+					"err_msg");
+		} else {
+			document.getElementById('passwordUpdated').innerHTML = '';
+			document.getElementById('passwordUpdated').setAttribute("class",
+					"forgotPassword");
+		}
+
+		if (email != null) {
+			email = decodeURIComponent(email);
+			document.getElementById('username').value = email;
+		} else {
+			document.getElementById('username').value = '';
+		}
+
+	}
+	function onReset() {
+		document.getElementById('passwordUpdated').innerHTML = '';
+		//document.getElementById('passwordUpdated').innerHTML = '';
+	}
+
+	function getUrlVar(key) {
+		var result = new RegExp(key + "=([^&]*)", "i")
+				.exec(window.location.search);
+		return result && result[1] || "";
+	}
+</script>
+<style>
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #e4e7ea;
+}
+
+.container {
+	width: 100%;
+	background-color: #e4e7ea;
+}
+
+.btnLogin {
+	background: url("../images/login/btn_login.jpg") no-repeat scroll 0 0 transparent;
+	height: 39px;
+	width: 251px;
+	border: 0px;
+}
+</style>
+</head>
+<body onload="onLoad();">
+	
+<body>
+	<form id="loginForm" action="../LoginServlet" method="post">
+		<div class="container">
+			<table
+				style="width: 70%; margin-left: 15%; margin-right: 15%; margin-top: 102px; margin-bottom: -20px; margin-right: -5px;">
+				<tr>
+					<td align="right">&nbsp;</td>
+
+				</tr>
+			</table>
+			<table
+				style="width: 70%; margin-left: 15%; margin-right: 15%; background-color: #fff; box-shadow: 0px 0px 10px #000; padding: 40px;">
+				<tr>
+					<td><img src="../images/login/Img_logo.png" /></td>
+					<td style="padding: 20px;">
+						<table
+							style="width: 100%; height: 300px; box-shadow: 0px 0px 10px #000; padding: 10px;">
+							<tr>
+								<td colspan="2"><label style="font-family: arial;font-size: 18px;font-weight: bold;">Your session has expired.<br /> Please <a href="../pages/login.html">Click Here</a> to relogin. </label></td>
+							</tr>
+							
+						</table>
+					</td>
+				</tr>
+			</table>
+
+		</div>
+	</form>
+</body>
+
+</html>

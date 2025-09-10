@@ -1,0 +1,453 @@
+<link href="../css/custom.css" rel="stylesheet" />
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	<div style="width:100%;display:none;" class="row">
+		<div class="col-sm-6" style="width: 75%;padding-left: 20px;" align="left" >
+			<div style="width:100%">
+				<label class="headings" id="createProjectHeading">Create Survey</label>
+			</div>
+		</div>
+		<div class="col-sm-6" style="width: 25%;" align="right" id="copyBtn">
+			<div style="width:100%" class="cursor">
+				<img alt="Copy From Projects" src="../images/home/copyfrom_project_new.jpg" height="42px" width="227px;" style="border:  1px solid #CCCCCC">
+			 </div>
+		</div>
+	</div>
+	<div style="width:101%" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width:100%;border-bottom:1px solid #CCCCCC" ></div>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 100%;" align="right">
+			<div style="width:100%">
+				<label class="mandatory">(*) Fields Required</label>
+			</div>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 20%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greenText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greenText" style="width:134px; border-bottom: 4px dotted #CCCCCC;text-decoration: none;">BASIC INFO</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greenCircle" style="width:100%;">1</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 26%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greyText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greyText" style="width: 184px; border-bottom: 4px dotted #CCCCCC;text-decoration: none;">MISCELLANEOUS DATA</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greyCircle" style="width:100%;">2</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 23%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greyText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greyText" style="width: 191px; border-bottom: 4px dotted #CCCCCC;text-decoration: none;">SHIPPING ADDRESS</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greyCircle" style="width:100%;">3</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="right"  class="subHeading1"  id="createProjectSubHeading">
+						Personal Information
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 65%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="right">
+						<a  onclick="peopleList()" id="step1Cancel">Cancel</a>
+					</td>
+					<td align="right" width="50%">
+						<input type="button" value="Next" class="btn" onclick="createPeople2(0)" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 50px;">*</label> Employee  Title 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select id="empTitle" style="width:400px" multiple="multiple"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 50px;">*</label> Employee Category 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select id="empCategory" style="width:400px" multiple="multiple"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 98px;">*</label> First Name 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="firstname" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 98px;">*</label> Last Name 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="lastname" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 98px;">*</label> Employee# 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="employee" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						Birthday 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="50%">
+						<select style="width:160px;" id="dayList" multiple="multiple"></select>
+					</td>
+					<td width="50%">
+						<select style="width:160px;" id="monthList" multiple="multiple"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div class="col-sm-6" style="width: 19%;padding:0px;" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="nonmandatory"></label> Role
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select style="width:320px;" id="role"  multiple="multiple"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 22%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 11px">
+						<label class="mandatory" style="width: 50px;">*</label> Default Authentication
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 10%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="radio" id ="authY" name="auth" value="Yes" onclick = "authMethod()" >Yes
+						&nbsp;&nbsp;
+						<input type="radio" id = "authN" name="auth" value="No" onclick = "authMethod()">No
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+		<div id = "pwd" style="width:100%;padding:0px;display: none;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 98px;">*</label> Password 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="password" class="textBox" id="password"  onmouseover="this.type='text'" onmouseout = "this.type='password'"
+						style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+		
+		<div class="col-sm-6" style="width: 80%;padding-left:202px;" align="left" id ="subtemplates">
+			
+		</div>
+		<div id="src" style="width:100%;padding:0px;display:none" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 98px;">*</label> Source 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select style="width:320px;" id="source" multiple="multiple"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+		
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 98px;">*</label> Email 
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="email" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 98px;">*</label> SSO ID 
+					</td>
+				</tr>         
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="ssoid" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	<div style="width:100%;padding:0px;" class="row">
+	<div class="col-sm-6" style="width: 20%;padding:0px;" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="nonmandatory"></label> Territory
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select style="width:320px;" id="territory" multiple="multiple"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>	
+		<div style="width:100%;padding:0px;" class="row" >
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" width="100%" align="right" style="padding-right: 4px">
+						<label class="mandatory">*</label> Start Date
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 10%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="wbDatePicker" readonly id="startDate" style="width: 120px;background-color: white" >
+					</td>
+				</tr>
+			</table>
+		</div>
+		</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" width="100%" align="right" style="padding-right: 4px">
+						<label class="mandatory"></label> End Date
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 10%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="wbDatePicker" readonly id="endDate" style="width: 120px;background-color: white" >
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="left">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="nonmandatory"></label> Reason for Termination
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="left">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select style="width:119px;" id="reasonfortermination"  multiple="multiple">
+						<!-- 	<option value="Select" id="-11">Select</option> -->
+							<option value="Voluntary" id="Voluntary">Voluntary</option>
+							<option value="Non Voluntary" id="Non Voluntary">Non Voluntary</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+	</div>
+	<div style="width:100%;padding:0px;height: 100px" class="row">
+		<input type="text" class="textBox" id="comments" style="display: none">
+	</div>
+</div>

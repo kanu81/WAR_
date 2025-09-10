@@ -1,0 +1,173 @@
+<link href="../css/custom.css" rel="stylesheet" />
+<div style="width: 100%; border: 0px; padding: 0px" class="container">
+ 
+	<div style="width: 101%; display: none" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width: 100%; border-bottom: 1px solid #CCCCCC"></div>
+		</div>
+	</div>
+	<div style="width: 100%" class="row">
+		<div class="col-sm-6" style="width: 100%;" align="right">
+			<div style="width: 100%">
+				<label class="mandatory">(*) Fields Required</label>
+			</div>
+		</div>
+	</div>
+	<div>
+		<label id = "createModel" class="headings"></label>
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading" id="createModelSubHeading"></td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 65%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width: 100%; color: grey; height: 1px;">
+							<hr style="color: grey">
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td align="right" style="padding-right: 5px;"><a onclick="modelListLoad();"
+						id="step1Cancel">Cancel</a></td>
+					<td align="right" width="50%"><input  type="button"
+						value="Save" class="btn" onclick="onSaveModel()"
+						style="height: 32px; padding-bottom: 10px; padding-top: 3px;">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="mandatory">*</label>
+						Model Name :</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text" class="textBox"
+						id="mName" style="width: 400px"></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="mandatory">*</label>
+						Platform :</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><select style="width: 400px;"
+						id="platList" multiple="multiple"></select></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="nonmandatory">*</label>
+						Creation Date :</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input id="cDate" type='text' class='wbDatePicker' readonly style='width: 154px;background-color: white'  >
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+		<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="mandatory">*</label>
+						Is Editable :</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					 <td width="62%">
+                            <input type="checkbox" id="interactiveEditable" style="background-color: white;">
+                        </td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading">Merchant Model Mapping</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width: 100%; color: grey; height: 1px;">
+							<hr style="color: grey">
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+	</div>
+	<div style="width: 100%; padding: 26px;" class="row">
+	<table border="0" cellpadding="3" cellspacing="0" style="margin-left: 200px;">
+    <tr>
+        <td><label>Merchants</label><br>
+            <select id="selectBoxMerchant"  size="9" MULTIPLE style="width: 245px; height: 200px;border-radius: 5px;border: #a9adb0 solid 1px;">
+            
+            </select>
+        </td>
+        <td align="center" valign="middle">
+            <input  title="Add" type="button" value=" >>" class="btn" onclick="SelectMoveRows(selectBoxMerchant,selectBoxAssigned)" style="height: 32px; padding-bottom: 10px; padding-top: 3px;"><br>
+            <br>
+            <input  title="Remove" type="button" value="<< " class="btn" onclick="SelectMoveRows(selectBoxAssigned,selectBoxMerchant)" style="height: 32px; padding-bottom: 10px; padding-top: 3px;margin: 5px;"><br>
+         </td>
+        <td>
+        <label>Assigned Merchants</label><br>
+            <select id="selectBoxAssigned"  size="9" MULTIPLE style="width: 245px; height: 200px;border-radius: 5px;border: #a9adb0 solid 1px;">
+             </select>
+        </td>
+    </tr>
+</table>
+</div>	
+	<div style="width: 100%; padding: 0px; height: 100px" class="row">
+		<input type="text" class="textBox" id="projectId"
+			style="display: none">
+	</div>
+</div>

@@ -1,0 +1,326 @@
+<link href="../css/custom.css" rel="stylesheet" />
+<div style="width: 100%; border: 0px; padding: 0px" class="container">
+ 
+	<div style="width: 101%; display: none" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width: 100%; border-bottom: 1px solid #CCCCCC"></div>
+		</div>
+	</div>
+	<div style="width: 100%" class="row">
+		<div class="col-sm-6" style="width: 100%;" align="right">
+			<div style="width: 100%">
+				<label class="mandatory">(*) Fields Required</label>
+			</div>
+		</div>
+	</div>
+	<div>
+		<label id = "createStore" class="headings"></label>
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading" id="createStoreSubHeading"></td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 65%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width: 100%; color: grey; height: 1px;">
+							<hr style="color: grey">
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td align="right" style="padding-right: 5px;"><a onclick="showStoreList();"
+						id="step1Cancel">Cancel</a></td>
+					<td align="right" width="50%"><input  type="button"
+						value="Next" class="btn" onclick="setAction()"
+						style="height: 32px; padding-bottom: 10px; padding-top: 3px;">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="mandatory">*</label>
+						Merchant Association:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><select style="width: 400px;"
+						id="merchantAssociation"></select></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="mandatory">*</label>
+						Store Number:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text" class="textBox numbersOnly"
+						id="storeNumber" style="width: 400px"></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading" width="100%"><label
+						class="mandatory">*</label> Store Name:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 10%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text" class="textBox" style="text-transform: uppercase;width: 400px"
+						id="storeName" ></td>
+				</tr>
+			</table>
+		</div>
+		
+		
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="nonmandatory">*</label>
+						Address 1:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text"
+						class="textBox" id="address" style="text-transform: uppercase;width: 400px"> </td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="nonmandatory">*</label>
+						Address 2:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text"
+						class="textBox" id="address2" style="text-transform: uppercase;width: 400px"
+						></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+		<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="mandatory">*</label>
+						City:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text" style="text-transform: uppercase;width: 400px"
+						class="textBox" id="city" ></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+		<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td id = "stateLabel" class="subHeading"></td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><select style="width: 400px;"
+						id="stateOrProv"></select></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+			<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td id = "zipLabel" class="subHeading"><label class="nonmandatory">*</label>
+						Zip Code:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text"
+						onkeypress="return isNumber(event)"   id="zipCode"
+						style="width: 400px"></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div id = "position">
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td id = "latitudeLabel" class="subHeading"><label class="nonmandatory">*</label>
+						Latitude:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text"
+						onkeypress="return onlyNumbersWithDot(event)"   id="latitude"
+						style="width: 400px"></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td id = "longitudeLabel" class="subHeading"><label class="nonmandatory">*</label>
+						Longitude:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text"
+						onkeypress="return onlyNumbersWithDot(event)"   id="longitude"
+						style="width: 400px"></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	</div>
+		
+	
+			<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="nonmandatory">*</label>
+						Phone:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text" 
+						class="textBox numbersOnly phone" id="phone"
+						style="width: 400px"></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+				<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="nonmandatory">*</label>
+						Store Rating:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><input type="text" 
+						class="textBox" id="storeRating"
+						style="width: 400px"></td>
+				</tr>
+			</table>
+		</div>
+	
+	
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading"><label class="mandatory">*</label>
+						Territory:</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td width="100%"><select style="width: 400px;"
+						id="territory"></select></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	    
+    <div style="width: 100%; padding: 0px;" class="row">
+        <div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+            <table style="width: 100%">
+                <tr height="50px">
+                    <td class="subHeading"><label class="mandatory">*</label>
+                        Store Type:</td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+            <table style="width: 100%">
+                <tr height="50px">
+                    <td width="100%"><select style="width: 400px;"
+                        id="storeTypeDropDown"></select></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+	
+	<div style="width: 100%; padding: 0px; height: 100px" class="row">
+		<input type="text" class="textBox" id="projectId"
+			style="display: none">
+	</div>
+</div>

@@ -1,0 +1,447 @@
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width:100%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">				
+					<td class="headings" width="100%" align="left" style="padding-left:15px;">
+						Product Hierarchy
+					</td>
+					</tr>
+			</table>
+		</div>		
+	</div>
+	
+	<div class="row" style="width:99%;padding:0px;border:0px;margin-left:0%;" align="center"></div>
+	<div id="dataSourceTabs">
+		<ul id="defaultUl" style="border-bottom: 1px solid #CCCCCC;width:100%;padding-left:0px">
+			<li id="designerTabId" class="defaultLi"><a href="#designerTab" style="padding-left:15px;padding-right:15px;border: 0px;">Products</a></li>
+			<li id="developerTabId" class="defaultLi"><a href="#developerTab" style="border: 0px;">Interactives</a></li>
+			<li id="promosTabId" class="defaultLi"><a href="#promosTab" style="border: 0px;">Promos</a></li>
+		</ul>
+		
+		<div id="designerTab" style="width:100%;border: 0px;padding-left:0px;padding-right:0px;" class="tabClear">
+			<div style="width:100%;border: 0px;padding:0px" class="container">
+					<!--Search for Stores  -->
+		
+			<div style="width:100%;border: 0px;">
+				<div class="row" style="width:100%" >
+						<div class="row" style="width:100%" align="left">
+			<div id="accordion" style="width:100%;border: 0px;">
+				 <div style="width:100%;border: 0px;" align="left">
+				 	<div class="header" style="width:13%;border: 0px;margin-left:46px; position: absolute;" onclick=" $('.content').slideToggle();">
+						<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Search for Products</span>
+					</div>
+    			</div> 
+    			<div class="searchDiv " style="width:100%;margin-left:30px;">
+					<div class="container content" style="width:100%;border: 0px;padding-left:30px;display:none;">
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="10px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Platform:
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="platformPd"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="10px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Type :
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="typePd"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="2px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Product:
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="productPd"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="2px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Title :
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="titlePd"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 100%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="40px">
+										<td class="subHeading" width="15%">
+											
+										</td>
+										<td class="subHeading" width="25%" align="right" style="padding-right: 47px">
+											<a onclick="onClearOnProductList()" >Clear</a>
+											<input type="button" value="Search" class="btn" onclick="loadProductList()" style="height: 30px;padding-bottom: 10px;padding-top:3px;"> 
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+						<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-right:10px">
+							<table class="table table-striped table-bordered table-hover display " id="table_id" style="width:100%" >
+								<thead id="thead" style="width:100%;height: 40px;" class="editableTableTh">
+									<tr>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh"  align="center">
+											Platform
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Type
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Product
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Title
+										</th>										
+									</tr>
+								</thead>
+								<tbody id="tableBody">
+									
+								</tbody>
+							</table>	
+						</div>
+					</div>
+				</div>
+			</div>
+			
+	</div>
+	<div id="developerTab" style="width:100%;border: 0px;padding-left:0px;padding-right:0px;" class="tabClear">
+				<div style="width:100%;border: 0px;padding:0px" class="container">
+					<!--Search for Stores  -->
+		
+			<div style="width:100%;border: 0px;">
+				<div class="row" style="width:100%" >
+											<div id="accordion" style="width:100%;border: 0px;">
+				 <div style="width:100%;border: 0px;" align="left">
+				 	<div class="header" style="width:15%;border: 0px;margin-left:30px; position: absolute;" onclick=" $('.content').slideToggle();">
+						<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Search for Interactives</span>
+					</div>
+    			</div> 
+    			<div class="searchDiv " style="width:100%;margin-left:14px">
+					<div class="container content" style="width:100%;border: 0px;padding-left:30px;display:none;">
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="10px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Platform:
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="platformIn"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="10px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Model :
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="modelIn"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="2px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Display Feature:
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="displayFeatureIn"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="2px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Title :
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="titleIn"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="2px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Part:
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="partIn"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="2px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="15%">
+											
+										</td>
+										<td class="subHeading" width="25%" align="right" style="padding-right: 47px">
+											<a onclick="onClearOnInteractiveList()" >Clear</a>
+											<input type="button" value="Search" class="btn" onclick="loadInteractiveList()" style="height: 30px;padding-bottom: 10px;padding-top:3px;"> 
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+						<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-left:10px;">
+							<table class="table table-striped table-bordered table-hover display " id="table_id_1" style="width:100%" >
+								<thead id="thead1" style="width:100%;height: 40px;" class="editableTableTh">
+									<tr>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh"  align="center">
+											Platform
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Model
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Display Feature
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Part
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Title
+										</th>										
+									</tr>
+								</thead>
+								<tbody id="tableBody1">
+									
+								</tbody>
+							</table>	
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="promosTab" style="width:100%;border: 0px;padding-left:0px;padding-right:0px;" class="tabClear">
+			<div style="width:100%;border: 0px;padding:0px" class="container">
+					<!--Search for Stores  -->
+		
+			<div style="width:100%;border: 0px;">
+				<div class="row" style="width:100%" >
+							<div id="accordion" style="width:100%;border: 0px;">
+				 <div style="width:100%;border: 0px;" align="left">
+				 	<div class="header" style="width:13%;border: 0px;margin-left:30px; position: absolute;" onclick=" $('.content').slideToggle();">
+						<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Search for Promos</span>
+					</div>
+    			</div> 
+    			<div class="searchDiv " style="width:100%;margin-left:14px">
+					<div class="container content" style="width:100%;border: 0px;padding-left:30px;display:none;">
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="10px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Platform:
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="platformPr"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="10px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Display Area :
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="displayAreaPr"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="2px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Promo:
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="promoPr"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="2px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr height="40px">
+										<td class="subHeading" width="20%">
+											Title :
+										</td>
+										<td class="subHeading" width="30%">
+											<select style="width:320px;" id="titlePr"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div style="width:100%;padding:0px;" class="row">
+							<div class="col-sm-6" style="width: 100%;padding:0px;" align="center">
+								<table style="width:100%">
+									<tr height="40px">
+										<td class="subHeading" width="15%">
+											
+										</td>
+										<td class="subHeading" width="25%" align="right" style="padding-right: 47px">
+											<a onclick="onClearOnPromoList()" >Clear</a>
+											<input type="button" value="Search" class="btn" onclick="loadPromosList()" style="height: 30px;padding-bottom: 10px;padding-top:3px;"> 
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-left:10px;">
+				<table class="table table-striped table-bordered table-hover display " id="table_id_2" style="width:100%" >
+					<thead id="thead2" style="width:100%;height: 40px;" class="editableTableTh">
+						<tr>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh"  align="center">
+								Platform
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+								Display Area
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+								Promo
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+									Title
+							</th>										
+						</tr>
+					</thead>
+					<tbody id="tableBody2">
+						
+					</tbody>
+				</table>	
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+</div>
+
+									

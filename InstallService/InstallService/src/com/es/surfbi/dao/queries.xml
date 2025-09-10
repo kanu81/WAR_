@@ -1,0 +1,4431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<queries>
+	<dao class="com.es.surfbi.dao.jdbc.LoginDAOImpl">
+		<query name="authenticate">
+			<sql>
+		    	<![CDATA[ 	SELECT * FROM SURFBI_USERS
+		    				WHERE upper(username) = upper(?) 
+		    	]]>
+			</sql>
+		</query>
+		<query name="getUser">
+			<sql>
+		    	<![CDATA[ 	SELECT * FROM SURFBI_USERS
+		    				WHERE user_id = ? 
+		    	]]>
+			</sql>
+		</query>
+	</dao>
+
+	<dao class="com.es.surfbi.dao.jdbc.SurveyDAO">
+	
+		<query name="deleteSurvey">
+			<sql>
+		    	<![CDATA[ 	delete from fks_survey where id in (:ids)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="deleteSurvey1">
+			<sql>
+		    	<![CDATA[ 	delete from fks_survey_question_option where survey_id in (:ids)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="identifySurveys">
+			<sql>
+		    	<![CDATA[ 	select (IF(DM_ENABLED = 'N','Normal','Review')) as "SurveyType",
+		    				id from fks_survey where id in (:ids) and install_id = ?
+						]]>
+			</sql>
+		</query>
+		
+		<query name="deleteReviewSurvey">
+			<sql>
+		    	<![CDATA[ 	UPDATE fks_survey
+							SET INACTIVE_DATE=sysdate()
+							WHERE id in (:ids) and INSTALL_ID = ?;
+						]]>
+			</sql>
+		</query>
+		
+		<query name="getQuestionDetails">
+			<sql>
+		    	<![CDATA[
+						    
+						     SELECT distinct fo.id as "OPTION_ID", fq.id as "QUESTION_ID", fqo.type_id,fq.description,
+				             IS_MANDATORY,IS_VISIBLE, PARENT_QUESTION_ID,
+				             PARENT_QUESTION_VALUE,
+				             fqt1.tag_value as 'REPORTING_TAG',
+				             fqt2.tag_value as 'PRODUCT_TAG',             
+				             fo.description as "desc",
+				             fsqo.QUESTION_OPTION_ID,
+				             question_display_order,
+				             MAX_ALLOWED_IMAGES,
+				             CAMERA_RESOLUTION,
+				             OPERATION_NAME
+				             FROM fks_question_option fqo left join fks_option fo on fqo.option_id = fo.id,
+				             fks_question fq
+				             left outer join fks_question_tags fqt1 on (fqt1.question_id = fq.id  and fqt1.tag_type = 'reporting_tag')
+				             left outer join fks_question_tags  fqt2 on (fqt2.question_id = fq.id  and fqt2.tag_type = 'product_tag'),
+				             fks_survey_question_option fsqo
+				             where  fq.id in(:qids)
+				             and fq.id = fqo.question_id
+				             and fsqo.QUESTION_OPTION_ID = fqo.id          
+				             order by fq.id;
+				]]>
+			</sql>
+		</query>
+		<query name="updateQuestionUpdate">
+			<sql>
+		    	<![CDATA[ 	update fks_question set DESCRIPTION = ? , LAST_MODIFIED = sysdate(), IS_MANDATORY = ?, 
+							IS_VISIBLE = ?, PARENT_QUESTION_ID = ?, PARENT_QUESTION_VALUE = ?,
+							MAX_ALLOWED_IMAGES = ?,
+							CAMERA_RESOLUTION = ?,
+							OPERATION_NAME = ?
+							where INSTALL_ID = ? and ID = ?
+							
+							
+						]]>
+			</sql>
+		</query>
+		
+		<query name="updateQuestionInsert">
+			<sql>
+		    	<![CDATA[ 	insert into fks_question (DESCRIPTION , LAST_MODIFIED , IS_MANDATORY , 
+							IS_VISIBLE , PARENT_QUESTION_ID , PARENT_QUESTION_VALUE,
+							MAX_ALLOWED_IMAGES,
+							CAMERA_RESOLUTION,
+							OPERATION_NAME,
+							CREATED_ON, INSTALL_ID ) values 
+							(?,sysdate(),?,?,?,?,?,?,?,sysdate(),?)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="updateQuestionselect">
+			<sql>
+		    	<![CDATA[ 	select id,description from fks_option where install_id = ? and (:lovs)
+						]]>
+			</sql>
+		</query>
+		<query name="updateQuestionOptionsdelete">
+			<sql>
+		    	<![CDATA[ 	delete from fks_question_option where question_id = ? and install_id = ?
+						]]>
+			</sql>
+		</query>
+		<query name="updateQuestionOptionsinsert">
+			<sql>
+		    	<![CDATA[ 	insert into fks_question_option (question_id,option_id,option_display_order,type_id, install_id) values (?,?,?,?,?)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="insertNewOption">
+			<sql>
+		    	<![CDATA[ 	insert into fks_option (description,created_on, last_modified,install_id) values (?,sysdate(),sysdate(),?)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="insertSurvey">
+			<sql>
+		    	<![CDATA[ 	insert into fks_survey (name,published_on, available_to,status_id,template_id,created_on,comments,modified_by, install_id,DM_ENABLED) values (?,?,?,1,?,sysdate(),?,?,?,?)
+						]]>
+			</sql>
+		</query>
+		<query name="insertSurvey1">
+			<sql>
+		    	<![CDATA[ 	select id from fks_question_option where question_id in (:ids)
+						]]>
+			</sql>
+		</query>
+		<query name="insertSurvey2">
+			<sql>
+		    	<![CDATA[ 	insert into fks_survey_question_option (survey_id,question_option_id,last_modified, install_id) values (?,?,sysdate(),?)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="getSurveyDetails">
+			<sql>
+		    	<![CDATA[ 	select fs.id, name, date_format(available_to,'%d-%b-%Y') as available_to, date_format(published_on,'%d-%b-%Y')as published_on, 
+		    				date_format(created_on,'%d-%b-%Y')as created_on, 
+							template_name, st.id , comments, fs.template_id ,fs.DM_ENABLED as DM_ENABLED
+							 from fks_survey fs left outer join scea_es_templates st on fs.template_id =  st.id 
+							 where fs.id = ?
+						]]>
+			</sql>
+		</query>
+		
+		<query name="getSurveyStatus">
+			<sql>
+		    	<![CDATA[ 	select status_id from fks_survey where id = ? and install_id = ?
+						]]>
+			</sql>
+		</query>
+		
+		<query name="updateSurvey">
+			<sql>
+		    	<![CDATA[ 	update fks_survey set name = ?,published_on = ?, available_to = ? , comments = ? ,status_id = ?, modified_by=?,last_modified = sysdate(), DM_ENABLED=?  where id = ? and install_id = ?
+						]]>
+			</sql>
+		</query>
+		<query name="updateSurvey1">
+			<sql>
+		    	<![CDATA[ 	select id,question_display_order from fks_question_option fqo LEFT JOIN  fks_survey_question_option fsqo
+  							ON fsqo.question_option_id = fqo.id where question_id in (:ids) and fqo.install_id = ?
+		    				
+						]]>
+			</sql>
+		</query>
+		<query name="updateSurvey2">
+			<sql>
+		    	<![CDATA[ 	delete from  fks_survey_question_option where survey_id = ? and install_id = ?
+						]]>
+			</sql>
+		</query>
+		
+		<query name="updateSurvey3">
+			<sql>
+		    	<![CDATA[ 	insert into fks_survey_question_option (survey_id,question_option_id,last_modified, question_display_order, install_id) values (?,?,sysdate(),?,?)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="updateTemplate1">
+			<sql>
+		    	<![CDATA[ 	select id,question_display_order from fks_question_option fqo LEFT JOIN  scea_es_template_question_option fsqo
+  							ON fsqo.question_option_id = fqo.id where question_id in (:ids) and fqo.install_id = ?
+		    				
+						]]>
+			</sql>
+		</query>
+		<query name="updateTemplate3">
+			<sql>
+		    	<![CDATA[ 	insert into scea_es_template_question_option (template_id,question_option_id, question_display_order, install_id) values (?,?,?,?)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="getPublishedCount">
+			<sql>
+		    	<![CDATA[ 	select
+								SUM(case when status_id = 1 then 1 else 0 end) as DRAFT,
+								SUM(case when status_id = 2 then 1 else 0 end) as PUBLISHED
+								FROM FKS_SURVEY
+								WHERE created_on between date_sub(sysdate(),INTERVAL 90 DAY) AND sysdate()
+								AND INSTALL_ID = ?
+								
+						]]>
+			</sql>
+		</query>
+		
+		<query name="updateDependentQuestionInCopy">
+			<sql>
+		    	<![CDATA[ 	update fks_question set parent_question_id = ? where parent_question_id = ? and id in (:ids)
+								
+						]]>
+			</sql>
+		</query>
+		
+		
+		<query name="updateDependentQuestionInCopy1">
+			<sql>
+		    	<![CDATA[ 	update fks_survey_question_option set question_display_order = ? where QUESTION_OPTION_ID in
+
+							(select id from fks_question_option where question_id = ? )
+								
+						]]>
+			</sql>
+		</query>
+		
+		<query name="getSurveyList_old">
+			<sql>
+		    	<![CDATA[ 	SELECT
+							NAME, 
+							DATE_FORMAT(AVAILABLE_TO,'%m/%d/%y') as AVAILABLE_TO,
+							DATE_FORMAT(fs.CREATED_ON,'%m/%d/%y') as CREATED_ON,
+							DATE_FORMAT(fs.PUBLISHED_ON,'%m/%d/%y') as PUBLISHED_ON,
+							fs.ID,
+							STATUS_ID,
+							ifnull(fsrl.responses,0) as responses,
+							(select count(*) from SCEA_MATS_CYCLE_STR_RES_SURVEY where survey_id = fs.ID) as project_used_count,
+							modified_by as modified_by
+							FROM
+							fks_survey fs inner join scea_es_lkp lkp on fs.status_id=lkp.id
+							and fs.install_id = 
+							left outer join (select survey_id,count(*) as responses from fks_survey_responder group by survey_id ) fsrl on fs.id=fsrl.survey_id
+							LEFT OUTER JOIN
+							(
+							SELECT SRSS.SURVEY_ID FROM 
+							SCEA_MATS_CYCLE_STR_RES_SURVEY SRSS,
+							SCEA_MATS_CYCLE_STORE_RES SRS,
+							SCEA_MATS_CYCLE SMC
+							WHERE 1=1
+							AND SRSS.CYCLE_STORE_RES_ID=SRS.ID
+							AND SRS.CYCLE_ID=SMC.ID
+							AND SYSDATE() BETWEEN SMC.START_DATE AND SMC.END_DATE
+							) ACSRVY ON ACSRVY.SURVEY_ID=FS.ID
+							LEFT OUTER JOIN
+							(
+							SELECT FSQO.SURVEY_ID,COUNT(FQ.ID) QCNT
+							FROM 
+							FKS_SURVEY_QUESTION_OPTION FSQO,
+							FKS_QUESTION_OPTION FQO,
+							FKS_QUESTION FQ
+							WHERE 1=1
+							
+							AND FSQO.QUESTION_OPTION_ID=FQO.ID
+							AND FQO.QUESTION_ID=FQ.ID
+							AND FQ.DESCRIPTION LIKE /* FILTER FOR QUESTION TEXT */ ?
+							GROUP BY FSQO.SURVEY_ID
+							) QSRVY ON FS.ID=QSRVY.SURVEY_ID
+							WHERE 1=1
+							/* Filter for Survey Status */
+							AND LKP.ID IN (:status)
+							/* Filter for Used in Active projects*/
+							AND CASE WHEN ?='Y' THEN ACSRVY.SURVEY_ID 
+							    ELSE 1
+							    END > 0 
+							/* Filter for has question text been entered or not. Bind Y or N */
+							AND CASE WHEN ?='Y' THEN QSRVY.QCNT 
+							    ELSE 1
+							    END > 0 
+							/* FILTER FOR NAME */
+							AND FS.NAME LIKE ?
+							/* CREATED ON FILTER*/							
+							AND DATE(FS.CREATED_ON) BETWEEN str_to_date(IFNULL(?,'01/01/90'),'%m/%d/%y') AND str_to_date(IFNULL(?,'12/31/20'),'%m/%d/%y')
+					       /* ACTIVE BETWEEN FILTER */
+					       AND
+					       (/* Active Between filters */
+					       DATE(FS.AVAILABLE_TO) BETWEEN str_to_date(IFNULL(?,'01/01/90'),'%m/%d/%y') AND str_to_date(IFNULL(?,'12/31/20'),'%m/%d/%y')
+					       OR DATE(FS.PUBLISHED_ON) BETWEEN str_to_date(IFNULL(?,'01/01/90'),'%m/%d/%y') AND str_to_date(IFNULL(?,'12/31/20'),'%m/%d/%y')
+					       )
+					       
+						   &filter_condition
+						   :APPLY_LIMIT 						   
+							GROUP BY
+							fs.id,fs.name,
+							lkp.description,fs.created_on,fs.available_to
+							ORDER BY fs.id desc
+
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateQuestionTags">
+			<sql>
+		    	<![CDATA[ 	
+		    			UPDATE fks_question_tags SET TAG_VALUE = ? WHERE TAG_TYPE = ? AND QUESTION_ID = ? AND INSTALL_ID = ? 
+				]]>
+			</sql>
+		</query>
+		
+		<query name="insertQuestionTags">
+			<sql>
+		    	<![CDATA[ 	
+		    			INSERT INTO fks_question_tags(QUESTION_ID,TAG_VALUE,TAG_TYPE,INSTALL_ID) VALUES(?,?,?,?)  
+				]]>
+			</sql>
+		</query>
+		
+		<query name="deleteQuestionTags">
+			<sql>
+		    	<![CDATA[ 	
+		    			delete from fks_question_tags where QUESTION_ID = ? AND INSTALL_ID = ? 
+				]]>
+			</sql>
+		</query>
+		
+		<query name="getSurveyList">
+			<sql>
+		    	<![CDATA[ 	SELECT
+							NAME, 
+							DATE_FORMAT(AVAILABLE_TO,'%m/%d/%y') as AVAILABLE_TO,
+							DATE_FORMAT(fs.CREATED_ON,'%m/%d/%y') as CREATED_ON,
+							DATE_FORMAT(fs.PUBLISHED_ON,'%m/%d/%y') as PUBLISHED_ON,
+							fs.ID,
+							STATUS_ID,
+							/* ifnull(fsrl.responses,0) as responses, */
+							/* project count displaying 0 */
+							 smcrs.resSurvey as project_used_count, 
+							/* Commenting the inline query - as it moved to join */
+							/* (select count(*) from SCEA_MATS_CYCLE_STR_RES_SURVEY where survey_id = fs.ID) as project_used_count, */
+							modified_by as modified_by
+							FROM
+							fks_survey fs inner join scea_es_lkp lkp on fs.status_id=lkp.id
+							left outer join 
+							(select smcrs.survey_id, count(distinct res.cycle_id) as resSurvey from SCEA_MATS_CYCLE_STR_RES_SURVEY smcrs, SCEA_MATS_CYCLE_STore_RES res 
+							where smcrs.cycle_store_res_id = res.id group by smcrs.survey_id) smcrs ON smcrs.survey_id = fs.ID							
+							/* left outer join (select survey_id,count(*) as responses from fks_survey_responder group by survey_id ) fsrl on fs.id=fsrl.survey_id */
+							LEFT OUTER JOIN
+							(
+							SELECT SRSS.SURVEY_ID FROM 
+							SCEA_MATS_CYCLE_STR_RES_SURVEY SRSS,
+							SCEA_MATS_CYCLE_STORE_RES SRS,
+							SCEA_MATS_CYCLE SMC
+							WHERE 1=1
+							AND SRSS.CYCLE_STORE_RES_ID=SRS.ID
+							AND SRS.CYCLE_ID=SMC.ID
+							AND NOW() BETWEEN SMC.START_DATE AND SMC.END_DATE
+							) ACSRVY ON ACSRVY.SURVEY_ID=FS.ID
+							LEFT OUTER JOIN
+							(
+							SELECT FSQO.SURVEY_ID,COUNT(FQ.ID) QCNT
+							FROM 
+							FKS_SURVEY_QUESTION_OPTION FSQO,
+							FKS_QUESTION_OPTION FQO,
+							FKS_QUESTION FQ
+							WHERE 1=1
+							
+							AND FSQO.QUESTION_OPTION_ID=FQO.ID
+							AND FQO.QUESTION_ID=FQ.ID
+							AND FQ.DESCRIPTION LIKE /* FILTER FOR QUESTION TEXT */ ?
+							GROUP BY FSQO.SURVEY_ID
+							) QSRVY ON FS.ID=QSRVY.SURVEY_ID
+							WHERE 1=1
+							/* Filter for Survey Status */
+							AND LKP.ID IN (:status)
+							/* Filter for Used in Active projects*/
+							AND CASE WHEN ?='Y' THEN ACSRVY.SURVEY_ID 
+							    ELSE 1
+							    END > 0 
+							/* Filter for has question text been entered or not. Bind Y or N */
+							AND CASE WHEN ?='Y' THEN QSRVY.QCNT 
+							    ELSE 1
+							    END > 0 
+							/* FILTER FOR NAME */
+							AND FS.NAME LIKE ?
+							/* FILTER FOR DM SURVEY */
+							&dm_condition
+							/* CREATED ON FILTER*/							
+							AND DATE(FS.CREATED_ON) BETWEEN str_to_date(IFNULL(?,'01/01/90'),'%m/%d/%y') AND str_to_date(IFNULL(?,'12/31/20'),'%m/%d/%y')
+					       /* ACTIVE BETWEEN FILTER */
+					       AND
+					       (/* Active Between filters */
+					       DATE(FS.AVAILABLE_TO) BETWEEN str_to_date(IFNULL(?,'01/01/90'),'%m/%d/%y') AND str_to_date(IFNULL(?,'12/31/20'),'%m/%d/%y')
+					       OR DATE(FS.PUBLISHED_ON) BETWEEN str_to_date(IFNULL(?,'01/01/90'),'%m/%d/%y') AND str_to_date(IFNULL(?,'12/31/20'),'%m/%d/%y')
+					       )
+					       and fs.install_id = :install_id
+					       and fs.INACTIVE_DATE is null
+						   &filter_condition
+						   :APPLY_LIMIT 						   
+							GROUP BY
+							fs.id,fs.name,
+							lkp.description,fs.created_on,fs.available_to
+							ORDER BY fs.id desc
+
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getPlatforms">
+			<sql>
+		    	<![CDATA[ 	
+						SELECT
+					SP.ID AS "PLATFORM ID",
+					SP.NAME AS "PLATFORM",
+					SPT.ID AS "PRODUCT TYPE ID",
+					SPT.PRODUCT_TYPE AS "PRODUCT TYPE",
+					NULL AS "MODEL ID",
+					NULL AS "MODEL",
+					NULL AS "DISPLAY FEATURE ID",
+					NULL AS "DISPLAY FEATURE",
+					NULL AS "DISPLAY AREA ID",
+					NULL AS "DISPLAY AREA",
+					SEI.ID AS "ITEM ID",
+					SEI.ITEM_NAME AS "ITEM",
+					SEI.TITLE AS "TITLE"
+					FROM
+					SCEA_ES_ITEM_HIERARCHY SIH
+					INNER JOIN SCEA_ES_PLATFORMS SP ON SIH.PLATFORM_ID=SP.ID
+					LEFT OUTER JOIN SCEA_ES_PROD_TYPES SPT ON SIH.PRODUCT_TYPE_ID=SPT.ID
+					LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+					WHERE SIH.ITEM_TYPE='PRODUCT'
+					AND SIH.INSTALL_ID= :INSTALLID
+					UNION ALL
+					SELECT
+					SP.ID AS "PLATFORM ID",
+					SP.NAME AS "PLATFORM",
+					NULL AS "PRODUCT TYPE ID",
+					NULL AS "PRODUCT TYPE",
+					SM.ID AS "MODEL ID",
+					SM.MODEL AS "MODEL",
+					SEDF.ID AS "DISPLAY FEATURE ID",
+					SEDF.DISPLAY_FEATURE AS "DISPLAY FEATURE",
+					NULL AS "DISPLAY AREA ID",
+					NULL AS "DISPLAY AREA",
+					SEI.ID AS "ITEM ID",
+					SEI.ITEM_NAME AS "ITEM",
+					SEI.TITLE AS "TITLE"
+					FROM
+					SCEA_ES_ITEM_HIERARCHY SIH
+					INNER JOIN SCEA_ES_PLATFORMS SP ON SIH.PLATFORM_ID=SP.ID
+					LEFT OUTER JOIN SCEA_ES_MODEL SM ON SIH.MODEL_ID=SM.ID
+					LEFT OUTER JOIN SCEA_ES_DISPLAY_FEATURES SEDF ON SEDF.ID=SIH.DISPLAY_FEATURE_ID
+					LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+					WHERE SIH.ITEM_TYPE='INTERACTIVE'
+					AND SIH.INSTALL_ID= :INSTALLID
+					UNION ALL
+					SELECT
+					SP.ID AS "PLATFORM ID",
+					SP.NAME AS "PLATFORM",
+					NULL AS "PRODUCT TYPE ID",
+					NULL AS "PRODUCT TYPE",
+					NULL AS "MODEL ID",
+					NULL AS "MODEL",
+					NULL AS "DISPLAY FEATURE ID",
+					NULL AS "DISPLAY FEATURE",
+					SED.ID AS "DISPLAY AREA ID",
+					SED.DISPLAY_AREA AS "DISPLAY AREA",
+					SEI.ID AS "ITEM ID",
+					SEI.ITEM_NAME AS "ITEM",
+					SEI.TITLE AS "TITLE"
+					FROM
+					SCEA_ES_ITEM_HIERARCHY SIH
+					INNER JOIN SCEA_ES_PLATFORMS SP ON SIH.PLATFORM_ID=SP.ID
+					LEFT OUTER JOIN SCEA_ES_DISPLAY_AREA SED ON SED.ID=SIH.DISPLAY_AREA_ID
+					LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+					WHERE SIH.ITEM_TYPE='PROMO'
+					AND SIH.INSTALL_ID= :INSTALLID
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getSurveyQuestionIds">
+			<sql>
+		    	<![CDATA[ 	select distinct fqo.question_id from fks_survey fs,fks_survey_question_option fsqo, fks_question_option fqo
+							where fs.id = ?
+							and fs.id = fsqo.survey_id
+							and fsqo.question_option_id = fqo.id
+							order by fsqo.question_display_order
+						]]>
+			</sql>
+		</query>
+		
+		<query name="deleteQuestion1">
+			<sql>
+		    	<![CDATA[ 	select id, question_id, option_id from fks_question_option where question_id = ?
+				]]>
+			</sql>
+		</query>
+		
+	<query name="deleteQuestion4">
+			<sql>
+		    	<![CDATA[ 	delete  FROM fks_question_option where question_id =  ?
+				]]>
+			</sql>
+		</query>
+		
+		<query name="deleteQuestion5">
+			<sql>
+		    	<![CDATA[ 	delete  FROM fks_question where id =  ?
+				]]>
+			</sql>
+		</query>
+		
+		<query name="deleteAllQuestion4">
+			<sql>
+		    	<![CDATA[ 	delete  FROM fks_question_option where question_id in(:ids)
+				]]>
+			</sql>
+		</query>
+		
+		<query name="deleteAllQuestion5">
+			<sql>
+		    	<![CDATA[ 	delete  FROM fks_question where id in (:ids)
+				]]>
+			</sql>
+		</query>
+	</dao>
+	
+	<dao class="com.es.surfbi.dao.jdbc.TemplateDAO">
+	
+		<query name="getUsedSurveyName">
+			<sql>
+		    	<![CDATA[ 					
+							select name from FKS_SURVEY where template_id = ? 
+
+							
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getTemplateList">
+			<sql>
+		    	<![CDATA[ 					
+							SELECT
+								TMPL.ID AS "Template ID",
+								TEMPLATE_NAME AS "Template Name",
+								COUNT(FS.ID) AS "Used in Surveys",
+								USES_PLATFORM ,
+								USES_PRODUCT_TYPE,
+								USES_TITLE,
+								USES_MODEL,
+								USES_DISPLAY_FEATURE,
+								USES_DISPLAY_AREA,
+								USES_ITEM
+								FROM
+								SCEA_ES_TEMPLATES TMPL LEFT OUTER JOIN
+								FKS_SURVEY FS ON TMPL.ID=FS.TEMPLATE_ID
+								WHERE 1=1
+								AND TMPL.TEMPLATE_NAME LIKE ?
+								AND TMPL.INSTALL_ID  = ?
+								GROUP BY
+								TEMPLATE_ID,TEMPLATE_NAME
+								ORDER BY TMPL.ID desc
+
+							
+		    	]]>
+			</sql>
+		</query>
+		
+				<query name="updateQuestionOrder">
+			<sql>
+		    	<![CDATA[ 	update :table set question_display_order = ? 
+							 where question_option_id in (select id from fks_question_option where question_id = ?) 
+						]]>
+			</sql>
+		</query>
+		
+		<query name="updateDependentQuestion">
+			<sql>
+		    	<![CDATA[ 	select distinct fq.description, fq.id, parent_question_id
+							 from scea_es_template_question_option stqo ,fks_question_option sqo,fks_question fq							
+							where stqo.template_id = ?
+							and stqo.question_option_id = sqo.id
+							and sqo.question_id = fq.id
+						]]>
+			</sql>
+		</query>
+		
+		
+		<query name="deleteTemplate">
+			<sql>
+		    	<![CDATA[ 	delete from scea_es_templates where id in (:ids)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="deleteTemplate1">
+			<sql>
+		    	<![CDATA[ 	delete from scea_es_template_question_option where template_id in (:ids)
+						]]>
+			</sql>
+		</query>
+		
+		<query name="insertQuestions1">
+			<sql>
+		    	<![CDATA[ 	update fks_question set 
+		                    platform_id = (SELECT id FROM scea_es_platforms where name = ? and install_id = :INSTALLID LIMIT 1),
+		                    product_type_id = (SELECT id FROM scea_es_prod_types where product_type = ? and install_id = :INSTALLID LIMIT 1),
+		                    model_id = (SELECT id FROM scea_es_model where model = ? and install_id = :INSTALLID LIMIT 1),
+		                    display_feature_id = (SELECT id FROM scea_es_display_features where display_feature = ? and install_id = :INSTALLID LIMIT 1),
+		                    display_area_id = (SELECT id FROM scea_es_display_area where display_area = ? and install_id = :INSTALLID LIMIT 1),
+		                    item_id = (SELECT id FROM scea_es_items where item_name = ?  and install_id = :INSTALLID LIMIT 1)
+		                    where id = ? and install_id = :INSTALLID
+						]]>
+			</sql>
+		</query>
+		
+		<query name="insertTemplate">
+			<sql>
+		    	<![CDATA[ 	INSERT INTO SCEA_ES_TEMPLATES 
+		    				(TEMPLATE_NAME,USES_PLATFORM,USES_PRODUCT_TYPE, USES_TITLE,USES_MODEL, USES_DISPLAY_FEATURE,USES_DISPLAY_AREA,USES_ITEM, INSTALL_ID)
+		    				values(?,?,?,?,?,?,?,?,?)
+							
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertQuestions">
+			<sql>
+		    	<![CDATA[ 	INSERT INTO FKS_QUESTION 
+		    				(DESCRIPTION,CREATED_ON,LAST_MODIFIED, IS_MANDATORY,IS_VISIBLE, TAG_PLACEMENT,TAG_ASSOCIATES_ENGAGED,TAG_CONTENT_REFRESHED,
+		    				TAG_FUNDED_DISPLAY,TAG_ASSOCIATES_TRAINED,TAG_CUSTOMER_DEMOS, TAG_ITEMS_PLACED,PARENT_QUESTION_ID, PARENT_QUESTION_VALUE)
+		    				values(?,sysdate(),sysdate(),?,?,?,?,?,?,?,?,?,?,?)
+							
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertOptions">
+			<sql>
+		    	<![CDATA[ 	INSERT INTO FKS_OPTION 
+		    				(DESCRIPTION,CREATED_ON,LAST_MODIFIED)
+		    				values(?,sysdate(),sysdate())
+							
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertQuestionOptions">
+			<sql>
+		    	<![CDATA[ 	INSERT INTO FKS_QUESTION_OPTION 
+		    				(QUESTION_ID,OPTION_ID,TYPE_ID)
+		    				values(?,?,?)
+							
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertTemplateQuestions">
+			<sql>
+		    	<![CDATA[ 	INSERT INTO SCEA_ES_TEMPLATE_QUESTION_OPTION 
+		    				(TEMPLATE_ID,QUESTION_OPTION_ID, install_id)
+		    				values(?,?,?)
+							
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="selectQuestionOptionIds">
+			<sql>
+		    	<![CDATA[ 	select id from fks_question_option where question_id in (:ids) and id not in (select question_option_id from scea_es_template_question_option where template_id = ?)
+							
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updateParentQuestion">
+			<sql>
+		    	<![CDATA[ 	update fks_question set parent_question_id = ?,
+		    										parent_question_value = ?
+		    										where id = ?
+							
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getTemplateDetails">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    		SELECT
+						QUESTION_OPTION_ID,
+						fo.id AS "OPTION_ID",
+						fq.id AS "QUESTION_ID",
+						fqo.type_id,
+						fq.description,
+						IS_MANDATORY,
+						IS_VISIBLE,
+						PARENT_QUESTION_ID,
+						PARENT_QUESTION_VALUE,
+						TAG_PLACEMENT,
+						TAG_ASSOCIATES_ENGAGED,
+						TAG_CONTENT_REFRESHED,
+						TAG_FUNDED_DISPLAY,
+						TAG_ASSOCIATES_TRAINED,
+						TAG_CUSTOMER_DEMOS,
+						TAG_ITEMS_PLACED,
+						fo.description AS "desc"
+						FROM
+						scea_es_template_question_option stqo
+						INNER JOIN fks_question_option fqo ON stqo.question_option_id = fqo.id
+						INNER JOIN fks_question fq ON fq.id = fqo.question_id
+						LEFT OUTER JOIN fks_option fo ON fqo.option_id = fo.id
+						WHERE stqo.template_id = ? and stqo.install_id = ?
+						order by fq.id, (CASE WHEN stqo.question_display_order = 0 then fq.id else stqo.question_display_order END)
+		    		
+				]]>
+			</sql>
+		</query>
+		
+		<query name="getQuestionDetails">
+			<sql>
+		    	<![CDATA[ 	SELECT distinct fo.id as "OPTION_ID", fq.id as "QUESTION_ID", fqo.type_id,fq.description,
+					        IS_MANDATORY,IS_VISIBLE, PARENT_QUESTION_ID,
+					        PARENT_QUESTION_VALUE,
+							MAX_ALLOWED_IMAGES,
+							CAMERA_RESOLUTION,
+						    OPERATION_NAME,
+							fqt.tag_value as REPORTING_TAG,
+						    fq1.tag_value as PRODUCT_TAG,
+					        fo.description as "desc",
+			                  case when ifnull(numrows,0)=0 then 1 else 0 end as Newquestion
+			                  FROM fks_question_option fqo
+			                  inner join fks_question fq on fq.id=fqo.question_id
+			                  left join fks_option fo on fqo.option_id = fo.id
+			                  left outer join
+			                  (select question_option_id,count(*) numrows from fks_survey_question_option fsqo
+			                  where fsqo.install_id = ?
+			                   group by question_option_id) fsqo
+			                   on fsqo.question_option_id=fqo.id
+			                   left outer join fks_question_tags fqt
+			                   on (fqt.question_id = fq.id and fqt.tag_type like 'reporting_tag')
+                         		left outer join fks_question_tags fq1
+                         		on ( fq1.question_id = fq.id and fq1.tag_type like 'product_tag')
+			                  where fq.id = ? and fq.install_id = ?
+			                  order by fqo.option_display_order
+				]]>
+			</sql>
+		</query>
+		
+		
+		<query name="deleteQuestion1">
+			<sql>
+		    	<![CDATA[ 	select id, question_id, option_id from fks_question_option where question_id = ?
+				]]>
+			</sql>
+		</query>
+		
+		<query name="deleteQuestion2">
+			<sql>
+		    	<![CDATA[ 	delete  FROM fks_option where id =  ?
+				]]>
+			</sql>
+		</query>
+		
+		<query name="deleteQuestion3">
+			<sql>
+		    	<![CDATA[ 	delete  FROM scea_es_template_question_option where question_option_id =  ?
+				]]>
+			</sql>
+		</query>
+		
+		<query name="deleteQuestion4">
+			<sql>
+		    	<![CDATA[ 	delete  FROM fks_question_option where question_id =  ?
+				]]>
+			</sql>
+		</query>
+		
+		<query name="deleteQuestion5">
+			<sql>
+		    	<![CDATA[ 	delete  FROM fks_question where id =  ?
+				]]>
+			</sql>
+		</query>
+		<query name="deleteunsavedQuestion">
+			<sql>
+		    	<![CDATA[ 	select question_id from fks_question_option 
+		    	where question_id in (:ids) and id not in (select question_option_id from scea_es_template_question_option where template_id = ?)
+		    	
+				]]>
+			</sql>
+		</query>
+		
+		<query name="updateTemplate">
+			<sql>
+		    	<![CDATA[ 	update SCEA_ES_TEMPLATES set 
+		    				TEMPLATE_NAME = ?,
+		    				USES_PLATFORM = ?,
+		    				USES_PRODUCT_TYPE = ?,
+		    				USES_TITLE = ?,
+		    				USES_MODEL = ?,
+		    				USES_DISPLAY_FEATURE = ?,
+		    				USES_DISPLAY_AREA = ?,
+		    				USES_ITEM = ?
+		    				where id = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		
+		
+		
+		<query name="loadOptionMap">
+			<sql>
+		    	<![CDATA[ 	select id, type from fks_question_option_type_cfg 
+							
+		    	]]>
+			</sql>
+		</query>
+	</dao>
+	<dao class="com.es.surfbi.dao.jdbc.ProjectDAOImpl">
+		<query name="getProjects">
+			<sql>
+		    	<![CDATA[ 	
+		    				SELECT
+							SMC.ID AS "Project Number",
+							SMC.NAME AS "Project Name",
+							COUNT(DISTINCT SMS.ID) AS "Number of Stores",
+							ROUND(COUNT(DISTINCT STYP.ID)*100/COUNT(DISTINCT ST.ID)) AS "Completion%",
+							DATE_FORMAT(SMC.CREATED_ON,'%m/%d/%y') AS "Created On",
+							SMC.CREATED_BY AS "Created By",
+							SMC.MODIFIED_BY AS "Modified By",
+							DATE_FORMAT(SMC.START_DATE,'%m/%d/%y') AS "Start Date",
+							DATE_FORMAT(SMC.END_DATE,'%m/%d/%y') AS "End Date",
+							CASE
+							WHEN SMC.STATUS = 'PUBLISHED' AND SMC.END_DATE < NOW() THEN 'Closed'
+							WHEN SMC.STATUS = 'PUBLISHED' AND NOW() BETWEEN SMC.START_DATE AND IFNULL(SMC.END_DATE,NOW())  THEN 'Active'
+							WHEN (SMC.STATUS = 'PUBLISHED' AND NOW() < SMC.START_DATE) OR (SMC.START_DATE IS NULL AND SMC.END_DATE IS NULL)  THEN 'Scheduled'
+							WHEN SMC.STATUS = 'DRAFT' THEN 'Draft'
+							END
+							AS "Status",
+							SMCT.CYCLE_TYPE as "Cycle Type"
+							FROM
+							SCEA_MATS_CYCLE SMC
+							LEFT OUTER JOIN SCEA_MATS_CYCLE_STORE_RES SMCSR ON SMC.ID=SMCSR.CYCLE_ID
+							LEFT OUTER JOIN SCEA_MATS_STORE SMS ON SMCSR.STORE_ID=SMS.ID 
+							/* Join to get the count of stores excluding open and non-merch territories */
+							LEFT OUTER JOIN (SELECT SMS2.ID FROM SCEA_MATS_STORE SMS2, SCEA_MATS_TERRITORY SMT 
+							WHERE SMS2.TERRITORY_ID=SMT.ID AND SMT.TERRITORY_TYPE = 4 AND SMS2.INSTALL_ID = :INSTALLID) ST ON SMCSR.STORE_ID = ST.ID							
+							LEFT OUTER JOIN SCEA_MATS_CYCLE_TYPE SMCT ON SMC.CYCLE_TYPE_ID=SMCT.ID
+							LEFT OUTER JOIN SCEA_MATS_STORE_VISIT_TYPE STYP ON SMCSR.ID = STYP.CYCLE_STORE_RES_ID AND STYP.ENDED_ON IS NOT NULL 
+							&join_condition 
+							WHERE 1=1
+							AND (SMC.INACTIVE_DATE IS NULL OR SMC.INACTIVE_DATE >= NOW())							 
+							AND SMC.INSTALL_ID = ?							
+							&filter_condition
+							group by
+							SMC.ID ,
+							SMC.NAME ,
+							SMC.CREATED_ON ,
+							SMC.CREATED_BY ,
+							DATE_FORMAT(SMC.START_DATE,'%m/%d/%y') ,
+							DATE_FORMAT(SMC.END_DATE,'%m/%d/%y'),
+							CASE
+							WHEN SMC.STATUS = 'PUBLISHED' AND SMC.END_DATE < NOW() THEN 'Closed'
+							WHEN SMC.STATUS = 'PUBLISHED' AND NOW() BETWEEN SMC.START_DATE AND SMC.END_DATE THEN 'Active'
+							WHEN SMC.STATUS = 'PUBLISHED' AND NOW() < SMC.START_DATE THEN 'Scheduled'
+							WHEN SMC.STATUS = 'DRAFT' THEN 'Draft'
+							END,
+							SMCT.CYCLE_TYPE
+							ORDER BY 1 DESC
+		    	 
+		    	]]>
+			</sql>
+		</query>
+		<query name="getProjects1">
+			<sql>
+		    	<![CDATA[ 	
+		    				SELECT
+							SMC.ID AS "Project Number",
+							SMC.NAME AS "Project Name",
+							COUNT(DISTINCT SMCSR.STORE_ID) AS "Number of Stores",
+							0 AS "Completion%",
+							DATE_FORMAT(SMC.CREATED_ON,'%m/%d/%y') AS "Created On",
+							SMC.CREATED_BY AS "Created By",
+							DATE_FORMAT(SMC.START_DATE,'%m/%d/%y') AS "Start Date",
+							DATE_FORMAT(SMC.END_DATE,'%m/%d/%y') AS "End Date",
+							CASE
+							WHEN SMC.STATUS = 'PUBLISHED' AND SMC.END_DATE < SYSDATE() THEN 'Closed'
+							WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() BETWEEN SMC.START_DATE AND IFNULL(SMC.END_DATE,sysdate())  THEN 'Active'
+							WHEN (SMC.STATUS = 'PUBLISHED' AND SYSDATE() < SMC.START_DATE) OR (SMC.START_DATE IS NULL AND SMC.END_DATE IS NULL)  THEN 'Scheduled'
+							WHEN SMC.STATUS = 'DRAFT' THEN 'Draft'
+							END
+							AS "Status",
+							SMCT.CYCLE_TYPE as "Cycle Type"
+							FROM
+							SCEA_MATS_CYCLE SMC
+							LEFT OUTER JOIN SCEA_MATS_CYCLE_STORE_RES SMCSR ON SMC.ID=SMCSR.CYCLE_ID
+							&join_condition
+							LEFT OUTER JOIN SCEA_MATS_CYCLE_TYPE SMCT ON SMC.CYCLE_TYPE_ID=SMCT.ID
+        				    WHERE 1=1
+							AND (SMC.INACTIVE_DATE IS NULL OR SMC.INACTIVE_DATE > SYSDATE()) 
+							AND SMC.INSTALL_ID = ?
+							&filter_condition
+							group by
+							SMC.ID ,
+							SMC.NAME ,
+							SMC.CREATED_ON ,
+							SMC.CREATED_BY ,
+							DATE_FORMAT(SMC.START_DATE,'%m/%d/%y') ,
+							DATE_FORMAT(SMC.END_DATE,'%m/%d/%y'),
+							CASE
+							WHEN SMC.STATUS = 'PUBLISHED' AND SMC.END_DATE < SYSDATE() THEN 'Closed'
+							WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() BETWEEN SMC.START_DATE AND SMC.END_DATE THEN 'Active'
+							WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() < SMC.START_DATE THEN 'Scheduled'
+							WHEN SMC.STATUS = 'DRAFT' THEN 'Draft'
+							END,
+							SMCT.CYCLE_TYPE
+							ORDER BY 1 DESC
+		    	 
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getMerchantList">
+			<sql>
+		    	<![CDATA[ 	SELECT ID AS ID, NAME  AS NAME
+								FROM SCEA_MATS_MERCHANT
+								WHERE INSTALL_ID = ?
+								AND INACTIVE_DATE IS NULL
+								ORDER BY NAME
+		    	]]>
+			</sql>
+		</query>
+		<query name="getMerchandiserList">
+			<sql>
+		    	<![CDATA[ 	
+		    					select id ,concat( FIRST_NAME,' ',LAST_NAME) as name from scea_mats_merchandiser smm
+								where smm.inactive_date is null 
+								and smm.role_cd in (SELECT ROLE_ID FROM SCEA_ES_ROLES WHERE INSTALL_ID = ? AND ROLE_NAME IN ('PS Representative', 'Field Representative'))								
+								and INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStateList">
+			<sql>
+		    	<![CDATA[ 	
+		    				SELECT id as "State ID",
+								   ABBREVIATION as "State Name"
+							from scea_mats_state
+							WHERE INSTALL_ID = ?
+							order by name
+		    	]]>
+			</sql>
+		</query>
+		<query name="getstateabbrlist">
+			<sql>
+		    	<![CDATA[ 	
+		    				SELECT id as "State ID",
+								   ABBREVIATION as "State Name"
+							from scea_mats_state
+							WHERE INSTALL_ID = ?
+							order by ABBREVIATION
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getTerritoryList">
+			<sql>
+		    	<![CDATA[ 	
+		    				select id as "Territory ID",name as "Territory Name" 
+							from scea_mats_Territory
+							WHERE INSTALL_ID = ? AND INACTIVE_DATE is null
+							AND territory_type in (1,2,4)
+							order by name
+		    	]]>
+			</sql>
+		</query>
+		<query name="getTerritoryStatusList">
+			<sql>
+		    	<![CDATA[ 	
+								select distinct smst.id as "Status ID",smst.description as "Status Description" from 
+								scea_mats_territory smt, 
+								scea_mats_status_type smst
+								where smt.territory_type=smst.id
+								AND smt.install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getPlatformList">
+			<sql>
+		    	<![CDATA[ 	
+		    				select
+								id as "Platform ID",
+								name as "Platform Name"
+								from SCEA_ES_PLATFORMS
+								WHERE INSTALL_ID = ?
+								AND INACTIVE_DATE is null
+								order by name
+		    	]]>
+			</sql>
+		</query>
+		<query name="getModelList">
+			<sql>
+		    	<![CDATA[ 	
+								select
+								id as "Model ID",
+								model as "Model Name"
+								from SCEA_ES_MODEL
+								WHERE INSTALL_ID = ?
+								AND INACTIVE_DATE is null
+								order by model
+		    	]]>
+			</sql>
+		</query>
+		<query name="getSpaceDescList">
+			<sql>
+		    	<![CDATA[ 	
+								select distinct 1 as "1",
+									   value as "Space Desc"
+								from scea_mats_store_profile_info
+								where category='Space Desc'
+								AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getCustomerTypeList">
+			<sql>
+		    	<![CDATA[ 	
+								select distinct 1 as "1", value as "Customer Type"
+								from scea_mats_store_profile_info
+								where category='Customer Type'
+								AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getEndCapSizeList">
+			<sql>
+		    	<![CDATA[ 	
+								select distinct 1 as "1", value as "End Cap Size"
+								from scea_mats_store_profile_info
+								where category='End Cap Size'
+								AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getEndCapDescList">
+			<sql>
+		    	<![CDATA[ 	
+								select distinct 1 as "1", value as "Endcap Desc"
+								from scea_mats_store_profile_info
+								where category='Endcap Desc'
+								AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreTypeList">
+			<sql>
+		    	<![CDATA[ 	
+								select distinct 1 as "1",  value as "Store Type"
+								from scea_mats_store_profile_info
+								where category='Store Type'
+								AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getCityList">
+			<sql>
+		    	<![CDATA[ 	
+								select distinct 1 as "1", CITY as "City" FROM SCEA_MATS_STORE WHERE  INSTALL_ID = ? ORDER BY CITY
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getProjectStatistics">
+			<sql>
+		    	<![CDATA[ 	
+		    				select
+					       SUM(CASE WHEN (STATUS = 'PUBLISHED' AND NOW() < START_DATE) OR (STATUS = 'PUBLISHED' AND START_DATE IS NULL AND END_DATE IS NULL) THEN 1 ELSE 0 END) AS 'Projects Scheduled',
+					       SUM(CASE WHEN STATUS = 'PUBLISHED' AND NOW() BETWEEN START_DATE AND IFNULL(END_DATE,NOW())  THEN 1 ELSE 0 END) AS 'Projects in Progress',
+					       SUM(CASE WHEN STATUS='PUBLISHED' AND (created_on between date_sub(NOW(),INTERVAL 90 DAY) AND NOW()) AND END_DATE < NOW() THEN 1 ELSE 0 END) AS 'Projects Closed'
+					       from scea_mats_cycle
+					       WHERE INSTALL_ID = ?
+					       AND (INACTIVE_DATE IS NULL OR INACTIVE_DATE > SYSDATE()) 
+	    				
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreListOfProject">
+			<sql>
+		    	<![CDATA[ 	
+		    		SELECT 
+							smc.name as "Project Name",
+							SMMt.NAME AS "Retailer",
+							sms.name as "Store Name",
+							sms.address as "Address",
+							sms.city as "City",
+							smst.ABBREVIATION as "State",
+							sms.zip_code as "Zip Code",
+							smt.name as "Territory",
+							DMTERR.NAME AS "District",
+							concat(DM.first_name,' ',DM.last_name) as "District Manager",
+							concat(RM.first_name,' ',RM.last_name) as "Regional Manager",
+							concat(smm.first_name,' ',smm.last_name) as "PlayStation Rep",
+							CASE WHEN smsvt.ended_on IS NOT NULL THEN 'Completed' ELSE 'Not Completed' END AS "Status"
+							FROM scea_mats_store sms
+							INNER JOIN scea_mats_state smst ON sms.state_id=smst.id
+							INNER JOIN SCEA_MATS_MERCHANT SMMT ON SMS.MERCHANT_ID=SMMT.ID
+							INNER JOIN  scea_mats_cycle_store_res smcsr ON smcsr.store_id = sms.id 
+							INNER JOIN scea_mats_cycle smc ON smcsr.cycle_id = smc.id 
+							INNER JOIN scea_mats_territory smt ON sms.territory_id = smt.id
+							LEFT OUTER JOIN scea_mats_merchandiser smm on smt.merchandiser_id=smm.id
+							LEFT OUTER JOIN (select cycle_store_res_id as cycle_store_res_id,max(id) as id,ended_on as ended_on from scea_mats_store_visit_type where install_id = :INSTALLID group by cycle_store_res_id) smsvt on smcsr.id = smsvt.cycle_store_res_id
+							LEFT OUTER JOIN SCEA_MATS_TERRITORY DMTERR ON DMTERR.ID=SMT.parent_id
+							LEFT OUTER JOIN SCEA_MATS_MERCHANDISER DM ON DMTERR.MERCHANDISER_ID=DM.ID
+							LEFT OUTER JOIN SCEA_MATS_TERRITORY RMTERR ON RMTERR.ID=DMTERR.parent_id
+							LEFT OUTER JOIN SCEA_MATS_MERCHANDISER RM ON RMTERR.MERCHANDISER_ID=RM.ID
+							WHERE 1=1
+							AND smc.id = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getProjectTypes">
+			<sql>
+		    	<![CDATA[ 	SELECT ID,DESCRIPTION 
+							FROM SCEA_MATS_CYCLE_TYPE WHERE INSTALL_ID = ?
+							ORDER BY ID
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertCycle">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_CYCLE
+						(
+						    ID,
+						    NAME,
+						    START_DATE,
+						    END_DATE,
+						    INSTRUCTIONS,
+						    CREATED_ON,
+						    CREATED_BY,
+						    CYCLE_TYPE_ID,
+						    STATUS,
+						    EST_COMP_MINS,
+						    REGENERATE_YN,
+						    REGENERATE_FOR,
+						    BOX_URL,
+						    INSTALL_ID,
+						    IS_BOX_URL_PUBLIC,
+						    MODIFIED_ON,MODIFIED_BY
+						) VALUES (null,?,?,?,?,sysdate(),?,?,'DRAFT',?,?,?,?,?,?,sysdate(),?)
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updateCycle">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_CYCLE
+						SET NAME = ?,
+						    END_DATE = ?,
+						    INSTRUCTIONS = ?,
+						    MODIFIED_ON = sysdate(),
+						    MODIFIED_BY = ?,
+						    CYCLE_TYPE_ID = ?,
+						    EST_COMP_MINS = ?,
+						    BOX_URL = ?,
+						    START_DATE = ?,
+						    IS_BOX_URL_PUBLIC = ?,
+						    MODIFIED_ON = sysdate(),
+						    REGENERATE_YN=?,
+						    REGENERATE_FOR=?
+						WHERE ID = ? 
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getCycleInfo">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT ID,
+							   NAME,
+							   CYCLE_TYPE_ID,
+							   DATE_FORMAT(START_DATE,'%m/%d/%y') as START_DATE,
+							   DATE_FORMAT(END_DATE,'%m/%d/%y') as END_DATE,
+							   EST_COMP_MINS,
+							   REGENERATE_YN,
+							   REGENERATE_FOR,
+							   BOX_URL,
+							   INSTRUCTIONS,
+							   IS_BOX_URL_PUBLIC
+						FROM SCEA_MATS_CYCLE
+						WHERE ID = ? AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStoreList">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT distinct SMS.ID AS "Store ID",
+								          SMS.NAME AS "Store",
+								          SMS.ADDRESS AS "Address",
+								          SMS.CITY AS "City",
+								          SMS.ZIP_CODE AS "Zip",
+								          SMS.PHONE AS "Phone",
+								          SMT.NAME AS "Territory",
+								          CONCAT(SMM.FIRST_NAME," ",SMM.LAST_NAME) AS "Playstation Rep",
+								          STT.ABBREVIATION as "State"
+								      FROM SCEA_MATS_STORE SMS INNER JOIN SCEA_MATS_TERRITORY SMT ON SMS.TERRITORY_ID=SMT.ID
+								        INNER JOIN SCEA_MATS_MERCHANT SMMT ON SMS.MERCHANT_ID=SMMT.ID
+								        INNER JOIN SCEA_MATS_STATE STT ON SMS.STATE_ID=STT.ID
+								        INNER JOIN SCEA_MATS_STATUS_TYPE STTY ON SMT.TERRITORY_TYPE=STTY.ID
+								        LEFT OUTER JOIN SCEA_MATS_MERCHANDISER SMM ON SMT.MERCHANDISER_ID=SMM.ID
+								        LEFT OUTER JOIN SCEA_MATS_STORE_PUSH_INTERACTV INTER ON SMS.ID=INTER.STORE_ID
+								        LEFT OUTER JOIN SCEA_ES_MODEL MODEL ON INTER.INTERACTIVE_ID=MODEL.ID
+								        LEFT OUTER JOIN SCEA_ES_PLATFORMS PLATFORM ON MODEL.INTERACTIVE_TYPE_ID=PLATFORM.ID
+								        LEFT OUTER JOIN
+								        (
+								        select STORE_ID, value
+								        from scea_mats_store_profile_info
+								        where category='ACV' and install_id = :INSTALLID
+								        ) ACV ON ACV.STORE_ID=SMS.ID
+								        LEFT OUTER JOIN
+								        (
+								        select STORE_ID, value
+								        from scea_mats_store_profile_info
+								        where category='Customer Type' and install_id = :INSTALLID
+								        ) CT ON CT.STORE_ID=SMS.ID
+								        LEFT OUTER JOIN
+								        (
+								        select STORE_ID, value
+								        from scea_mats_store_profile_info
+								        where category='Space Desc' and install_id = :INSTALLID
+								        ) SD ON SD.STORE_ID=SMS.ID
+								        LEFT OUTER JOIN
+								        (
+								        select STORE_ID, value
+								        from scea_mats_store_profile_info
+								        where category='End Cap Size' and install_id = :INSTALLID
+								        ) ECS ON ECS.STORE_ID=SMS.ID
+								        LEFT OUTER JOIN
+								        (
+								        select STORE_ID, value
+								        from scea_mats_store_profile_info
+								        where category='Endcap Desc' and install_id = :INSTALLID
+								        ) ECD ON ECD.STORE_ID=SMS.ID
+								        LEFT OUTER JOIN
+								        (
+								        select STORE_ID, value
+								        from scea_mats_store_profile_info
+								        where category='Store Type' and install_id = :INSTALLID
+								        ) ST ON ST.STORE_ID=SMS.ID
+								        WHERE 1=1
+								        AND SMS.INACTIVE_DATE IS NULL
+								        AND SMS.NAME LIKE ?
+								        AND IFNULL(SMS.CREATED_ON,SYSDATE()) BETWEEN IFNULL(?,'01-JAN-1990') AND IFNULL(?,SYSDATE()+1)
+								        AND SMS.INSTALL_ID = ?
+								        
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getAssignedStoreList">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT
+							SMS.ID AS "Store ID",
+							SMS.NAME AS "Store",
+							SMS.ADDRESS AS "Address",
+							SMS.CITY AS "City",
+							STT.ABBREVIATION AS "State",
+							SMS.ZIP_CODE AS "Zip",
+							SMS.PHONE AS "Phone",
+							SMT.NAME AS "Territory",
+							CONCAT(SMM.FIRST_NAME," ",SMM.LAST_NAME) AS "Playstation Rep",
+							CASE WHEN IFNULL(VISITS.NUMVISITS,0)> 0 THEN 1 ELSE 0 END AS "Is Visits" ,
+							ASSGN.CYCLE_ID AS "Project ID"
+							FROM
+							SCEA_MATS_STORE SMS INNER JOIN SCEA_MATS_TERRITORY SMT ON SMS.TERRITORY_ID=SMT.ID
+							INNER JOIN SCEA_MATS_MERCHANT SMMT ON SMS.MERCHANT_ID=SMMT.ID
+							INNER JOIN SCEA_MATS_STATE STT ON SMS.STATE_ID=STT.ID
+							INNER JOIN SCEA_MATS_CYCLE_STORE_RES ASSGN ON ASSGN.STORE_ID=SMS.ID
+							LEFT OUTER JOIN SCEA_MATS_MERCHANDISER SMM ON SMT.MERCHANDISER_ID=SMM.ID
+							LEFT OUTER JOIN
+							(
+							SELECT CYCLE_STORE_RES_ID,COUNT(*) AS NUMVISITS
+							FROM
+							SCEA_MATS_STORE_VISIT_TYPE where install_id = :INSTALLID
+							GROUP BY
+							CYCLE_STORE_RES_ID
+							) VISITS ON VISITS.CYCLE_STORE_RES_ID=ASSGN.ID
+							WHERE 1=1
+							AND ASSGN.CYCLE_ID = ?
+							AND SMS.NAME LIKE ?
+							AND SMS.CODE LIKE ?
+							AND SMS.INSTALL_ID = :INSTALLID
+							&filter_condition
+							ORDER BY SMS.NAME
+
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStoreListForGivenNames">
+			<sql>
+		    	<![CDATA[
+		    		
+		    			SELECT 	SMS.ID AS "Store ID",
+       							SMS.NAME AS "Store",
+			 					SMS.ADDRESS AS "Address",
+						       	SMS.CITY AS "City",
+						       	SMS.ZIP_CODE AS "Zip",
+						       	SMS.PHONE AS "Phone",
+						       	SMT.NAME AS "Territory",
+						       	CONCAT(SMM.FIRST_NAME," ",SMM.LAST_NAME) AS "Playstation Rep",
+			 					SMST.NAME as "State"
+						FROM SCEA_MATS_STORE SMS,
+						SCEA_MATS_TERRITORY SMT  LEFT OUTER JOIN SCEA_MATS_MERCHANDISER SMM on SMT.merchandiser_id=SMM.id,
+						SCEA_MATS_STATE SMST
+						WHERE SMS.state_id=SMST.id
+						AND SMS.territory_id = SMT.id
+						AND SMS.name in (?)
+						AND SMS.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		
+		<query name="insertCycleStoreRes">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO scea_mats_cycle_store_res(ID,CYCLE_ID,STORE_ID,MATS_STORE_ID,INSTALL_ID) values(null,?,?,?,?)
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="checkStoreCycleMapping">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT STORE_ID from scea_mats_cycle_store_res WHERE INSTALL_ID = ? and CYCLE_ID = ? and STORE_ID in (?)
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getCycleStoreRes">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT ID FROM  scea_mats_cycle_store_res where cycle_id = ? and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getCycleStoreResForStore">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT ID FROM  scea_mats_cycle_store_res where cycle_id = ? and store_id=? and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getSurevyIds">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select distinct survey_id from scea_mats_cycle_str_res_survey where cycle_store_res_id in
+						(select id from scea_mats_cycle_store_res where cycle_id = ? and install_id = :INSTALLID) and install_id = :INSTALLID 
+		    		
+		    	]]>
+			</sql>
+		</query>
+	
+		<query name="insertCycleStoreResSurvey">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO scea_mats_cycle_str_res_survey(CYCLE_STORE_RES_ID,SURVEY_ID,IS_VISIBLE,INSTALL_ID) values(?,?,0,?)
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updateVisibility">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			update scea_mats_cycle_str_res_survey set is_visible=? where cycle_store_res_id in (select id from scea_mats_cycle_store_res where cycle_id = ? and install_id = :INSTALLID) and survey_id = ? and install_id = :INSTALLID
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		
+		<query name="deleteCycleStoreRes">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM scea_mats_cycle_store_res WHERE CYCLE_ID = ? AND STORE_ID = ? AND INSTALL_ID = ? 
+		    		
+		    	]]>
+			</sql>
+		</query>	
+		
+		<query name="getAssignedSurveys">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT DISTINCT
+						FS.ID AS "Survey ID",
+						FS.NAME AS "Survey Name",
+						DATE_FORMAT(PUBLISHED_ON,'%m/%d/%y') AS "Published On",
+						DATE_FORMAT(AVAILABLE_TO,'%m/%d/%y') AS "Available To",
+						CASE WHEN IFNULL(RESPONDER.RESPONSES,0) > 0 THEN 1 ELSE 0 END AS "Has Responses" ,
+						IS_VISIBLE AS "Visible"
+						FROM
+						FKS_SURVEY FS
+						INNER JOIN SCEA_MATS_CYCLE_STR_RES_SURVEY SRSS ON FS.ID=SRSS.SURVEY_ID
+						INNER JOIN SCEA_MATS_CYCLE_STORE_RES SRS ON SRSS.CYCLE_STORE_RES_ID=SRS.ID
+						LEFT OUTER JOIN
+						(
+						SELECT SURVEY_ID,COUNT(*) AS RESPONSES
+						FROM FKS_SURVEY_RESPONDER
+						WHERE PROJECT_ID = ? and INSTALL_ID = :INSTALLID
+						GROUP BY SURVEY_ID
+						) RESPONDER ON RESPONDER.SURVEY_ID=FS.ID
+						WHERE 1=1 
+						AND SRS.CYCLE_ID=?
+						AND FS.INSTALL_ID = ?
+						AND FS.DM_ENABLED not in ('Y')
+		    		
+		    	]]>
+			</sql>
+		</query>	
+		
+		<query name="removeAssignedSurveys">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			delete from SCEA_MATS_CYCLE_STR_RES_SURVEY where cycle_store_res_id in (select id from scea_mats_cycle_store_res where cycle_id = ? and install_id = :INSTALLID) 
+		    			and survey_id = ? and install_id = :INSTALLID
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getProjectInfoOnPPublish">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+				    			
+						SELECT
+						SMC.NAME AS "Project Name",
+						DATE_FORMAT(START_DATE,'%m/%d/%y') AS "Project Start Date",
+						DATE_FORMAT(END_DATE,'%m/%d/%y') AS "Project End Date",
+           				SMCT.DESCRIPTION							AS "Status",
+						COUNT(*) AS "Total Stores",
+						SMC.INSTRUCTIONS AS "Instructions",
+						SMC.BOX_URL as "boxUrl",
+						SMC.IS_BOX_URL_PUBLIC as "boxUrlPublicAccess"
+						FROM SCEA_MATS_CYCLE SMC
+						LEFT OUTER JOIN SCEA_MATS_CYCLE_STORE_RES ASSGN ON SMC.ID=ASSGN.CYCLE_ID
+           				LEFT OUTER JOIN SCEA_MATS_CYCLE_TYPE SMCT ON SMC.CYCLE_TYPE_ID = SMCT.ID
+						WHERE SMC.ID=? and SMC.INSTALL_ID = :INSTALLID 
+						GROUP BY
+						SMC.NAME ,
+						DATE_FORMAT(START_DATE,'%m/%d/%y') ,
+						DATE_FORMAT(END_DATE,'%m/%d/%y'),
+						CASE
+						WHEN SMC.STATUS = 'PUBLISHED' AND SMC.END_DATE < SYSDATE() THEN 'Closed'
+						WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() BETWEEN SMC.START_DATE AND SMC.END_DATE THEN 'Active'
+						WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() < SMC.START_DATE THEN 'Scheduled'
+						WHEN SMC.STATUS = 'DRAFT' THEN 'Draft'
+						END,
+						SMC.INSTRUCTIONS,
+						SMC.BOX_URL
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="publishProject">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_CYCLE SET STATUS = 'PUBLISHED' WHERE ID = ? AND INSTALL_ID = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="deleteProject">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_CYCLE SET INACTIVE_DATE = SYSDATE(), CLOSED_ON = SYSDATE(),CLOSED_BY = :LOGGEDINUSER  WHERE ID = ? AND INSTALL_ID = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="copyProject">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			
+							INSERT	INTO scea_mats_cycle
+								  (
+								    ID,
+								    NAME,
+								    START_DATE,
+								    END_DATE,
+								    INSTRUCTIONS,
+								    HAS_ATTACHMENT,
+								    CREATED_ON,
+								    INACTIVE_DATE,
+								    CREATED_BY,
+								    CLOSED_BY,
+								    CLOSED_ON,
+								    CYCLE_TYPE_ID,
+								    REGENERATED,
+								    PARENT_CYCLE_ID,
+								    STATUS,
+								    EST_COMP_MINS,
+								    REGENERATE_YN,
+								    REGENERATE_FOR,
+								    BOX_URL,
+								    INSTALL_ID
+								  )
+								SELECT
+								  NULL,
+								  NAME,
+								  START_DATE,
+								  END_DATE,
+								  INSTRUCTIONS,
+								  HAS_ATTACHMENT,
+								  CREATED_ON,
+								  INACTIVE_DATE,
+								  ?,
+								  CLOSED_BY,
+								  CLOSED_ON,
+								  CYCLE_TYPE_ID,
+								  REGENERATED,
+								  PARENT_CYCLE_ID,
+								  'DRAFT',
+								  EST_COMP_MINS,
+								  REGENERATE_YN,
+								  REGENERATE_FOR,
+								  BOX_URL,
+								  INSTALL_ID 
+								  FROM SCEA_MATS_CYCLE
+								  WHERE id = ? AND install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="copyCycleStoreMapping">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			
+							INSERT INTO SCEA_MATS_CYCLE_STORE_RES (CYCLE_ID,STORE_ID,MATS_STORE_ID,INSTALL_ID) SELECT ?,STORE_ID,STORE_ID,INSTALL_ID FROM SCEA_MATS_CYCLE_STORE_RES WHERE CYCLE_ID = ? AND INSTALL_ID = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="copyCycleStoreSurveyMapping">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			
+							INSERT INTO scea_mats_cycle_str_res_survey(CYCLE_STORE_RES_ID,SURVEY_ID,IS_VISIBLE,INSTALL_ID)
+							select tb1.id,tbl2.survey_id,tbl2.IS_VISIBLE,tbl2.INSTALL_ID from
+							(select id from SCEA_MATS_CYCLE_STORE_RES where cycle_id = ? and install_id = :INSTALLID) tb1,
+							(select distinct survey_id,IS_VISIBLE,INSTALL_ID from scea_mats_cycle_str_res_survey WHERE install_id = :INSTALLID and cycle_store_res_id in (select id from SCEA_MATS_CYCLE_STORE_RES where cycle_id = ? and install_id = :INSTALLID)) tbl2
+		    		
+		    	]]>
+			</sql>
+		</query>
+	</dao>
+	
+	<dao class="com.es.surfbi.dao.jdbc.ProductHierarchyDAOImpl">
+	    
+	   <query name="getAssignedList">
+			<sql>
+		    	<![CDATA[		    		
+		    		select distinct smm.id,smm.name as "Merchant" from scea_mats_merchant smm 
+					join SCEA_MATS_MERCHANT_INTERACTIVE smi on smm.id = smi.MERCHANT_ID 
+					join SCEA_ES_MODEL sem on  smi.INTERACTIVE_ID = sem.ID 
+					where sem.ID = ? 	and sem.INSTALL_ID = ? and smm.inactive_date is null order  by smm.name ;  		    	
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getAvailableList">
+			<sql>
+		    	<![CDATA[		    		
+		    		select distinct smm.id as "Id",max(smm.name) as "Name" from scea_mats_merchant smm 
+					where smm.INSTALL_ID = ? and smm.INACTIVE_DATE is null and smm.id not in 
+					(select distinct smm.id  from scea_mats_merchant smm 
+					join SCEA_MATS_MERCHANT_INTERACTIVE smi on smm.id = smi.MERCHANT_ID 
+					join SCEA_ES_MODEL sem on  smi.INTERACTIVE_ID = sem.ID 
+					where sem.ID = ? and smm.INACTIVE_DATE is null
+					and sem.INSTALL_ID = ? group by smm.id)  group by smm.id 
+					order by smm.name  		    	
+			]]>
+			</sql>
+		</query>
+		
+		<query name="saveMerchant">
+			<sql>
+		    	<![CDATA[ 	
+		    				INSERT INTO SCEA_MATS_MERCHANT
+		    		(
+		    			ID,
+						CODE,
+						NAME,
+                		CREATED_ON,
+                		INACTIVE_DATE,
+                		INSTALL_ID
+            		) VALUES (null, null, ?,str_to_date (?, '%m/%d/%y'), null,?)
+		    	]]>
+			</sql>
+		</query> 
+		
+		<query name="updMerchantCode">
+			<sql>
+		    	<![CDATA[ 	
+		    				UPDATE SCEA_MATS_MERCHANT
+					        SET CODE = ? 
+					        WHERE ID = ?
+					        AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query> 
+		 		
+         <query name="saveModel">
+			<sql>
+		    	<![CDATA[ 	
+		    				INSERT INTO SCEA_ES_MODEL
+		    		(
+		    			ID,
+						INTERACTIVE_TYPE_ID,
+						MODEL,
+                		INACTIVE_DATE,
+                		INSTALL_ID,
+						CREATED_BY,
+						CREATION_DATE,
+						UPDATED_BY,
+						UPDATION_DATE,
+						COMMENTS,
+						IS_EDITABLE
+            		) VALUES (null, ?, ?, null, ?,null,str_to_date (?, '%m/%d/%y'),null,sysdate(),null,?)
+		    	]]>
+			</sql>
+		</query>
+		<query name="editModel">
+			<sql>
+		    	<![CDATA[ 	
+		    			
+		    			UPDATE SCEA_ES_MODEL SET INTERACTIVE_TYPE_ID = ?,
+		    			MODEL = ?,CREATION_DATE = sysdate(), IS_EDITABLE = ? WHERE ID = ? AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="delModelMap">
+			<sql>
+		    	<![CDATA[ 	
+		    			
+		    			DELETE FROM SCEA_MATS_MERCHANT_INTERACTIVE where INTERACTIVE_ID = ? and INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertModelMap">
+			<sql>
+		    	<![CDATA[ 	
+		    			
+		    			INSERT INTO SCEA_MATS_MERCHANT_INTERACTIVE
+		    			(MERCHANT_ID,INTERACTIVE_ID,INSTALL_ID) VALUES(?,?,?)
+		    	]]>
+			</sql>
+		</query>
+		
+	   <query name="getModelPlatformList">
+			<sql>
+		    	<![CDATA[ 	
+		    				select
+								id as "Platform ID",
+								name as "Platform Name"
+								from SCEA_ES_PLATFORMS
+								WHERE INSTALL_ID = ?
+								AND INACTIVE_DATE is null
+								order by name
+		    	]]>
+			</sql>
+		</query>
+	    <query name="getModelTable">
+			<sql>
+		    	<![CDATA[		    		
+		    		select sem.ID as 'MODEL ID',
+		    		sep.id as "PLATFORM ID",  
+					sep.NAME as 'PLATFORM',
+					sem.model as 'MODEL',
+					date_format(sem.CREATION_DATE,'%m/%d/%y') as 'Date',
+					date_format(sem.UPDATION_DATE,'%m/%d/%y') as 'UPDATE_DATE',
+					is_editable as 'IS_EDITABLE'        
+					from scea_es_model sem 
+					left join scea_es_platforms sep on sep.ID = sem.INTERACTIVE_TYPE_ID 
+					where sem.INACTIVE_DATE is null 
+					and sem.INSTALL_ID = ? 
+					order by sem.UPDATION_DATE desc  		    	
+		    	]]>
+			</sql>
+		</query>
+	    <query name="getMerchantTable">
+			<sql>
+		    	<![CDATA[		    		
+		    		SELECT SMM.id as "MERCHANT ID",SMM.NAME as "Merchant",count(DISTINCT SMS.ID) AS "Stores",
+					date_format(SMM.CREATED_ON,'%m/%d/%y')	as "DATE",
+					CASE
+								WHEN SMM.INACTIVE_DATE is not null THEN 'InActive'
+								WHEN SMM.INACTIVE_DATE is null  THEN 'Active' 
+								END	AS "Status"					          
+					FROM SCEA_MATS_MERCHANT SMM 
+					LEFT OUTER JOIN SCEA_MATS_STORE SMS ON SMM.ID = SMS.MERCHANT_ID
+					where SMM.INSTALL_ID = ? 
+					group by SMM.NAME order by SMM.CREATED_ON desc 		    	
+		    	]]>
+			</sql>
+		</query>
+		<query name="inactiveMerchant">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_MERCHANT SET INACTIVE_DATE = ? WHERE ID = ? AND INSTALL_ID = ? 
+				]]>
+			</sql>
+		</query>
+		<query name="editMerchant">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_MERCHANT SET NAME = ?  WHERE ID = ? AND INSTALL_ID = ? 
+				]]>
+			</sql>
+		</query>
+	    <query name="inactiveModel">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_ES_MODEL SET INACTIVE_DATE = sysdate() WHERE ID = ? AND INSTALL_ID = ? 
+				]]>
+			</sql>
+		</query>
+	    
+		<query name="getProducts">
+			<sql>
+		    	<![CDATA[		    		
+		    		SELECT
+					SP.ID AS "PLATFORM ID",
+					SP.NAME AS "PLATFORM",
+					SPT.ID AS "PRODUCT TYPE ID",
+					SPT.PRODUCT_TYPE AS "PRODUCT TYPE",
+					SEI.ID AS "ITEM ID",
+					SEI.ITEM_NAME AS "ITEM",
+					SEI.TITLE AS "TITLE"
+					FROM
+					SCEA_ES_ITEM_HIERARCHY SIH
+					INNER JOIN SCEA_ES_PLATFORMS SP ON SIH.PLATFORM_ID=SP.ID
+					LEFT OUTER JOIN SCEA_ES_PROD_TYPES SPT ON SIH.PRODUCT_TYPE_ID=SPT.ID
+					LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+					WHERE SIH.ITEM_TYPE='PRODUCT'
+					AND SIH.INSTALL_ID = ?  		    	
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getdisplayArea">
+			<sql>
+		    	<![CDATA[ 	
+								SELECT
+								SED.ID AS "DISPLAY AREA ID",
+								SED.DISPLAY_AREA AS "DISPLAY AREA"
+								FROM
+								SCEA_ES_ITEM_HIERARCHY SIH
+								LEFT OUTER JOIN SCEA_ES_DISPLAY_AREA SED ON SED.ID=SIH.DISPLAY_AREA_ID
+								WHERE SIH.ITEM_TYPE='PROMO'		
+				   				AND SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getpromolist">
+			<sql>
+		    	<![CDATA[ 	
+								SELECT DISTINCT
+							 	SEI.ID AS "ITEM ID",
+								SEI.ITEM_NAME AS "ITEM"
+								FROM
+								SCEA_ES_ITEM_HIERARCHY SIH
+							 	LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+								WHERE SIH.ITEM_TYPE='PROMO'		
+							    AND SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+				<query name="getproductlist">
+			<sql>
+		    	<![CDATA[ 	
+								SELECT DISTINCT
+								SEI.ID AS "ITEM ID",
+								SEI.ITEM_NAME AS "ITEM"
+								FROM
+								SCEA_ES_ITEM_HIERARCHY SIH
+								LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+								WHERE SIH.ITEM_TYPE='PRODUCT'
+								AND SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+			<query name="gettypelist">
+			<sql>
+		    	<![CDATA[ 	
+								SELECT distinct
+							 	SPT.ID AS "PRODUCT TYPE ID",
+							 	SPT.PRODUCT_TYPE AS "PRODUCT TYPE"
+								FROM
+								SCEA_ES_ITEM_HIERARCHY SIH
+								LEFT OUTER JOIN SCEA_ES_PROD_TYPES SPT ON SIH.PRODUCT_TYPE_ID=SPT.ID
+								WHERE SIH.ITEM_TYPE='PRODUCT'
+								AND SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="gettitlelist">
+			<sql>
+		    	<![CDATA[ 	
+								SELECT distinct
+								1 as "1",
+							 	SEI.TITLE AS "TITLE"
+								FROM
+								SCEA_ES_ITEM_HIERARCHY SIH
+							 	LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+								WHERE SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getdisplayfeaturelist">
+			<sql>
+		    	<![CDATA[ 	
+								SELECT distinct
+							 	SEDF.ID AS "DISPLAY FEATURE ID",
+				 				SEDF.DISPLAY_FEATURE AS "DISPLAY FEATURE"
+								FROM
+								SCEA_ES_ITEM_HIERARCHY SIH
+								LEFT OUTER JOIN SCEA_ES_DISPLAY_FEATURES SEDF ON SEDF.ID=SIH.DISPLAY_FEATURE_ID
+								WHERE SIH.ITEM_TYPE='INTERACTIVE'
+								and SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getpartslist">
+			<sql>
+		    	<![CDATA[ 	
+								SELECT DISTINCT
+							 	SEI.ID AS "ITEM ID",
+				 				SEI.ITEM_NAME AS "ITEM"
+								FROM
+								SCEA_ES_ITEM_HIERARCHY SIH
+								LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+								WHERE SIH.ITEM_TYPE='INTERACTIVE'
+								AND SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getPlatformList">
+			<sql>
+		    	<![CDATA[ 	
+		    				SELECT DISTINCT
+					SP.ID AS "PLATFORM ID",
+					SP.NAME AS "PLATFORM"
+					FROM
+					SCEA_ES_ITEM_HIERARCHY SIH
+					INNER JOIN SCEA_ES_PLATFORMS SP ON SIH.PLATFORM_ID=SP.ID
+					AND SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getModelList">
+			<sql>
+		    	<![CDATA[ 	
+								SELECT DISTINCT
+							  	SM.ID AS "MODEL ID",
+							 	SM.MODEL AS "MODEL"
+								FROM
+								SCEA_ES_ITEM_HIERARCHY SIH
+							 	LEFT OUTER JOIN SCEA_ES_MODEL SM ON SIH.MODEL_ID=SM.ID
+							 	WHERE SIH.ITEM_TYPE='INTERACTIVE'
+								AND SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getInteractives">
+			<sql>
+		    	<![CDATA[
+		    		SELECT
+					SP.ID AS "PLATFORM ID",
+					SP.NAME AS "PLATFORM",
+					SM.ID AS "MODEL ID",
+					SM.MODEL AS "MODEL",
+					SEDF.ID AS "DISPLAY FEATURE ID",
+					SEDF.DISPLAY_FEATURE AS "DISPLAY FEATURE",
+					SEI.ID AS "ITEM ID",
+					SEI.ITEM_NAME AS "ITEM",
+					SEI.TITLE AS "TITLE"
+					FROM
+					SCEA_ES_ITEM_HIERARCHY SIH
+					INNER JOIN SCEA_ES_PLATFORMS SP ON SIH.PLATFORM_ID=SP.ID
+					LEFT OUTER JOIN SCEA_ES_MODEL SM ON SIH.MODEL_ID=SM.ID
+					LEFT OUTER JOIN SCEA_ES_DISPLAY_FEATURES SEDF ON SEDF.ID=SIH.DISPLAY_FEATURE_ID
+					LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+					WHERE SIH.ITEM_TYPE='INTERACTIVE'
+					AND SIH.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getPromos">
+			<sql>
+		    	<![CDATA[
+		    		SELECT
+					SP.ID AS "PLATFORM ID",
+					SP.NAME AS "PLATFORM",
+					SED.ID AS "DISPLAY AREA ID",
+					SED.DISPLAY_AREA AS "DISPLAY AREA",
+					SEI.ID AS "ITEM ID",
+					SEI.ITEM_NAME AS "ITEM",
+					SEI.TITLE AS "TITLE"
+					FROM
+					SCEA_ES_ITEM_HIERARCHY SIH
+					INNER JOIN SCEA_ES_PLATFORMS SP ON SIH.PLATFORM_ID=SP.ID
+					LEFT OUTER JOIN SCEA_ES_DISPLAY_AREA SED ON SED.ID=SIH.DISPLAY_AREA_ID
+					LEFT OUTER JOIN SCEA_ES_ITEMS SEI ON SEI.ID=SIH.ITEM_ID
+					WHERE SIH.ITEM_TYPE='PROMO'		
+				    AND SIH.INSTALL_ID = ?    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertPlatform">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_PLATFORMS
+		    		(
+		    			ID,
+						NAME,
+						INACTIVE_DATE,
+                		DISPLAY_ORDER,
+                		INSTALL_ID,
+						CREATION_DATE
+            		) VALUES (null, ?, null, null, ?, sysdate())
+					ON DUPLICATE KEY UPDATE 
+					UPDATION_DATE = sysdate()	    			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertProductType">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_PROD_TYPES
+		    		(
+		    			ID,
+						PRODUCT_TYPE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+            		) VALUES (null, ?, ?, sysdate(), sysdate())
+            		ON DUPLICATE KEY UPDATE 
+					UPDATION_DATE = sysdate()		    			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertItem">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_ITEMS
+		    		(
+		    			ID,
+						ITEM_NAME,
+                		ITEM_TYPE,
+                		TITLE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+                	) VALUES (null, ?,'PRODUCT', ?, ?, sysdate(), sysdate())
+                	ON DUPLICATE KEY UPDATE 
+                	TITLE = ?, 
+					UPDATION_DATE = sysdate()													    			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="deleteItemHierarchyTable">
+			<sql>
+		    	<![CDATA[
+		    		DELETE FROM SCEA_ES_ITEM_HIERARCHY WHERE item_type='PRODUCT' AND INSTALL_ID = ?    			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertItemHierarchy">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_ITEM_HIERARCHY
+					(
+						PLATFORM_ID,
+						PRODUCT_TYPE_ID,
+                		ITEM_ID,
+                		ITEM_TYPE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+                	) VALUES (?, ?, ?, 'PRODUCT', ?, sysdate(), sysdate())	    			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertModel">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_MODEL
+		    		(
+		    			ID,						
+						MODEL,
+                		INACTIVE_DATE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+            		) VALUES (null, ?, null, ?, sysdate(), sysdate()) 
+            		ON DUPLICATE KEY UPDATE 
+					UPDATION_DATE = sysdate()   			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertDisplayFeature">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_DISPLAY_FEATURES
+		    		(
+		    			ID,
+						DISPLAY_FEATURE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+            		) VALUES (null, ?, ?, sysdate(), sysdate())  
+            		ON DUPLICATE KEY UPDATE 
+					UPDATION_DATE = sysdate()    			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertInteractiveItem">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_ITEMS
+		    		(
+		    			ID,
+						ITEM_NAME,
+                		ITEM_TYPE,
+                		TITLE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+                	) VALUES (null, ?,'INTERACTIVE', ?, ?, sysdate(), sysdate())
+                	ON DUPLICATE KEY UPDATE 
+                	TITLE = ?,
+					UPDATION_DATE = sysdate()		    			    		
+		    	]]>
+			</sql>
+		</query>				
+		
+		<query name="deleteInteractiveHierarchyTable">
+			<sql>
+		    	<![CDATA[
+		    		DELETE FROM SCEA_ES_ITEM_HIERARCHY WHERE item_type='INTERACTIVE' AND INSTALL_ID = ?			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertInteractiveHierarchy">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_ITEM_HIERARCHY
+					(
+						PLATFORM_ID,
+						MODEL_ID,
+						DISPLAY_FEATURE_ID,
+                		ITEM_ID,
+                		ITEM_TYPE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+                	) VALUES (?, ?, ?, ?, 'INTERACTIVE', ?, sysdate(), sysdate())		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertDisplayArea">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_DISPLAY_AREA
+		    		(
+		    			ID,
+						DISPLAY_AREA,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+            		) VALUES (null, ?, ?, sysdate(), sysdate())
+            		ON DUPLICATE KEY UPDATE 
+					UPDATION_DATE = sysdate()      			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertPromoItem">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_ITEMS
+		    		(
+		    			ID,
+						ITEM_NAME,
+                		ITEM_TYPE,
+                		TITLE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+                	) VALUES (null, ?,'PROMO', ?, ?, sysdate(), sysdate())
+                	ON DUPLICATE KEY UPDATE 
+                	TITLE = ?,
+					UPDATION_DATE = sysdate()		    			    		
+		    	]]>
+			</sql>
+		</query>				
+		
+		<query name="deletePromoHierarchyTable">
+			<sql>
+		    	<![CDATA[
+		    		DELETE FROM SCEA_ES_ITEM_HIERARCHY WHERE item_type='PROMO' AND INSTALL_ID = ?   			    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertPromoHierarchy">
+			<sql>
+		    	<![CDATA[
+		    		INSERT INTO SCEA_ES_ITEM_HIERARCHY
+					(
+						PLATFORM_ID,
+						DISPLAY_AREA_ID,
+                		ITEM_ID,
+                		ITEM_TYPE,
+                		INSTALL_ID,
+                		CREATION_DATE,
+                		UPDATION_DATE
+                	) VALUES (?, ?, ?, 'PROMO', ?, sysdate(), sysdate())		    		
+		    	]]>
+			</sql>
+		</query>		
+		
+	</dao>
+	
+	<dao class="com.es.surfbi.dao.jdbc.StoresDAOImpl">
+	<!-- <query name="getdmlistStore">
+			<sql>
+		    	<![CDATA[ 	
+							select id,concat(first_name,' ',last_name) as "DM"
+							from scea_mats_merchandiser dmm
+							where id in 
+							(select merchandiser_id from scea_mats_territory where id in 
+							(select parent_id from scea_mats_territory))
+							and inactive_date is null
+							and install_id = ? order by DM
+		    	]]>
+			</sql>
+		</query> -->
+		
+		
+		<query name="getdmlistStore">
+			<sql>
+		    	<![CDATA[ 	
+							select id,concat(first_name,' ',last_name) as "DM"
+					       	from scea_mats_merchandiser dmm
+					       	where id in
+					       	(select merchandiser_id from scea_mats_territory where id in (select parent_id from scea_mats_territory))
+					       	 and id not in
+		                    (select merchandiser_id from scea_mats_territory where id in
+		                    (select distinct smt.parent_id from scea_mats_territory smt, 
+		                    scea_mats_territory parent
+		                    where smt.install_id = ? and smt.id = parent.parent_id))
+		                    and inactive_date is null
+					        and install_id = ? order by DM
+		    	]]>
+			</sql>
+		</query>
+		<query name="getInteractiveQuantity">
+			<sql>
+		    	<![CDATA[ 	
+							select quantity as `QUANTITY` from SCEA_MATS_STORE_INTERACTIVE where store_id = ? and interactive_id = ? and install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="deleteInteractiveInMaster">
+			<sql>
+		    	<![CDATA[ 	
+							DELETE FROM SCEA_MATS_STORE_INTERACTIVE WHERE store_id=? and interactive_id = ? and install_id = ? 
+		    	]]>
+			</sql>
+		</query>
+			<query name="deleteStoreInteractive">
+			<sql>
+		    	<![CDATA[ 	
+							delete from SCEA_MATS_STORE_PUSH_INTERACTV where id = ? and install_id = ? 
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateInteractiveQuantity">
+			<sql>
+		    	<![CDATA[ 	
+											
+							UPDATE SCEA_MATS_STORE_INTERACTIVE
+							   SET QUANTITY = (QUANTITY - 1)
+							    WHERE INTERACTIVE_ID = ?
+							    AND STOREID = ?
+							    AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStateAbbrList">
+			<sql>
+		    	<![CDATA[ 	
+		    				SELECT id as "State ID",
+								   ABBREVIATION as "State Name"
+							from scea_mats_state
+							WHERE INSTALL_ID = ?
+							order by ABBREVIATION
+		    	]]>
+			</sql>
+		</query>
+		<query name="getTerRepList">
+			<sql>
+		    	<![CDATA[ 	
+		    				SELECT smt.id as ID,CONCAT(CONCAT(smt.name," : "), 
+		    				CONCAT(IFNULL(smm.first_name, 'NA'), " " ,IFNULL(smm.last_name, ''))) as move
+							FROM scea_mats_territory smt
+							LEFT OUTER JOIN  scea_mats_merchandiser smm 
+							on smm.id = smt.MERCHANDISER_ID 
+							where  smt.INSTALL_ID = ?
+						 	AND smt.territory_type  in (1,2,4)
+							AND smt.inactive_date is  null and smm.inactive_date is  null 
+							order by move 
+
+		    	]]>
+			</sql>
+		</query>
+		<query name="getRepOnlyList">
+			<sql>
+		    	<![CDATA[ 	
+		    					select id ,concat( FIRST_NAME,' ',LAST_NAME) as name from scea_mats_merchandiser smm
+								where smm.inactive_date is null 
+								and smm.role_cd = (SELECT ROLE_ID FROM SCEA_ES_ROLES WHERE INSTALL_ID = ? AND ROLE_NAME IN ('PS Representative', 'Field Representative'))
+								and INSTALL_ID = ? order by name
+		    	]]>
+			</sql>
+		</query>
+		<!-- <query name="getRepOnlyList">
+			<sql>
+		    	<![CDATA[ 	
+		    					select id ,concat( FIRST_NAME,' ',LAST_NAME) as name from scea_mats_merchandiser smm
+								where smm.inactive_date is null 
+								and smm.role_cd = (SELECT ROLE_ID FROM SCEA_ES_ROLES WHERE INSTALL_ID = ? AND ROLE_NAME IN ('PS Representative', 'Field Representative'))
+								and INSTALL_ID = ? order by name
+		    	]]>
+			</sql>
+		</query> -->
+		<query name="getPlatformModelList">
+			<sql>
+		    	<![CDATA[ 	
+		    					select distinct id,model from SCEA_ES_MODEL where INTERACTIVE_TYPE_ID in 
+		    					(select ID from scea_es_platforms where NAME in (?))
+								and inactive_date is null 
+								and INSTALL_ID = ? order by model
+		    	]]>
+			</sql>
+		</query>
+		<query name="getInteractiveList">
+			<sql>
+		    	<![CDATA[ 	
+		    	 				SELECT  Smi.Id                                                  AS "id",
+		    					 CONCAT(CONCAT(smit.name, '-'), Smi.Model) AS "name"
+								  FROM Scea_Mats_Interactive_Type Smit,
+								  scea_es_model Smi,
+								  Scea_Mats_Merchant_Interactive Smmi,
+								  scea_mats_store sms
+								WHERE Smit.Id           = Smi.Interactive_Type_Id
+								AND Smi.Id              = Smmi.Interactive_Id
+								AND Smmi.Merchant_Id    = Sms.Merchant_Id
+								AND Smit.Inactive_Date IS NULL
+								AND Smi.Inactive_Date  IS NULL
+								and sms.install_id = ?
+								and sms.id = ?
+								ORDER BY smit.name
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStateTerrList">
+			<sql>
+		    	<![CDATA[ 	
+		    					select id , name from scea_mats_territory where id in
+								( select TERRITORY_ID  from scea_mats_territory_state where STATE_ID in 
+		    					(select ID from scea_mats_state where ABBREVIATION in (?)))
+								and inactive_date is null 
+								and INSTALL_ID = ? order by name
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreIdForArchway">
+			<sql>
+		    	<![CDATA[ 	
+		    					select distinct id  from scea_mats_store where name in (?) 
+								and INSTALL_ID = ? order by id
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreProjectSurveyList">
+			<sql>
+		    	<![CDATA[ 	
+		    					select
+								fs.name as "Survey",
+								date_format(fsr.created_on,'%m/%d/%y') as "Completed On",
+								fq.description as "Question",
+								ifnull(fo.description,fsr.response) as "Answer"
+								from
+								fks_survey_responder fsrd 
+								inner join fks_survey_response fsr on fsrd.id=fsr.survey_responder_id 
+								inner join fks_survey fs on fs.id=fsr.survey_id
+								inner join fks_question fq on fsr.question_id=fq.id 
+								left outer join fks_option fo on fsr.option_id=fo.id
+								where fsrd.store_id=?  and fsrd.project_id=? and fsrd.INSTALL_ID = ? order by Question
+		    	]]>
+			</sql>
+		</query>
+			<query name="getStoreProjectListExport">
+			<sql>
+		    	<![CDATA[ 	
+		    	SELECT
+         SMC.ID AS "Project Number",
+         SMC.NAME AS "Project Name",
+         DATE_FORMAT(STYP.ENDED_ON,'%m/%d/%y') AS "Completed On"
+         FROM
+         SCEA_MATS_CYCLE SMC
+         LEFT OUTER JOIN SCEA_MATS_CYCLE_STORE_RES SMCSR ON SMC.ID=SMCSR.CYCLE_ID
+         LEFT OUTER JOIN SCEA_MATS_STORE SMS ON SMCSR.STORE_ID=SMS.ID
+   		 LEFT OUTER JOIN SCEA_MATS_STORE_VISIT_TYPE STYP ON SMCSR.ID = STYP.CYCLE_STORE_RES_ID AND STYP.ENDED_ON IS NOT NULL 
+         WHERE 1=1
+         AND SMC.ID in (?)
+         AND SMS.ID = ?
+         AND SMC.INSTALL_ID = ? 
+         
+		    	
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreListExport">
+			<sql>
+		    	<![CDATA[ 	
+		    				SELECT 
+								distinct 
+								SMMT.NAME AS "Retailer",
+								SMS.NAME AS "Store",
+								SMS.ADDRESS AS "Address",
+								SMS.CITY AS "City",
+								STT.ABBREVIATION as "State",
+								SMS.ZIP_CODE AS "Zip Code",
+								SMS.PHONE AS "Phone",
+								CONCAT(DM.FIRST_NAME," ",DM.LAST_NAME) AS "DM",
+								CONCAT(RM.FIRST_NAME," ",RM.LAST_NAME) AS "RM",
+								SMT.NAME AS "Territory",
+								CASE WHEN SMM.ID IS NULL THEN 'Non-Merch' ELSE STTY.DESCRIPTION END AS 'Territory Status'
+								FROM SCEA_MATS_STORE SMS INNER JOIN SCEA_MATS_TERRITORY SMT ON SMS.TERRITORY_ID=SMT.ID
+								INNER JOIN SCEA_MATS_MERCHANT SMMT ON SMS.MERCHANT_ID=SMMT.ID
+								INNER JOIN SCEA_MATS_STATE STT ON SMS.STATE_ID=STT.ID
+								INNER JOIN SCEA_MATS_STATUS_TYPE STTY ON SMT.TERRITORY_TYPE=STTY.ID
+								LEFT OUTER JOIN SCEA_MATS_MERCHANDISER SMM ON SMT.MERCHANDISER_ID=SMM.ID
+								LEFT OUTER JOIN SCEA_MATS_STORE_PUSH_INTERACTV INTER ON SMS.ID=INTER.STORE_ID
+								LEFT OUTER JOIN SCEA_ES_MODEL MODEL ON INTER.INTERACTIVE_ID=MODEL.ID
+								LEFT OUTER JOIN SCEA_ES_PLATFORMS PLATFORM ON MODEL.INTERACTIVE_TYPE_ID=PLATFORM.ID
+								LEFT OUTER JOIN SCEA_MATS_TERRITORY DMTERR ON SMT.PARENT_ID=DMTERR.ID
+								LEFT OUTER JOIN SCEA_MATS_MERCHANDISER DM ON DM.ID=DMTERR.MERCHANDISER_ID
+								LEFT OUTER JOIN SCEA_MATS_TERRITORY RMTERR ON DMTERR.PARENT_ID=RMTERR.ID
+								LEFT OUTER JOIN SCEA_MATS_MERCHANDISER RM ON RM.ID=RMTERR.MERCHANDISER_ID
+								WHERE 1 = 1
+								AND SMS.INSTALL_ID = ? 
+		    	]]>
+			</sql>
+		</query>
+	<query name="getStoresList">
+			<sql>
+		    	<![CDATA[		    	
+		    			SELECT 	distinct 
+								SMS.ID AS "Store ID",
+								SMMT.NAME AS "Merchant",
+								SMMT.ID AS "MERCHANT ID",
+								SMS.NAME AS "Store",
+								SMS.ADDRESS AS "Address",
+								SMS.ADDRESS2 AS "Address2",
+								SMS.CITY AS "City",
+								SMS.ZIP_CODE AS "Zip",
+								SMS.PHONE AS "Phone",
+								SMT.NAME AS "Territory",
+								SMT.ID AS "Territory ID",
+								CONCAT(SMM.FIRST_NAME," ",SMM.LAST_NAME) AS "Playstation Rep",
+								CONCAT(DM.FIRST_NAME," ",DM.LAST_NAME) AS "DM",
+								CONCAT(RM.FIRST_NAME," ",RM.LAST_NAME) AS "RM",
+								(CASE WHEN SMM.ID IS NULL THEN 'Non-Merch' ELSE STTY.DESCRIPTION END) AS 'Territory Status',
+								STT.ABBREVIATION as "State",
+								STT.ID AS "STATE ID",
+								STT.NAME as "StateName",
+								SMS.CODE as "Code",
+								SMS.RATING as "Rating",
+								(CASE
+								WHEN SMS.INACTIVE_DATE is not null THEN 'InActive'
+								WHEN SMS.INACTIVE_DATE is null  THEN 'Active' 
+								END)	AS "Status",
+								GEO.LATITUD AS "LATITUDE",
+                                GEO.LONGITUD AS "LONGITUDE",
+                                sms.store_Type AS "STORE_TYPE"                            						
+								FROM SCEA_MATS_STORE SMS INNER JOIN SCEA_MATS_TERRITORY SMT ON SMS.TERRITORY_ID=SMT.ID
+								INNER JOIN SCEA_MATS_MERCHANT SMMT ON SMS.MERCHANT_ID=SMMT.ID
+								INNER JOIN SCEA_MATS_STATE STT ON SMS.STATE_ID=STT.ID
+								INNER JOIN SCEA_MATS_STATUS_TYPE STTY ON SMT.TERRITORY_TYPE=STTY.CODE
+								LEFT OUTER JOIN SCEA_MATS_MERCHANDISER SMM ON SMT.MERCHANDISER_ID=SMM.ID
+								LEFT OUTER JOIN SCEA_MATS_STORE_PUSH_INTERACTV INTER ON SMS.ID=INTER.STORE_ID
+								LEFT OUTER JOIN SCEA_ES_MODEL MODEL ON INTER.INTERACTIVE_ID=MODEL.ID
+								LEFT OUTER JOIN SCEA_ES_PLATFORMS PLATFORM ON MODEL.INTERACTIVE_TYPE_ID=PLATFORM.ID
+								LEFT OUTER JOIN SCEA_MATS_TERRITORY DMTERR ON SMT.PARENT_ID=DMTERR.ID
+								LEFT OUTER JOIN SCEA_MATS_MERCHANDISER DM ON DM.ID=DMTERR.MERCHANDISER_ID
+								LEFT OUTER JOIN SCEA_MATS_TERRITORY RMTERR ON DMTERR.PARENT_ID=RMTERR.ID
+								LEFT OUTER JOIN SCEA_MATS_MERCHANDISER RM ON RM.ID=RMTERR.MERCHANDISER_ID
+								LEFT OUTER JOIN SCEA_MATS_STORE_GEOLOCATION GEO ON SMS.ID = GEO.STORE_ID
+								LEFT OUTER JOIN
+								(
+								select STORE_ID, value from scea_mats_store_profile_info
+								where category='ACV' and install_id = :INSTALLID 
+								) ACV ON ACV.STORE_ID=SMS.ID
+								LEFT OUTER JOIN
+								(
+								select STORE_ID, value from scea_mats_store_profile_info
+								where category='Customer Type' and install_id = :INSTALLID 
+								) CT ON CT.STORE_ID=SMS.ID
+								LEFT OUTER JOIN
+								(
+								select STORE_ID, value from scea_mats_store_profile_info
+								where category='Space Desc' and install_id = :INSTALLID 
+								) SD ON SD.STORE_ID=SMS.ID
+								LEFT OUTER JOIN
+								(
+								select STORE_ID, value from scea_mats_store_profile_info
+								where category='End Cap Size' and install_id = :INSTALLID 
+								) ECS ON ECS.STORE_ID=SMS.ID
+								LEFT OUTER JOIN
+								(
+								select STORE_ID, value from scea_mats_store_profile_info
+								where category='Endcap Desc' and install_id = :INSTALLID 
+								) ECD ON ECD.STORE_ID=SMS.ID
+								LEFT OUTER JOIN
+								(
+								select STORE_ID, value from scea_mats_store_profile_info
+								where category='Store Type' and install_id = :INSTALLID 
+								) ST ON ST.STORE_ID=SMS.ID
+								WHERE 1=1
+								:INACTIVE
+                                :STORETYPE								
+								AND SMS.NAME LIKE ?
+								AND IFNULL(SMS.CREATED_ON,SYSDATE()) BETWEEN IFNULL(date(?),'01/01/90') AND IFNULL(date(?),SYSDATE()+1)
+								AND SMS.INSTALL_ID = ?
+								
+								        
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertStore">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_STORE
+						(
+						    ID,
+						    TERRITORY_ID,
+						    MERCHANT_ID,
+						    STATE_ID,
+						    NAME,
+						    ADDRESS,
+						    ADDRESS2,
+						    CITY,
+						    ZIP_CODE,
+						    PHONE,
+						    FAX,
+						    COMMENTS,
+						    CREATED_ON,
+						    INACTIVE_DATE,
+						    CODE,
+						    STATUS,
+						    CREATED_BY,
+						    MODIFIED_BY,
+						    MODIFIED_ON,
+						    RATING,
+						    PROVINCE,
+                            INSTALL_ID,
+                            STORE_TYPE
+                        ) VALUES (null,?,?,?,?,?,?,?,?,?,null,null,sysdate(),null,?,2,null,null,sysdate(),?,null,?,?)
+						ON DUPLICATE KEY UPDATE 
+	                	MERCHANT_ID = ?,
+	                	NAME = ?,
+	                	ADDRESS = ?,
+	                	ADDRESS2 =?,
+	                	CITY = ?,
+		    			STATE_ID = ?,
+		    			ZIP_CODE = ?,
+		    			PHONE = ?,
+		    			TERRITORY_ID = ?,
+		    			STORE_TYPE = ?,
+		    			MODIFIED_ON = sysdate()
+		    	 	]]>
+			</sql>
+		</query>
+		
+		<query name="insertLatitudeLongitude">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_STORE_GEOLOCATION
+						(
+						    STORE_ID,
+						    LONGITUD,
+						    LATITUD,
+						    INACTIVE_DATE,
+						    INSTALL_ID
+						) VALUES (?,?,?,null,?)
+						ON DUPLICATE KEY UPDATE 
+						LONGITUD = ?,
+					    LATITUD = ?
+					    						
+		    	 	]]>
+			</sql>
+		</query> 
+		
+		<query name="getLatitudeLongitude">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT LATITUD as LATITUDE, LONGITUD as LONGITUDE FROM SCEA_MATS_STORE_GEOLOCATION
+						WHERE STORE_ID = ? and INSTALL_ID = ?
+					    						
+		    	 	]]>
+			</sql>
+		</query>
+		
+		<query name="updateLatitudeLongitude">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_STORE_GEOLOCATION
+						SET LONGITUD = ?,
+					    LATITUD = ?
+					    WHERE STORE_ID = ?
+					    AND INSTALL_ID = ?
+											
+		    	 	]]>
+			</sql>
+		</query>
+		
+		<query name="checkStoreAlreadyExists">
+			<sql>
+		    	<![CDATA[ 	
+	    	 				select s.ID from SCEA_MATS_STORE s, SCEA_MATS_STORE_GEOLOCATION geo
+	    	 				where s.ID = geo.STORE_ID and s.NAME = ? and s.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updateStoreGeoData">
+			<sql>
+		    	<![CDATA[ 	
+	    	 				update SCEA_MATS_STORE_GEOLOCATION set LATITUD = ?, LONGITUD = ?
+							where STORE_ID = ? and INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="deleteStoreGeoData">
+			<sql>
+		    	<![CDATA[ 	
+	    	 				delete from SCEA_MATS_STORE_GEOLOCATION 
+							where STORE_ID = (select ID from SCEA_MATS_STORE where NAME = ? and INSTALL_ID = ?)
+							and INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertStoreGeoData">
+			<sql>
+		    	<![CDATA[ 	
+		    				insert into SCEA_MATS_STORE_GEOLOCATION
+		    				(STORE_ID, LATITUD, LONGITUD, INSTALL_ID)
+		    				VALUES ( (select ID from SCEA_MATS_STORE where NAME = ? and INSTALL_ID = ?), ?, ?, ?)
+	    	 				
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updateStore">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_STORE SET ID=?,
+		    			TERRITORY_ID = ?,
+		    			MERCHANT_ID =?,
+		    			STATE_ID =?,
+		    			NAME=?,
+		    			ADDRESS=?,
+		    			ADDRESS2=?,
+		    			CITY=?,
+						ZIP_CODE=?,
+						PHONE=?,
+						FAX=null,
+						COMMENTS=null,
+						INACTIVE_DATE=null,
+						CODE=?,
+						STATUS=2,
+						CREATED_BY=null,
+						MODIFIED_BY=null,
+						MODIFIED_ON=sysdate(),
+						RATING=?,
+						PROVINCE=null,
+                        INSTALL_ID=?,
+                        STORE_TYPE =?
+		    			WHERE ID =?
+		    									    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateStoreModified">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_STORE SET MODIFIED_ON = sysdate() WHERE ID = ? AND INSTALL_ID = ? ;
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<!-- <query name="deleteStoreProfile">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM SCEA_MATS_STORE_PUSH_INTERACTV WHERE STORE_ID = ? 
+						AND INTERACTIVE_ID = (select id from scea_es_platforms where name = ?)
+						AND INSTALL_ID = ?
+		    		
+		    	]]>
+			</sql>
+		</query>  -->
+		<query name="deleteStoreInfo">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM SCEA_MATS_STORE WHERE NAME = ? AND INSTALL_ID = ?
+				]]>
+			</sql>
+		</query> 
+		<query name="inactiveStore">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_STORE SET INACTIVE_DATE = sysdate(),MODIFIED_ON = sysdate() WHERE NAME = ? AND INSTALL_ID = ? 
+				]]>
+			</sql>
+		</query> 
+		<query name="inactiveStoreUI">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_STORE SET INACTIVE_DATE = ?,MODIFIED_ON = sysdate() WHERE ID = ? AND INSTALL_ID = ? 
+				]]>
+			</sql>
+		</query> 
+		<query name="deleteStoreProfile">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM SCEA_MATS_STORE_PROFILE_INFO WHERE STORE_ID = ? 
+		    			AND CATEGORY = ? AND INSTALL_ID = ?
+				]]>
+			</sql>
+		</query> 
+		<query name="deleteStoreTraits">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM SCEA_MATS_STORE_PROFILE_INFO WHERE STORE_ID = ? 
+		    			AND INSTALL_ID = ?
+				]]>
+			</sql>
+		</query> 
+		<query name="deleteStoreTraitsUI">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM SCEA_MATS_STORE_PROFILE_INFO WHERE ID = ? AND STORE_ID = ? 
+		    			AND INSTALL_ID = ?
+				]]>
+			</sql>
+		</query>
+		<query name="deleteStoreGeoTraits">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM SCEA_MATS_STORE_TRANSIT_INFO WHERE STORE_ID = ? 
+		    			AND INSTALL_ID = ?
+				]]>
+			</sql>
+		</query>
+		<query name="insertUploadSummary">
+			<sql>
+		    	<![CDATA[ 	
+		    			INSERT INTO SCEA_ES_UPLOADED_EXCEL_STATUS
+		    			(
+						ID,
+						FILE_NAME,
+						FILE,
+						UPLOADED_DATE,
+						UPLOADED_BY,
+						BUG_DESCRIPTION_STORE,
+						BUG_DESCRIPTION_TRANSIT,
+						BUG_DESCRIPTION_PROFILE,
+						BUG_DESCRIPTION_INTERACTIVE,
+						INSERTED_RECORDS,
+						UPDATED_RECORDS,
+						DELETED_RECORDS,
+						UNPROCESSED_RECORDS,
+						STATUS,
+						INSTALL_ID)
+						VALUES
+						(null,?,?,now(),?,?,?,?,?,?,?,?,?,?,?)
+						
+		    	]]>
+			</sql>
+		</query>
+		<query name="getUploadStatusInfo">
+			<sql>
+		    	<![CDATA[ 	
+				    			SELECT ID,FILE_NAME,DATE_FORMAT(UPLOADED_DATE,'%m/%d/%y %l:%i %p') AS UPLOADED_DATE,UPLOADED_BY,STATUS
+								FROM SCEA_ES_UPLOADED_EXCEL_STATUS WHERE DATE(UPLOADED_DATE) BETWEEN STR_TO_DATE(?,'%m/%d/%y') AND STR_TO_DATE(?,'%m/%d/%y')
+								AND INSTALL_ID = ? ORDER BY UPLOADED_DATE DESC
+		    	]]>
+			</sql>
+		</query>
+		<query name="getUploadReportInfo">
+			<sql>
+		    	<![CDATA[ 	
+				    		SELECT BUG_DESCRIPTION_STORE,BUG_DESCRIPTION_TRANSIT,BUG_DESCRIPTION_PROFILE,BUG_DESCRIPTION_INTERACTIVE,INSERTED_RECORDS,
+				    		UPDATED_RECORDS,DELETED_RECORDS,UNPROCESSED_RECORDS
+							FROM SCEA_ES_UPLOADED_EXCEL_STATUS WHERE ID = ? AND FILE_NAME = ? AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		
+		<query name="deleteStoreGeoTraitsUI">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM SCEA_MATS_STORE_TRANSIT_INFO WHERE ID = ? AND STORE_ID = ? 
+		    			AND INSTALL_ID = ?
+				]]>
+			</sql>
+		</query>
+		
+				<query name="deleteStoreTransit">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE FROM SCEA_MATS_STORE_TRANSIT_INFO WHERE STORE_ID = ? 
+		    			AND CATEGORY = ? AND INSTALL_ID = ?
+				]]>
+			</sql>
+		</query>
+		
+		
+		<query name="getTerritoryId">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select id
+						from scea_mats_Territory
+						where upper(name) = upper(?)
+						and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStateId">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select id
+						from scea_mats_state
+						where upper(name) = upper(?)
+						
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStateIdExcel">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select id
+						from scea_mats_state
+						where upper(abbreviation) = upper(?)
+						and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="getMerchantId">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select id from SCEA_MATS_MERCHANT 
+		    			where upper(name) = upper(?)
+		    			and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreId">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select id,territory_id from SCEA_MATS_STORE 
+		    			where upper(name) = upper(?)
+		    			and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="getInteractiveId">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select id from scea_es_model where  model = ? 
+		    			and interactive_type_id = (select id from scea_es_platforms where name= ? )
+		    			and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="insertStoreTransit">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_STORE_TRANSIT_INFO
+						(
+						    ID,
+						    STORE_ID,
+						    CATEGORY,
+						    VALUE,
+						    INSTALL_ID
+						) VALUES (null,?,?,?,?)
+			    		ON DUPLICATE KEY UPDATE 
+	                	VALUE = ? 
+						
+		    	]]>
+			</sql>
+		</query>
+		<query name="insertStoreProfile">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_STORE_PROFILE_INFO
+						(
+						    ID,
+						    STORE_ID,
+						    CATEGORY,
+						    VALUE,
+						    INSTALL_ID,
+						    UPDATED_BY,
+						    UPDATED_ON
+						) VALUES (null,?,?,?,?,null,null)
+						ON DUPLICATE KEY UPDATE 
+	                	VALUE = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="insertStoreTraits">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_STORE_PROFILE_INFO
+						(
+						    ID,
+						    STORE_ID,
+						    CATEGORY,
+						    VALUE,
+						    INSTALL_ID,
+						    UPDATED_BY,
+						    UPDATED_ON
+						) VALUES (null,?,?,?,?,null,null)
+							    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateStoreInteractiveTraits">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE scea_mats_store_push_interactv set INTERACTIVE_CONSOLE_NAME = ?,
+		    			INTERACTIVE_SERIALNUMBER = ?,FIXTURE_SERIALNUMBER = ?,COMMENTS = ?,
+		    			INSTALL_DATE = DATE(STR_TO_DATE(?,'%m/%d/%y')),LANGUAGE = ?,HARDWIRED = ?,SYSTEM_NAME = ?,
+		    			MAC_ADDRESS = ?,IP_ADDRESS = ?,FIRMWARE_VERSION = ?,NOTES = ?,NAT_TYPE = ?
+						where ID = ? and STORE_ID = ? and INSTALL_ID =  ?
+												    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="AddStoreInteractiveTraitsUI">
+			<sql>
+		    	<![CDATA[ 	
+		    			insert into `scea_mats_store_push_interactv`(`ID`,`STORE_ID`,`INTERACTIVE_ID`,`INTERACTIVE_SERIALNUMBER`,
+		    			`INTERACTIVE_CONSOLE_NAME`,`FIXTURE_SERIALNUMBER`,`FIXTURE_NAME`,`INSTALL_DATE`,`FIRST_NAME`,`LAST_NAME`,
+		    			`COMMENTS`,`MAC_ADDRESS`,`IP_ADDRESS`,`NAT_TYPE`,`NOTES`,`INSTALL_ID`,`QUANTITY`,`LANGUAGE`,`HARDWIRED`,`SYSTEM_NAME`,
+		    			`FIRMWARE_VERSION`) values (null,?,?,?,?,?,null,str_to_date (?, '%m/%d/%y'),null,null,?,?,?,?,?,?,null,?,?,?,?)											    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="AddStoreInteractiveTraitsMasterUI">
+			<sql>
+		    	<![CDATA[ 	
+		    		insert into `scea_mats_store_interactive`(`STORE_ID`,`INTERACTIVE_ID`,`QUANTITY`,`INTERACTIVEID`,`STOREID`,`INSTALL_DATE`,
+		    		`FIRST_NAME`,`LAST_NAME`,`COMMENTS`,`SOURCE`,`STORE_NAME`,`INSTALL_ID`) 
+		    		values (?,?,1,?,?,str_to_date (?, '%m/%d/%y'),null,null,?,null,null,?) ON DUPLICATE KEY UPDATE QUANTITY=QUANTITY+1;											    		
+		    	]]>
+			</sql>
+		</query>
+			<query name="getInteractiveIdPlatform">
+			<sql>
+		    	<![CDATA[ 	
+		    			select id from scea_es_model where  model = ? 
+		    			and interactive_type_id in (select id from scea_es_platforms where name= ? and install_id = ? )
+		    			and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="insertStoreGeoTraits">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_STORE_TRANSIT_INFO
+						(
+						    ID,
+						    STORE_ID,
+						    CATEGORY,
+						    VALUE,
+						    INSTALL_ID
+						  ) VALUES (null,?,?,?,?)
+							    		
+		    	]]>
+			</sql>
+		</query>
+			<query name="insertStorePushInteractive">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_STORE_PUSH_INTERACTV
+						(
+						    ID,
+						    STORE_ID,
+						    INTERACTIVE_ID,
+						    INTERACTIVE_SERIALNUMBER,
+						    INTERACTIVE_CONSOLE_NAME,
+						    FIXTURE_SERIALNUMBER,
+						    FIXTURE_NAME,
+						    INSTALL_DATE,
+						    FIRST_NAME,
+						    LAST_NAME,
+						    COMMENTS,
+						    MAC_ADDRESS,
+						    IP_ADDRESS,
+						    NAT_TYPE,
+						    NOTES,
+						    INSTALL_ID,
+						    QUANTITY
+						) VALUES (null,?,?,?,?,?,?,null,null,null,null,null,null,null,null,?,?)
+						
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateStorePushInteractive">
+			<sql>
+		    	<![CDATA[ 	
+		    	   
+		    			UPDATE scea_mats_store_push_interactv SET INTERACTIVE_SERIALNUMBER = ?,QUANTITY = ?
+						WHERE STORE_ID = ?
+						AND INTERACTIVE_ID = ?
+						AND INTERACTIVE_SERIALNUMBER = ?
+						AND INSTALL_ID = ?
+						
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="deleteStorePushInteractive">
+			<sql>
+		    	<![CDATA[ 	
+		    			    			            	
+	                	DELETE FROM SCEA_MATS_STORE_PUSH_INTERACTV WHERE STORE_ID = ? 
+		    			AND INTERACTIVE_ID = ? AND INTERACTIVE_SERIALNUMBER = ? AND INTERACTIVE_CONSOLE_NAME = ? AND FIXTURE_SERIALNUMBER = ?
+		    			AND FIXTURE_NAME = ? AND INSTALL_ID = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+			<query name="insertStoreInteractive">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO SCEA_MATS_STORE_INTERACTIVE
+						(
+						    STORE_ID,
+						    INTERACTIVE_ID,
+						    QUANTITY,
+						    INTERACTIVEID,
+						    STOREID,
+						    INSTALL_DATE,
+						    FIRST_NAME,
+						    LAST_NAME,
+						    COMMENTS,
+						    SOURCE,
+						    STORE_NAME,
+						    INSTALL_ID
+						) VALUES ()
+		    		
+		    	]]>
+			</sql>
+		</query>
+			<query name="getStoreDetails">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			SELECT 
+						SMS.NAME AS NAME,
+						CONCAT(ADDRESS,' ',CITY) AS ADDRESS,
+						SMST.ABBREVIATION AS STATE,
+						SMS.ZIP_CODE AS ZIP,
+						SMS.PHONE AS PHONE,
+						SMS.CITY,
+                        SMM.NAME AS MERCHANT,
+                        SMS.STORE_TYPE
+						FROM SCEA_MATS_STORE SMS
+						INNER JOIN SCEA_MATS_STATE SMST ON SMS.STATE_ID=SMST.ID
+						INNER JOIN SCEA_MATS_MERCHANT SMM ON SMS.MERCHANT_ID=SMM.ID
+						WHERE 1=1
+						AND SMS.ID=? AND SMS.INSTALL_ID = ?
+					
+		    	]]>
+			</sql>
+		</query>
+			<query name="getInteractiveForStoreList">
+			<sql>
+		    	<![CDATA[ 	
+		    			SELECT 
+						SMIT.NAME,
+						SEM.MODEL
+						FROM
+						SCEA_MATS_STORE_INTERACTIVE SMSI
+						LEFT OUTER JOIN SCEA_ES_MODEL SEM ON SMSI.INTERACTIVE_ID=SEM.ID
+						LEFT OUTER JOIN scea_es_platforms SMIT ON SEM.INTERACTIVE_TYPE_ID=SMIT.ID
+						LEFT OUTER JOIN 
+						(SELECT STORE_ID,INTERACTIVE_ID,COUNT(*) QTY FROM SCEA_MATS_STORE_PUSH_INTERACTV 
+						GROUP BY STORE_ID,INTERACTIVE_ID) SNOS ON SNOS.STORE_ID=SMSI.STORE_ID AND SNOS.INTERACTIVE_ID=SEM.ID
+						WHERE 1=1
+						AND SMSI.STORE_ID=? AND SMSI.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getTraitsForStoreList">
+			<sql>
+		    	<![CDATA[ 	
+		    			SELECT category,value,id as `Trait Id`
+						FROM scea_mats_store_profile_info prof
+						WHERE store_id=? AND prof.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getGeoTraitsForStore">
+			<sql>
+		    	<![CDATA[ 	
+		    			SELECT category ,value,id as `Trait Id` 
+						FROM SCEA_MATS_STORE_TRANSIT_INFO sti
+						WHERE store_id= ? AND sti.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreInteractiveTraitsInfo">
+			<sql>
+		    	<![CDATA[ 	
+		    			SELECT CONCAT(smit.name,"-", smi.model) as `fixture_name`,
+					       	push.INTERACTIVE_SERIALNUMBER AS `interactive_serialnumber`,
+					       	push.INTERACTIVE_CONSOLE_NAME AS `interactive_console_name`,
+					        push.FIXTURE_SERIALNUMBER AS `fixture_serialnumber`,
+					       	DATE_FORMAT(push.INSTALL_DATE, '%m/%d/%y') AS `install_date`,
+					       	push.id AS  `Id`,
+					       	push.interactive_id AS  `Interactive Id`,
+		                 	push.mac_address as `MAC Address` ,
+		                 	push.ip_address as `IP Address` ,
+		                 	push.nat_type as `NAT TYPE` ,
+		                 	push.notes as `NOTES` ,
+		                 	push.language as `LANGUAGE` ,
+		                 	push.hardwired as `HARDWIRED` ,
+		                	push.system_name as `SYSTEM NAME` ,
+		                 	push.firmware_version as `FIRMWARE VERSION` ,
+					       	push.COMMENTS AS `comments`
+							  FROM SCEA_MATS_STORE_PUSH_INTERACTV push,
+					       scea_es_model smi,
+					       scea_es_platforms smit
+							  WHERE     smi.id = push.interactive_id
+					       AND smit.id = smi.interactive_type_id
+					       AND store_id = ? 
+						   AND push.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStoreInteractives">
+			<sql>
+		    	<![CDATA[ 	
+		    			SELECT push.INTERACTIVE_SERIALNUMBER AS `interactive_serialnumber`,
+					       	push.INTERACTIVE_CONSOLE_NAME AS `interactive_console_name`,
+					        push.FIXTURE_SERIALNUMBER AS `fixture_serialnumber`,
+					       	DATE_FORMAT(push.INSTALL_DATE, '%m/%d/%y') AS `install_date`,
+					       	push.id AS  `push_interactive_Id`,
+					       	push.interactive_id AS  `Interactive_Id`,
+		                 	push.COMMENTS AS `comments`,
+		                 	push.store_id AS `store_id`					       	
+						    FROM SCEA_MATS_STORE_PUSH_INTERACTV push
+						    WHERE id in (?)
+						    AND push.INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertStoreInterctvRunningLogs">
+			<sql>
+		    	<![CDATA[ 	
+		    			insert into scea_es_change_logs (STORE_ID, LOG1,LOG1_1,LOG2,LOG2_1,LOG3,LOG3_1,LOG4,LOG4_1,LOG5,LOG5_1,LOG6,LOG6_1, CHANGED_DATE, CHANGED_BY, CHANGE_TYPE, INSTALL_ID, LOG_REQUESTER, LOG_MODULE)
+						VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,SYSDATE(),?,?,?,?,'STORE_INTERACTIVE_LOGS')
+		    	]]>
+			</sql>
+		</query>	
+		
+		<query name="getStoreComments">
+			<sql>
+		    	<![CDATA[ 	
+		    			select store_comment, DATE_FORMAT(created_on, '%m/%d/%y') as "Creation Date" 
+						from scea_mats_store_comments where store_id = ? and install_id = ? order by created_on desc
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreCompletedVisitsList">
+			<sql>
+		    	<![CDATA[ 	
+		    			SELECT 
+						DISTINCT
+						CONCAT(SMM.FIRST_NAME,' ',SMM.LAST_NAME) AS NAME,
+						DATE_FORMAT(SMRSV.START_TIME,'%m/%d/%y') AS VISIT_DATE
+						FROM SCEA_MATS_ROUTE_STORE_VISIT SMRSV
+						INNER JOIN SCEA_MATS_ROUTE R ON SMRSV.ROUTE_ID=R.ID
+						INNER JOIN SCEA_MATS_MERCHANDISER SMM ON R.MERCHANDISER_ID=SMM.ID 
+						WHERE DATE(SMRSV.START_TIME) BETWEEN STR_TO_DATE(?,'%m/%d/%y') AND STR_TO_DATE(?,'%m/%d/%y') 
+						AND SMRSV.STORE_ID =?
+						AND SMRSV.INSTALL_ID = ?
+						ORDER BY SMRSV.START_TIME DESC
+		    	]]>
+			</sql>
+		</query>
+				<query name="getStoreUpcomingVisitsList">
+			<sql>
+		    	<![CDATA[ 	
+		    			
+						SELECT 
+						DATE_FORMAT(CAL.MEETING_DATE,'%b %d,%Y') AS MEETING_DATE,
+						CONCAT(SMM.FIRST_NAME,' ',SMM.LAST_NAME) AS PLAYSTATION_REP,
+						COMMENTS AS COMMENTS
+						FROM scea_es_mats_calendar CAL INNER JOIN 
+						SCEA_MATS_MERCHANDISER SMM ON CAL.EMP_ID=SMM.ID
+					 	AND CAL.START_TIME >= now()
+						AND CAL.STORE_ID =?
+						AND CAL.INSTALL_ID = ?
+						ORDER BY  MEETING_DATE
+						LIMIT 4
+				]]>
+			</sql>
+		</query>
+		
+			<query name="getStoresAssignedToTerritory">
+			<sql>
+		    	<![CDATA[ 	
+  			             	 			SELECT 	distinct
+												SMS.ID AS "Store ID",
+				                				SMS.NAME AS "Store",
+												SMS.ADDRESS AS "Address",
+												SMS.CITY AS "City",
+												SMS.ZIP_CODE AS "Zip",
+												SMS.PHONE AS "Phone",
+												SMT.NAME AS "Territory",
+												CONCAT(SMM.FIRST_NAME," ",SMM.LAST_NAME) AS "Playstation Rep",
+												STT.ABBREVIATION as "State"
+						                FROM
+						                SCEA_MATS_TERRITORY SMT LEFT JOIN  SCEA_MATS_MERCHANDISER SMM ON SMT.MERCHANDISER_ID=SMM.ID,
+						                SCEA_MATS_STORE SMS LEFT JOIN SCEA_MATS_STATE STT ON SMS.STATE_ID=STT.ID
+						                WHERE 1=1
+						                AND SMS.TERRITORY_ID=SMT.ID
+						                AND SMT.ID = ?						                
+		    	]]>
+			</sql>
+		</query>
+			<query name="getStoreTraits">
+			<sql>
+		    	<![CDATA[ 	
+		    		    	SELECT category,value,CONCAT(SMM.FIRST_NAME,' ',SMM.LAST_NAME) AS UPDATED_BY, 
+							DATE_FORMAT(PROF.UPDATED_ON,'%m/%d/%y') AS UPDATED_ON
+							FROM scea_mats_store_profile_info prof
+							LEFT OUTER JOIN SCEA_MATS_MERCHANDISER SMM ON PROF.UPDATED_BY=SMM.ID
+							WHERE store_id=? 
+					
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertStoreProjectMapping">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			INSERT INTO scea_mats_cycle_store_res(ID,CYCLE_ID,STORE_ID,MATS_STORE_ID,INSTALL_ID)
+						select distinct null,tbl.id,? ,?,? from (select id from scea_mats_cycle where id in (?)) tbl;
+		    		
+		    	]]>
+			</sql>
+		</query>
+		<query name="insertStoreProjectSurveyMapping">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    	
+		    			INSERT INTO scea_mats_cycle_str_res_survey(CYCLE_STORE_RES_ID,SURVEY_ID,IS_VISIBLE,INSTALL_ID)
+						select tb1.id,tbl2.survey_id,tbl2.IS_VISIBLE,tbl2.INSTALL_ID from
+						(select id,cycle_id from SCEA_MATS_CYCLE_STORE_RES where store_id = ?) tb1,
+						(select distinct survey_id,IS_VISIBLE,sur.INSTALL_ID,scmsr.cycle_id from scea_mats_cycle_str_res_survey sur, 
+						SCEA_MATS_CYCLE_STORE_RES scmsr
+						WHERE scmsr.ID = sur.cycle_store_res_id 
+						and  cycle_store_res_id in (select id from SCEA_MATS_CYCLE_STORE_RES where cycle_id in (?))) tbl2
+						where tb1.cycle_id=tbl2.cycle_id
+		    			
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getMerchantId">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select id
+						from scea_mats_merchant
+						where upper(name) = upper(?) and install_id = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStoreInfo">
+			<sql>
+		    	<![CDATA[ 	
+		    	select name as "Territory" from scea_mats_territory smt
+		    	where id = (select SMS.TERRITORY_ID from SCEA_MATS_STORE SMS where SMS.id = ?)
+		    	and INSTALL_ID = ?
+		    			
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreAndTerrInfo">
+            <sql>
+                <![CDATA[     
+                select id as "store_id", territory_id as "territory_id" from scea_mats_store sms
+                where id in (?)
+                and INSTALL_ID = ?
+                        
+                ]]>
+            </sql>
+        </query>
+        <query name="getStoreAndTerrInfoWithNames">
+            <sql>
+                <![CDATA[     
+                select id as "store_id", territory_id as "territory_id" from scea_mats_store sms
+                where name in (?)
+                and INSTALL_ID = ?
+                        
+                ]]>
+            </sql>
+        </query>
+        <query name="insertTerrRunningLogsForMoveStores">
+            <sql>
+                <![CDATA[     
+                insert into scea_es_change_logs (LOG1,LOG1_1,store_id,changed_date,changed_by,change_type,install_id,LOG_REQUESTER,LOG_MODULE)
+                values (?,?,?,sysdate(),?,?,?,?,'TERRITORY_LOGS')
+                        
+                ]]>
+            </sql>
+        </query>
+		<query name="updateStoreTerritory">
+			<sql>
+		    	<![CDATA[ 	
+		    				update scea_mats_store set MODIFIED_ON = sysdate(),territory_id=?
+							where id in (?) and install_id = ?;
+		    	
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateStoreRep">
+			<sql>
+		    	<![CDATA[ 	
+		    	update scea_mats_store set MODIFIED_ON = sysdate(),
+		    	territory_id=(select id from scea_mats_territory where merchandiser_id=?)
+				where id in (?) and install_id = ?;
+		    	
+		    	]]>
+			</sql>
+		</query>
+		
+		
+		<query name="getStoreProjectList">
+			<sql>
+		    	<![CDATA[ 	
+		    	SELECT
+         SMC.ID AS "Project Number",
+         SMC.NAME AS "Project Name",
+         COUNT(SMS.ID) AS "Number of Stores",
+         ROUND(COUNT(DISTINCT STYP.ID)*100/COUNT(DISTINCT SMS.ID),2) AS "Completion%",
+         DATE_FORMAT(SMC.CREATED_ON,'%m/%d/%y') AS "Created On",
+         SMC.CREATED_BY AS "Created By",
+         DATE_FORMAT(SMC.START_DATE,'%m/%d/%y') AS "Start Date",
+         DATE_FORMAT(SMC.END_DATE,'%m/%d/%y') AS "End Date",
+         CASE
+         WHEN SMC.STATUS = 'PUBLISHED' AND SMC.END_DATE < SYSDATE() THEN 'Closed'
+         WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() BETWEEN SMC.START_DATE AND SMC.END_DATE THEN 'Active'
+         WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() < SMC.START_DATE THEN 'Scheduled'
+         WHEN SMC.STATUS = 'DRAFT' THEN 'Draft'
+         END
+         AS "Status"
+         FROM
+         SCEA_MATS_CYCLE SMC
+         INNER JOIN SCEA_MATS_CYCLE_TYPE SMCT ON SMC.CYCLE_TYPE_ID=SMCT.ID
+         LEFT OUTER JOIN SCEA_MATS_CYCLE_STORE_RES SMCSR ON SMC.ID=SMCSR.CYCLE_ID
+         LEFT OUTER JOIN SCEA_MATS_STORE SMS ON SMCSR.STORE_ID=SMS.ID
+         LEFT OUTER JOIN SCEA_MATS_MERCHANT SMM ON SMS.MERCHANT_ID=SMM.ID
+         LEFT OUTER JOIN SCEA_MATS_TERRITORY SMT ON SMS.TERRITORY_ID=SMT.ID
+         LEFT OUTER JOIN SCEA_MATS_MERCHANDISER SMME ON SMT.MERCHANDISER_ID=SMME.ID
+         LEFT OUTER JOIN SCEA_MATS_STORE_VISIT_TYPE STYP ON SMCSR.ID = STYP.CYCLE_STORE_RES_ID AND STYP.ENDED_ON IS NOT NULL
+         WHERE 1=1
+         AND SMM.ID=?
+         AND SMC.END_DATE >= SYSDATE()
+         AND SMC.INSTALL_ID = ? 
+         GROUP BY
+         SMC.ID,SMC.NAME,SMC.CREATED_ON,
+         SMC.CREATED_BY,SMC.START_DATE,SMC.END_DATE,
+         SMC.STATUS
+		    	
+		    	]]>
+			</sql>
+		</query>
+		
+		
+		<query name="checkStoreProjectList">
+			<sql>
+		    	<![CDATA[ 	
+		    	SELECT COUNT(*) AS COUNT FROM (SELECT
+         SMC.ID AS "Project Number",
+         SMC.NAME AS "Project Name",
+         COUNT(SMS.ID) AS "Number of Stores",
+         ROUND(COUNT(DISTINCT STYP.ID)*100/COUNT(DISTINCT SMS.ID),2) AS "Completion%",
+         DATE_FORMAT(SMC.CREATED_ON,'%m/%d/%y') AS "Created On",
+         SMC.CREATED_BY AS "Created By",
+         DATE_FORMAT(SMC.START_DATE,'%m/%d/%y') AS "Start Date",
+         DATE_FORMAT(SMC.END_DATE,'%m/%d/%y') AS "End Date",
+         CASE
+         WHEN SMC.STATUS = 'PUBLISHED' AND SMC.END_DATE < SYSDATE() THEN 'Closed'
+         WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() BETWEEN SMC.START_DATE AND SMC.END_DATE THEN 'Active'
+         WHEN SMC.STATUS = 'PUBLISHED' AND SYSDATE() < SMC.START_DATE THEN 'Scheduled'
+         WHEN SMC.STATUS = 'DRAFT' THEN 'Draft'
+         END
+         AS "Status"
+         FROM
+         SCEA_MATS_CYCLE SMC
+         INNER JOIN SCEA_MATS_CYCLE_TYPE SMCT ON SMC.CYCLE_TYPE_ID=SMCT.ID
+         LEFT OUTER JOIN SCEA_MATS_CYCLE_STORE_RES SMCSR ON SMC.ID=SMCSR.CYCLE_ID
+         LEFT OUTER JOIN SCEA_MATS_STORE SMS ON SMCSR.STORE_ID=SMS.ID
+         LEFT OUTER JOIN SCEA_MATS_MERCHANT SMM ON SMS.MERCHANT_ID=SMM.ID
+         LEFT OUTER JOIN SCEA_MATS_TERRITORY SMT ON SMS.TERRITORY_ID=SMT.ID
+         LEFT OUTER JOIN SCEA_MATS_MERCHANDISER SMME ON SMT.MERCHANDISER_ID=SMME.ID
+         LEFT OUTER JOIN SCEA_MATS_STORE_VISIT_TYPE STYP ON SMCSR.ID = STYP.CYCLE_STORE_RES_ID AND STYP.ENDED_ON IS NOT NULL
+         WHERE 1=1
+         AND SMM.ID=?
+         AND SMC.END_DATE >= SYSDATE()
+         AND SMC.INSTALL_ID = ? 
+         GROUP BY
+         SMC.ID,SMC.NAME,SMC.CREATED_ON,
+         SMC.CREATED_BY,SMC.START_DATE,SMC.END_DATE,
+         SMC.STATUS)x
+		    	
+		    	]]>
+			</sql>
+		</query>
+		
+		
+		<query name="getStoreProjectsList">
+			<sql>
+		    	<![CDATA[ 	
+		    SELECT
+         SMC.ID AS "Project Number",
+         SMC.NAME AS "Project Name",
+         DATE_FORMAT(STYP.ENDED_ON,'%m/%d/%y') AS "End Date"
+         FROM
+         SCEA_MATS_CYCLE SMC
+         LEFT OUTER JOIN SCEA_MATS_CYCLE_STORE_RES SMCSR ON SMC.ID=SMCSR.CYCLE_ID
+         LEFT OUTER JOIN SCEA_MATS_STORE SMS ON SMCSR.STORE_ID=SMS.ID
+         LEFT OUTER JOIN SCEA_MATS_STORE_VISIT_TYPE STYP ON SMCSR.ID = STYP.CYCLE_STORE_RES_ID 
+		 AND STYP.ENDED_ON IS NOT NULL 
+         WHERE 1=1
+         AND SMS.ID= ?
+         AND DATE(STYP.ENDED_ON) BETWEEN STR_TO_DATE(?,'%m/%d/%y') AND STR_TO_DATE(?,'%m/%d/%y')
+         AND SMC.INSTALL_ID = ? order by STYP.ENDED_ON desc 
+         
+		    	
+		    	]]>
+			</sql>
+		</query>
+		
+	
+		
+	</dao>
+	
+
+	<dao class="com.es.surfbi.dao.jdbc.PeopleDAO">
+		<query name="getDistMngrList">
+			<sql>
+		    	<![CDATA[ 	select concat(first_name,' ',last_name) as DM,id
+							from scea_mats_merchandiser dmm
+							where id in 
+							(select merchandiser_id from scea_mats_territory where install_id = ? and 
+									id in (select parent_id from scea_mats_territory where install_id = ?)
+							)
+							and install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getEmpTitle">
+			<sql>
+		    	<![CDATA[ 	select DESCRIPTION from scea_es_lkp where TYPE = 'PEOPLE_TITLE' and INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getEmpCat">
+			<sql>
+		    	<![CDATA[ 	
+		    				select distinct description from scea_es_lkp where install_id = ?
+							and type = 'PEOPLE_EMP_CATEGORY'
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStateList">
+			<sql>
+		    	<![CDATA[ 	select ABBREVIATION, id from scea_mats_state
+							where install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getCountryList">
+			<sql>
+		    	<![CDATA[ 	select distinct description,1 from scea_es_lkp
+							where install_id = ? and type = 'COUNTRY'
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getRoleList">
+			<sql>
+		    	<![CDATA[ 	select role_name, role_id from scea_es_roles
+							where install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getSelectedRoles">
+			<sql>
+		    	<![CDATA[ 	select role_name, role_id from scea_es_roles
+							where install_id = ? and role_name in (:ROLENAME)
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getTerritoryList">
+			<sql>
+		    	<![CDATA[ 	select name,id,territory_type from scea_mats_territory
+		    				where install_id = ? 
+							and (merchandiser_id is null :merchant)
+							
+		    	]]>
+			</sql>
+		</query>
+		<query name="getPeopleList1">
+			<sql>
+		    	<![CDATA[ 	select first_name,
+							       last_name,
+							       role_cd as role,
+							       /* role_name as role, */
+							       name,
+							       smm.country,
+							       asg_status as status,
+							       smt.name as territory,
+							       smm.id,
+							        (select concat(first_name,' ',last_name) from scea_mats_merchandiser where install_id = :INSTALLID and id =
+						              (select merchandiser_id from scea_mats_territory where id = SMT.parent_id and install_id = :INSTALLID)
+						            ) as "district_mngr"
+							from scea_mats_merchandiser smm left outer  join scea_mats_territory smt on smm.id = smt.merchandiser_id 
+							/* left outer join scea_es_roles ser on smm.role_cd =ser.role_id */
+							WHERE 1=1
+							AND (smm.inactive_date is null OR smm.inactive_date > sysdate())  
+							&filter_condtition
+							AND smm.install_id = ?
+							and smm.first_name  like ?
+							and smm.last_name like ?
+							:status
+							:distmngr
+							order by created_date desc
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getPeopleList">
+			<sql>
+		    	<![CDATA[ 	select first_name,
+							       last_name,
+							       role_cd as role,
+							       /* role_name as role, */
+							       name,
+							       smm.country,
+							       asg_status as status,
+							       smt.name as territory,
+							       smm.id,
+							        (select concat(first_name,' ',last_name) from scea_mats_merchandiser where install_id = :INSTALLID and id =
+						              (select merchandiser_id from scea_mats_territory where id = SMT.parent_id and install_id = :INSTALLID)
+						            ) as "district_mngr"
+							from scea_mats_merchandiser smm left outer  join scea_mats_territory smt on smm.id = smt.merchandiser_id 
+							/* left outer join scea_es_roles ser on smm.role_cd =ser.role_id */
+							WHERE 1=1
+							/*AND (smm.inactive_date is null OR smm.inactive_date > sysdate())  */
+							&filter_condtition
+							AND smm.install_id = ?
+							and smm.first_name  like ?
+							and smm.last_name like ?
+							:status
+							:distmngr
+							order by created_date desc
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getPeopleListForFTP">
+			<sql>
+		    	<![CDATA[ 	
+		                   SELECT 	smm.title as "Employee Title",
+		                      smm.employment_cat as "Employee Category",
+		                      smm.first_name as "First Name",
+		                      smm.last_name as "Last Name",
+		                      smm.employee_number as "Employee #",
+		                      smm.email as "Email",
+		                      ifnull(smt.name, "") as "Territory",
+		                      IFNULL((SELECT name FROM scea_mats_territory WHERE install_id = :INSTALLID AND id = smt.parent_id), '') AS "District",
+                              ifnull(smm.psn_id ,"") as "PSN ID",
+		                      ifnull(smm.tshirt_size_m ,"" ) as "Men T-Shirt Size",
+		                      ifnull(smm.tshirt_size_f  ,"" ) as "Women T-Shirt Size",
+		                      smm.phone_number as "Cell Phone",
+		                      concat('"',smm.address, '"') as "Address",
+		                      ifnull(concat('"',smm.address2, '"'),"") as "Address2",
+		                      smm.city as "City",
+		                      sms.abbreviation as "State",
+		                      smm.zip_code as "Zip Code",
+		                      smm.country as "Country"
+                  FROM scea_mats_merchandiser smm 	
+                  LEFT OUTER JOIN scea_mats_territory smt on smm.id = smt.merchandiser_id
+                  LEFT OUTER JOIN scea_mats_state sms on smm.state_id = sms.id
+                  WHERE (smm.inactive_date is null OR smm.inactive_date > sysdate()) 
+                  AND smm.NETWORK_ID not in ('skumarkashi')
+                  AND smm.install_id = :INSTALLID
+                  ORDER BY smm.first_name
+		                    
+		
+			]]>
+			</sql>
+		</query>
+		
+		<query name="downloadPeopleList">
+			<sql>
+		    	<![CDATA[ 	
+		    				select  EMPLOYEE_NUMBER as "EMPLOYEE NUMBER",
+				                    first_name as "FIRST NAME",
+											       last_name as "LAST NAME",
+				                    (select concat(first_name,' ',last_name) from scea_mats_merchandiser where id =
+										              (select merchandiser_id from scea_mats_territory where id = SMT.parent_id)
+										            ) as "DISTRICT MANAGER",
+											        role_name as "ROLE" ,
+				                      title as "EMPLOYEE TITLE",
+				                       date_format(START_DATE,'%m/%d/%y') as "START DATE",
+				                      date_format(END_DATE,'%m/%d/%y') as "END DATE",
+											        asg_status as "STATUS",
+				                      TERM_REASON_CD as "TERMINATION REASON",
+				                      concat(day,' ',month) as "BIRTHDAY",
+				                      email as "EMAIL",
+				                      network_id as "SSO ID",
+				                      EMPLOYMENT_CAT as "EMPLOYMENT CATEGORY",
+				                      smt.name as "TERRITORY",
+				                      PSN_ID as "PSN ID",
+				                      ifnull(TSHIRT_SIZE_M,TSHIRT_SIZE_F) as "TSHIRT SIZE",
+				                      PHONE_NUMBER as "PHONE NUMBER",
+				                      VOICE_MAIL as "VOICE MAIL",
+				                      ADDRESS as "ADDRESS LINE 1",
+				                      ADDRESS2 as "ADDRESS LINE 2",
+				                      CITY as "CITY",
+				                      (select abbreviation from scea_mats_state where id = state_id) as "STATE",
+				                      ZIP_CODE as "ZIP CODE",
+				                      smt.country as "COUNTRY"
+							from scea_mats_merchandiser smm left outer  join scea_mats_territory smt on smm.id = smt.merchandiser_id
+							left outer join scea_es_roles ser on smm.role_cd =ser.role_id
+							WHERE 1=1
+							AND (smm.inactive_date is null OR smm.inactive_date > sysdate())  
+							&filter_condtition
+							AND smm.install_id = ?
+							and smm.first_name  like ?
+							and smm.last_name like ?
+							:status
+							:distmngr
+							order by created_date desc
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="insertPeople">
+			<sql>
+		    	<![CDATA[ 	insert into scea_mats_merchandiser (FIRST_NAME, LAST_NAME, EMPLOYEE_ID, EMPLOYEE_NUMBER,ROLE_CD,EMAIL,
+							NETWORK_ID,START_DATE, END_DATE, TERM_REASON_CD, ASG_STATUS,CREATED_BY,  TITLE , EMPLOYMENT_CAT,INACTIVE_DATE,DAY,MONTH,INSTALL_ID, CREATED_DATE, UPDATED_DATE) values
+							(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,sysdate(),sysdate())
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updatePeople">
+			<sql>
+		    	<![CDATA[ 	update scea_mats_merchandiser set  FIRST_NAME = ?, LAST_NAME = ?, EMPLOYEE_ID = ?, EMPLOYEE_NUMBER = ?,ROLE_CD = ?,EMAIL = ?,
+							NETWORK_ID = ? ,START_DATE = ?, END_DATE = ?, TERM_REASON_CD = ? , UPDATED_DATE = sysdate(), ASG_STATUS = ? , CREATED_BY = ? ,TITLE = ?,EMPLOYMENT_CAT = ?,INACTIVE_DATE=?,DAY=?,MONTH=?   where INSTALL_ID = ? AND ID = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="updatePeople2">
+			<sql>
+		    	<![CDATA[ 	update scea_mats_merchandiser set  PSN_ID = ?, TSHIRT_SIZE_M = ?, TSHIRT_SIZE_F = ?, PHONE = ?,PHONE_NUMBER = ?,VOICE_MAIL = ?,
+							 UPDATED_DATE = sysdate(), FILE_NAME = ? where INSTALL_ID = ? AND ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updatePeople3">
+			<sql>
+                <![CDATA[     update scea_mats_merchandiser set  ADDRESS = ?, ADDRESS2 = ?, CITY = ?, STATE_ID = ?,ZIP_CODE = ?,COUNTRY = ?,LATITUDE = ?, LONGITUDE = ?,
+							 UPDATED_DATE = sysdate() where INSTALL_ID = ? AND ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updateTerritory">
+			<sql>
+		    	<![CDATA[ 	update scea_mats_territory set  MERCHANDISER_ID = ? , territory_type = ?  where  ID = ? AND INSTALL_ID = ? 
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getSuperVisorinfo">
+			<sql>
+                <![CDATA[     select  smm.id,smm.employee_id,ter.territory_type,ter.merchandiser_id
+							        from scea_mats_territory ter,
+							        scea_mats_territory dis,
+							        scea_mats_merchandiser smm
+							where ter.parent_id = dis.id
+							and smm.id = dis.merchandiser_id
+							and ter.id = ?
+							and ter.install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getOldTerritoryId">
+			<sql>
+		    	<![CDATA[ 	select  id from  scea_mats_territory 
+							WHERE merchandiser_id = ?
+							and install_id =?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updateSuperVisorId">
+			<sql>
+		    	<![CDATA[ 	update scea_mats_merchandiser set  SUPERVISOR_SEQ = ? , SUPERVISOR_ID = ? WHERE  ID = ? AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="unassignTerritory">
+			<sql>
+		    	<![CDATA[ 	update scea_mats_territory set  MERCHANDISER_ID = null , territory_type = 2 where MERCHANDISER_ID = ? and  INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getPeopleDetails">
+   <sql>
+       <![CDATA[
+         SELECT FIRST_NAME, LAST_NAME, TITLE, EMPLOYMENT_CAT, EMPLOYEE_ID,
+             ROLE_CD, EMAIL, NETWORK_ID,
+             date_format(START_DATE, '%d-%b-%Y') AS START_DATE,
+             date_format(END_DATE, '%d-%b-%Y') AS END_DATE,
+             PSN_ID, TSHIRT_SIZE_M, TSHIRT_SIZE_F,
+             PHONE, PHONE_NUMBER, VOICE_MAIL,
+             ADDRESS, ADDRESS2, CITY, 
+             (SELECT ABBREVIATION FROM scea_mats_state
+              WHERE install_id = :INSTALLID and id = STATE_ID) as "STATE",
+              (SELECT id FROM scea_mats_state
+              WHERE install_id = :INSTALLID and id = STATE_ID) as "STATE_ID", 
+             ZIP_CODE,
+             smm.COUNTRY, TITLE, FILE_NAME,
+             ASG_STATUS AS "STATUS",
+             (SELECT concat(first_name, ' ', last_name)
+                FROM scea_mats_merchandiser
+               WHERE install_id = :INSTALLID and id = (SELECT merchandiser_id
+                             FROM scea_mats_territory
+                            WHERE id = SMT.parent_id and install_id = :INSTALLID))
+                AS "district_mngr",
+             (SELECT concat(first_name, ' ', last_name)
+                FROM scea_mats_merchandiser
+               WHERE install_id = :INSTALLID and id =
+                        (SELECT merchandiser_id
+                           FROM scea_mats_territory
+                          WHERE install_id = :INSTALLID and id =
+                                   (SELECT parent_id
+                                      FROM scea_mats_territory smttt,
+                                           scea_mats_merchandiser smmmm
+                                     WHERE     concat(smmmm.first_name,
+                                                      ' ',
+                                                      smmmm.last_name) =
+                                                  district_mngr
+                                           AND smttt.merchandiser_id = smmmm.id
+                                           AND smmmm.install_id = :INSTALLID)))
+                AS "national_mngr",
+             date_format(smm.updated_date, '%d-%b-%Y') AS UPDATED_DATE,
+             smm.CREATED_BY,
+             (SELECT count(*)
+                FROM scea_mats_store
+               WHERE territory_id = SMT.id and install_id = :INSTALLID)
+                AS "No_of_stores",
+             (SELECT ABBREVIATION
+                FROM scea_mats_state
+               WHERE install_id = :INSTALLID and id = (SELECT min(state_id)
+                             FROM scea_mats_territory_state
+                            WHERE territory_id = SMT.id and install_id = :INSTALLID))
+                AS state_terr,
+             TERM_REASON_CD,
+             SMT.id AS "territory_id",
+             SMT.name AS "territory_name",
+             ser.role_name AS roleName,
+             smm.day as day,
+             smm.month as month
+        FROM scea_mats_merchandiser smm
+             LEFT JOIN scea_mats_territory smt
+                ON smt.MERCHANDISER_ID = smm.id
+             LEFT JOIN scea_es_roles ser
+                ON ser.role_id = smm.role_cd
+       WHERE smm.install_id = ? AND smm.id = ?
+       ]]>
+   </sql>
+  </query>		
+  
+  		<query name="getPeopleRoles">
+			<sql>
+		    	<![CDATA[ 	
+	             	 	SELECT 	SMM.ROLE_CD
+		                FROM
+		                SCEA_MATS_MERCHANDISER SMM 
+		                WHERE 1=1
+		                AND SMM.INSTALL_ID = ?
+		                AND SMM.ID = ?						                
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStoresAssignedToPeople">
+			<sql>
+		    	<![CDATA[ 	
+  			             	 			SELECT 	distinct
+												SMS.ID AS "Store ID",
+				                				SMS.NAME AS "Store",
+												SMS.ADDRESS AS "Address",
+												SMS.CITY AS "City",
+												SMS.ZIP_CODE AS "Zip",
+												SMS.PHONE AS "Phone",
+												SMT.NAME AS "Territory",
+												CONCAT(SMM.FIRST_NAME," ",SMM.LAST_NAME) AS "Playstation Rep",
+												STT.ABBREVIATION as "State"
+						                FROM
+						                SCEA_MATS_TERRITORY SMT LEFT JOIN  SCEA_MATS_MERCHANDISER SMM ON SMT.MERCHANDISER_ID=SMM.ID,
+						                SCEA_MATS_STORE SMS LEFT JOIN SCEA_MATS_STATE STT ON SMS.STATE_ID=STT.ID
+						                WHERE 1=1
+						                AND SMS.INACTIVE_DATE IS NULL
+						                AND SMS.TERRITORY_ID=SMT.ID
+						                AND SMM.ID = ?						                
+		    	]]>
+			</sql>
+		</query>
+		 <query name="insertGoogleAPIUsage">
+			<sql>
+		    	<![CDATA[    insert into scea_es_google_api_usage 
+							(id,start_latitude,start_longitude, end_latitude, end_longitude,
+							 address1,address2,city,state,country,zip_code,category,create_date,tenantId ) 
+							 values 
+							(null,?,?,?,?,?,?,?,?,?,?,?,sysdate(),?) 
+		    	]]>
+			</sql>
+		</query>
+		
+	</dao>
+	
+
+	<dao class="com.es.surfbi.dao.jdbc.TerritoryDAOImpl">
+		<query name="getTerritoryList">
+			<sql>
+		    	<![CDATA[ 	
+		    			select  smt.id as id,
+						        smt.name as territoryName,
+						        case when smt.parent_id is not null
+			                    then
+			                      case when (select merchandiser_id from scea_mats_territory where id=smt.parent_id) is not null then
+			                					(	select concat(name,' - Mgr : ',(select concat(first_name,' ',last_name) from scea_mats_merchandiser smm where id= merchandiser_id)) from scea_mats_territory where id = smt.parent_id)
+			                  				else
+			                						(select name from scea_mats_territory where id = smt.parent_id)
+			                  				end
+			                    else
+			                      (select null from dual)
+			                    end as distirctName,
+						        count(sms.id) as noOfStores,
+                                sum(case when Upper(sms.store_Type) = ('REMOTE') then 1 else 0 end ) as noOfRemoteStores,
+                                sum(case when Upper(sms.store_Type) = ('MERCHANDISED') then 1 else 0 end ) as noOfMerchStores,						        
+						        concat(mer.first_name,' ',mer.last_name) as rep
+						from scea_mats_territory SMT LEFT OUTER JOIN
+						scea_mats_store SMS ON SMS.TERRITORY_ID = SMT.ID
+						LEFT OUTER JOIN scea_mats_merchandiser mer on mer.id = SMT.merchandiser_id
+						WHERE 1=1
+						and ifnull(smt.inactive_date,sysdate()+1) > sysdate() 
+						AND SMS.INACTIVE_DATE IS NULL
+						AND smt.install_id = ?
+						AND upper(smt.name) like upper(?)
+						AND smt.territory_type not in (7,8)
+						&filter_condition
+						GROUP BY smt.name
+						ORDER BY SMT.ID DESC
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getDistrictManagers">
+			<sql>
+		    	<![CDATA[ 	
+		    			select  case when merchandiser_id is not null
+                 				then    concat(name,' - Mgr : ',(select concat(first_name,' ',last_name) from scea_mats_merchandiser smm where id= merchandiser_id))
+                 				else
+                    			name
+                  				end as distrtictName,
+       						   	id as districtId
+						from scea_mats_territory
+            			where territory_type = 7
+            			and (INACTIVE_DATE is null OR DATE(INACTIVE_DATE) >= DATE(SYSDATE()))
+						and install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="moveTerritory">
+			<sql>
+		    	<![CDATA[ 	
+		    			UPDATE scea_mats_territory SET parent_id = ?
+		    			WHERE ID = ?
+		    			AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="deleteTerritory">
+			<sql>
+		    	<![CDATA[ 	
+		    			UPDATE scea_mats_territory SET inactive_date = sysdate()
+		    			WHERE ID = ?
+		    			AND INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getCountryList">
+			<sql>
+		    	<![CDATA[ 	
+							select distinct description as "Country" ,1 as "Id" from scea_es_lkp
+							where install_id = ? and type = 'COUNTRY'
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getRegions">
+			<sql>
+		    	<![CDATA[ 	
+		    			select  case when merchandiser_id is not null
+                 				then     concat(name,' - Mgr : ',(select concat(first_name,last_name) from scea_mats_merchandiser smm where id= merchandiser_id))
+                 				else
+                    			name
+                  				end as distrtictName,
+       						   	id as districtId
+						from scea_mats_territory
+            			where territory_type = 8
+						and install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getMerchandisers">
+			<sql>
+		    	<![CDATA[ 	
+		    								
+						select id as id,
+						concat(ifnull(first_name,''), ' ',ifnull(last_name,'')) as name
+						from scea_mats_merchandiser 
+						where 1=1
+						and install_id = ?
+						and (inactive_date is null or date(inactive_date) >= date(sysdate()))
+						and ROLE_CD = (SELECT ROLE_ID FROM SCEA_ES_ROLES WHERE INSTALL_ID = ? AND ROLE_NAME IN ('PS Representative', 'Field Representative'))
+						&filter_condition
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="createTerritory">
+			<sql>
+		    	<![CDATA[ 	
+		    			INSERT INTO scea_mats_territory(ID,  CODE, NAME, PARENT_ID, MERCHANDISER_ID, COUNTRY, TERRITORY_TYPE, CREATED_ON, CREATED_BY,  ASSIGNED_ON, ASSIGNED_BY, INSTALL_ID)
+						VALUES (null,?,?,?,?,?,?,?,?,null,null,?)
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getSameTerritoryAlreadyExist">
+			<sql>
+		    	<![CDATA[ 	
+		    			select ID from scea_mats_territory where CODE = ? and NAME = ? and INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="activateAlreadyExistTerritory">
+			<sql>
+		    	<![CDATA[ 	
+		    			UPDATE scea_mats_territory
+		    			SET inactive_date = null
+		    			where ID = ? and INSTALL_ID = ?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="updateTerritory">
+			<sql>
+		    	<![CDATA[ 	
+		    			UPDATE scea_mats_territory
+		    			SET CODE=?, 
+		    				NAME=?,
+		    				PARENT_ID = ?, 
+		    				MERCHANDISER_ID=?, 
+		    				COUNTRY=? ,
+		    				TERRITORY_TYPE = ?,
+		    				UPDATED_ON = sysdate()
+		    				WHERE ID = ?
+		    	]]>
+			</sql>
+		</query>
+	
+		
+		<query name="getTerritoryInfo">
+			<sql>
+		    	<![CDATA[ 	
+		    			select  smt.id as id,
+						        smt.name as territoryName,
+                    smt.code as code,
+                    smt.country as country,
+                    case when smt.parent_id is not null
+                    then
+                      case when (select merchandiser_id from scea_mats_territory where id=smt.parent_id) is not null then
+                					(	select concat(name,' - Mgr : ',(select concat(first_name,last_name) from scea_mats_merchandiser smm where id= merchandiser_id)) from scea_mats_territory where id = smt.parent_id)
+                  				else
+                						(select name from scea_mats_territory where id = smt.parent_id)
+                  				end
+                    else
+                      (select null from dual)
+                    end as distirctName,
+                    smt.parent_id as districtId,
+                    smt.territory_type as territoryType,
+                    smt.merchandiser_id as merchandiserId
+						from scea_mats_territory SMT
+						WHERE 1=1
+						AND smt.install_id = ?
+           			 	AND smt.id = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoresAssignedToTerritory">
+			<sql>
+		    	<![CDATA[ 	
+  			             	 			SELECT 	distinct
+												SMS.ID AS "Store ID",
+				                				SMS.NAME AS "Store",
+												SMS.ADDRESS AS "Address",
+												SMS.CITY AS "City",
+												SMS.ZIP_CODE AS "Zip",
+												SMS.PHONE AS "Phone",
+												SMT.NAME AS "Territory",
+												CONCAT(SMM.FIRST_NAME," ",SMM.LAST_NAME) AS "Playstation Rep",
+												STT.ABBREVIATION as "State"
+						                FROM
+						                SCEA_MATS_TERRITORY SMT LEFT JOIN  SCEA_MATS_MERCHANDISER SMM ON SMT.MERCHANDISER_ID=SMM.ID,
+						                SCEA_MATS_STORE SMS LEFT JOIN SCEA_MATS_STATE STT ON SMS.STATE_ID=STT.ID
+						                WHERE 1=1
+						                AND SMS.TERRITORY_ID=SMT.ID
+						                AND SMS.INACTIVE_DATE IS NULL
+						                AND SMT.ID = ?
+						                AND SMT.INSTALL_ID = ?						                
+		    	]]>
+			</sql>
+		</query>
+		
+	<query name="getStoresAssignedToTerritoryExcel">
+			<sql>
+		    	<![CDATA[ 	
+  			             	 			SELECT 	distinct
+												SMS.ID AS "Store ID",
+				                				SMS.NAME AS "Store",
+												SMS.ADDRESS AS "Address",
+												SMS.CITY AS "City",
+												STT.ABBREVIATION as "State",
+												SMS.ZIP_CODE AS "Zip",
+												SMS.PHONE AS "Phone",
+												SMT.NAME AS "Territory",
+												CONCAT(SMM.FIRST_NAME," ",SMM.LAST_NAME) AS "Playstation Rep"												
+						                FROM
+						                SCEA_MATS_TERRITORY SMT LEFT JOIN  SCEA_MATS_MERCHANDISER SMM ON SMT.MERCHANDISER_ID=SMM.ID,
+						                SCEA_MATS_STORE SMS LEFT JOIN SCEA_MATS_STATE STT ON SMS.STATE_ID=STT.ID
+						                WHERE 1=1
+						                AND SMS.TERRITORY_ID=SMT.ID
+						                AND SMT.ID = ?						                
+		    	]]>
+			</sql>
+		</query>
+		<query name="getTerritoryListForFTP">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    	                           SELECT smt.name AS "Name",
+                                           smt.code AS "TID",
+                                           IFNULL((SELECT name FROM scea_mats_territory WHERE install_id = :INSTALLID AND id = smt.parent_id), '') AS "District",
+                                           (CASE WHEN smt.parent_id IS NOT NULL 
+                                           THEN (CASE WHEN (SELECT merchandiser_id FROM scea_mats_territory  WHERE install_id = :INSTALLID AND id = smt.parent_id) IS NOT NULL
+                                           THEN (CASE  WHEN smt.merchandiser_id IS NULL 
+                                           THEN  ''  
+				                           ELSE (SELECT concat(smm.first_name,' ',smm.last_name)
+                                           FROM scea_mats_merchandiser smm  WHERE  install_id = :INSTALLID
+                                           AND id = smt.merchandiser_id) END)
+                                           ELSE (SELECT '' FROM dual)  END)
+                                           ELSE (SELECT '' FROM dual)  END) AS "Assigned To"
+                                           FROM scea_mats_territory smt
+                                           WHERE     1 = 1
+                                           AND (smt.inactive_date IS NULL OR smt.inactive_date >= sysdate())
+                                           AND smt.id NOT IN (287, 17804, 17844) /*Excluding Territories created for testing*/
+                                           AND smt.territory_type NOT IN (7, 8)  /*Excluding Territories of type closed(7) and district(8)*/
+                                           AND smt.install_id = :INSTALLID
+                                           ORDER BY smt.name
+		    	
+		    	]]>
+			</sql>
+		</query>
+	    <query name="createRunningLogForTerritoryChanges">
+            <sql>
+                <![CDATA[     
+                        INSERT INTO scea_es_change_logs(Id, LOG1, LOG1_1, LOG2,LOG2_1, LOG3, LOG3_1,LOG6, LOG6_1,LOG4, LOG4_1, Store_Id, changed_date, changed_by, change_type, Install_id,LOG_REQUESTER, LOG_MODULE)
+                        VALUES (null,?,?,?,?,?,?,?,?,?,?,?,sysdate(),?,?,?,?, 'TERRITORY_LOGS')
+                ]]>
+            </sql>
+        </query>
+	</dao>
+
+
+		
+	<dao class="com.es.surfbi.dao.impl.ArchwayDAOImpl">
+		<query name="createDataAIExchange">
+			<sql>
+		    	<![CDATA[ 	INSERT INTO SCEA_MATS_AI_DATA_EXCHANGE(ID,OBJECT_NAME,OBJECT_ID,REQUEST_XML,STATUS,AI_CONFIG,USERID,DATE_CREATED,INSTALL_ID) 
+		    				VALUES(null,'Store',?,?,?,'ONLINE',?,?,?) 
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreHeaderInfo">
+			<sql>
+		    	<![CDATA[ 	SELECT smt.merchandiser_id AS MERCH,
+									       smm.name AS CHAIN,
+									       /*sms.status AS Status,*/
+                         					(CASE WHEN sms.inactive_date is null or sms.inactive_date > sysdate() THEN '1'
+                         					ELSE '0' END) AS Status,
+									       sms.id AS MATSSequenceID,
+									       sms.code AS StoreNum,
+									       sms.name AS StoreName,
+									       sms.address AS Address,
+									       sms.address2 AS Address2,
+									       sms.city AS City,
+									       state.ABBREVIATION AS STATE,
+									       sms.zip_code AS Zip,
+									       sms.phone AS Phone,
+									       smt.name AS Territory,
+									       smt.code AS TID,
+									       smspi.value AS ACV,
+									       smt.merchandiser_id AS repId,
+									       date_format(sms.created_on,'%m/%d/%Y') AS openingDate
+									FROM scea_mats_store sms 
+										 LEFT OUTER JOIN scea_mats_store_profile_info smspi ON smspi.category  = 'ACV' AND smspi.store_id =sms.id,
+									     scea_mats_merchant smm,
+									     scea_mats_state STATE,
+									     scea_mats_territory smt
+									WHERE sms.merchant_id =smm.id
+									  AND sms.state_id = STATE.id
+									  AND smt.id = sms.territory_id
+									  AND sms.id = ? 
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getRepInfo">
+			<sql>
+		    	<![CDATA[ 	
+		    			select merchandiser.first_name as RepFirstName,       merchandiser.last_name as RepLastName,       merchandiser.asg_status as RepSTATUS,       merchandiser.id as repId,       dm.first_name as DmFirstName,       dm.last_name as DmLastName,       smt2.name as DmLocation,       'SCEA US REGION' as RmLocation,       'Christine' as RMfisrtName,       'Petersen' as RMlastName       from scea_mats_store sms,      scea_mats_territory smt,      scea_mats_territory smt2,      scea_mats_merchandiser merchandiser,      scea_mats_merchandiser dm where  smt.id= sms.territory_id and smt.merchandiser_id = merchandiser.id and dm.id = merchandiser.supervisor_seq and smt2.merchandiser_id = dm.id and sms.id=?
+		    	]]>
+			</sql>
+		</query>
+		
+		<query name="getStoreProfileInfo">
+			<sql>
+		    	<![CDATA[ 	
+						select category,value from scea_mats_store_transit_info where store_id=? UNION select category,value from scea_mats_store_profile_info where store_id=?
+		    	]]>
+			</sql>
+		</query>
+		<query name="getInteracivesDetails">
+			<sql>
+		    	<![CDATA[ 	
+						select distinct smit.name as AttributeCategory,        smi.model as Model,         smsi.quantity as QTY,         smspv.comments as comments,         smspv.interactive_serialnumber as CONSOLE_SNO,         smspv.interactive_console_name as CONSOLE_NAME,         smspv.fixture_serialnumber as FIXTURE_SNO,         smspv.fixture_name as FIXTURE_NAME from scea_mats_store_push_interactv smspv,       scea_mats_store_interactive smsi,       scea_es_model smi,       scea_es_platforms smit where smspv.store_id=smsi.store_id and smspv.interactive_id =smsi.interactive_id and smspv.interactive_id = smi.id and smi.interactive_type_id = smit.id and smspv.store_id=?
+		    	]]>
+			</sql>
+		</query>
+	</dao>
+	<dao class="com.es.surfbi.dao.jdbc.InteractivesDAOImpl">
+			<query name="addInteractive">
+			   <sql>
+			       <![CDATA[  
+			       INSERT INTO SCEA_MATS_STORE_PUSH_INTERACTV (ID,STORE_ID,INTERACTIVE_ID,INTERACTIVE_SERIALNUMBER,INTERACTIVE_CONSOLE_NAME,FIXTURE_SERIALNUMBER,FIXTURE_NAME,LANGUAGE,HARDWIRED,SYSTEM_NAME,MAC_ADDRESS,IP_ADDRESS,FIRMWARE_VERSION,NOTES,NAT_TYPE,INSTALL_ID)values (null,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) 
+			       ]]>
+			   </sql>
+		  </query>
+		<query name="addInteractiveInMaster">
+			<sql>
+		    	<![CDATA[ 	insert into SCEA_MATS_STORE_INTERACTIVE(store_id,interactive_id,storeid,interactiveid,source,Quantity,install_id) values (?,?,?,?,'escloud',?,?) 
+		    	]]>
+			</sql>
+		</query>
+		<query name="getQuantityOfInteractives">
+			<sql>
+		    	<![CDATA[ 	
+							select quantity from SCEA_MATS_STORE_INTERACTIVE where store_id = ? and interactive_id = ? and install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateInteractiveQuantity">
+			<sql>
+		    	<![CDATA[ 	
+							UPDATE SCEA_MATS_STORE_INTERACTIVE set quantity = ?,SOURCE = 'escloud_update'  WHERE store_id=? and interactive_id = ? and install_id = ?
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateInteractive">
+			<sql>
+		    	<![CDATA[ 	
+							UPDATE SCEA_MATS_STORE_PUSH_INTERACTV 
+							set INTERACTIVE_SERIALNUMBER = ?,
+							INTERACTIVE_CONSOLE_NAME = ?,
+							FIXTURE_SERIALNUMBER = ?,
+							FIXTURE_NAME =?,
+							LANGUAGE = ?,
+							NAT_TYPE = ?,
+							HARDWIRED = ?,
+							SYSTEM_NAME = ?,
+							MAC_ADDRESS = ?,
+							IP_ADDRESS = ?,
+							FIRMWARE_VERSION = ?,
+							NOTES = ? 
+							WHERE id= ? and install_id = ? 
+		    	]]>
+			</sql>
+		</query>
+		<query name="deleteInteractive">
+			<sql>
+		    	<![CDATA[ 	
+							delete from SCEA_MATS_STORE_PUSH_INTERACTV where id = ? and install_id = ? 
+		    	]]>
+			</sql>
+		</query>
+		<query name="deleteInteractiveInMaster">
+			<sql>
+		    	<![CDATA[ 	
+							DELETE FROM SCEA_MATS_STORE_INTERACTIVE WHERE store_id=? and interactive_id = ? and install_id = ? 
+		    	]]>
+			</sql>
+		</query>
+		<query name="getInteractiveId">
+			<sql>
+		    	<![CDATA[ 	
+							select id from scea_es_model where model=? and install_id= ? 
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateInteractiveSource">
+			<sql>
+		    	<![CDATA[ 	
+							UPDATE SCEA_MATS_STORE_INTERACTIVE SET SOURCE = ? WHERE STORE_ID = ? and INTERACTIVE_ID = ? 
+		    	]]>
+			</sql>
+		</query>
+		<query name="getStoreId">
+			<sql>
+		    	<![CDATA[ 	
+							select id from scea_mats_store where name=? and install_id= ? 
+		    	]]>
+			</sql>
+		</query>
+		<query name="getPushStoreInteractiveId">
+			<sql>
+		    	<![CDATA[ 	
+							select concat(sem.id,":':",smspv.id) 
+							from 
+							SCEA_MATS_STORE_PUSH_INTERACTV smspv,
+							scea_es_model sem
+							where smspv.store_id = ? 
+							and smspv.interactive_id = sem.id 
+							and sem.model = ? 
+							and smspv.INTERACTIVE_SERIALNUMBER= ? 
+							and smspv.install_id= ?  
+		    	]]>
+			</sql>
+		</query>
+		<query name="getPushStoreInteractiveIdWithoutConsoleName">
+			<sql>
+		    	<![CDATA[ 	
+							select concat(sem.id,":':",smspv.id) 
+							from 
+							SCEA_MATS_STORE_PUSH_INTERACTV smspv,
+							scea_es_model sem
+							where smspv.store_id = ? 
+							and smspv.interactive_id = sem.id 
+							and sem.model = ? 
+							and smspv.install_id= ?  
+		    	]]>
+			</sql>
+		</query>
+		<query name="updateStoreModified">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			UPDATE SCEA_MATS_STORE SET MODIFIED_ON = sysdate() WHERE ID = ? AND INSTALL_ID = ?
+		    		
+		    	]]>
+			</sql>
+		</query>
+	</dao>	
+	<dao class="com.es.surfbi.dao.jdbc.TagDAOImpl">
+	<query name="getTagTable">
+			<sql>
+		    	<![CDATA[		    		
+		    		SELECT fst.id as "TAG ID",fst.TAG_VALUE as "TAG NAME",
+					date_format(fst.CREATION_DATE,'%m/%d/%y')	as "DATE",
+                    fst.TAG_TYPE as "TAG TYPE",
+                    fst.IS_VISIBLE as "IS VISIBLE"                                	          
+					FROM fks_survey_tag fst
+					where fst.INSTALL_ID = ? 
+					AND fst.TAG_TYPE = ?
+					group by fst.TAG_VALUE order by fst.CREATION_DATE desc 		    	
+		    	]]>
+			</sql>
+		</query>
+	<query name="deleteTag">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			DELETE from  fks_survey_tag WHERE  ID = ? AND INSTALL_ID = ? 
+				]]>
+			</sql>
+		</query>	
+	<query name="saveTag">
+			<sql>
+		    	<![CDATA[ 	
+		    				INSERT INTO fks_survey_tag
+		    		(
+		    			ID,
+						TAG_VALUE,
+                		CREATION_DATE,
+                		INSTALL_ID,
+                		TAG_TYPE,
+                        IS_VISIBLE
+                    ) VALUES (null, ?,date, ?,?,?) 
+		    	]]>
+			</sql>
+		</query> 
+	<query name="getTagId">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			select id from fks_survey_tag 
+		    			where upper(Tag_value) = upper(?)
+		    			and install_id = ? and TAG_TYPE = ?
+		    		
+		    	]]>
+			</sql>
+		</query>	
+	<query name="editTag">
+			<sql>
+		    	<![CDATA[ 	
+		    	
+		    			                        UPDATE fks_survey_tag SET TAG_VALUE = ? , UPDATION_DATE = sysdate(), IS_VISIBLE = ?  WHERE ID = ? AND INSTALL_ID = ?  
+				]]>
+			</sql>
+		</query>		
+	</dao>
+</queries>
+
+
+

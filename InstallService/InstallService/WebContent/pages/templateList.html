@@ -1,0 +1,76 @@
+<div style="width:100%;border: 0px;" class="container">
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 100%;margin: 2px;" align="right">
+			<div  style="cursor:pointer; " align="right" class="createProject" onclick="createTemplate()">
+				
+			</div>
+		</div>
+	</div>	
+		
+		<div class="row" style="width:98%;margin: 2px;;padding-left:10px" align="left" >
+			<div class="searchDiv" style="width:100%">
+				<div class="container" style="width:100%;border: 0px;">
+					<div class="row" style="width:100%;margin-top:10px;padding-left: 20px;">
+						<div class="col-sm-6" style="width: 155px;margin: 2px;line-height: 15px;" >
+							<label >Template Name : </label>
+						</div> 
+						<div class="col-sm-6" style="width: 10px; ">
+								<input type="text" id="templatename" name="templatename" style="width: 300px;"> 
+						</div>
+						<div  style="width: 118px; margin-left: 488px;" >
+							 <input type="button" value="Search" class="btn" onclick="callTemplateList()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+						</div>
+						
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<div>
+			<table style="width: 100%">
+			<tr>
+			<td style="width: 30%; padding-right: 18px; line-height: 60px;" align="right">
+				<input type="button" value="Delete" class="btn" onclick="deleteTemplates()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+			</td>
+			
+			</tr>
+			</table>
+		</div>
+			<div class="row" style="width:98%;margin-left:5px" >
+				<div  style="width: 100% ;overflow:auto;margin-bottom:50px;">
+					<table class="table table-striped table-bordered table-hover display " id="table_id" style="width:100%;margin-left: 10px;" >
+							<thead style="width:100%;height: 1px; " class="editableTableTh" >
+							<tr>
+								<th  scope="col" style=" width: 12px; background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 13px;" align="center">
+									<input id="assignedSelectAll" type="checkbox" onclick="handleTemplateSelectUnselect(this)">
+								</th>
+								<th scope="col" style="  width:30px; background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 13px;" >
+									Actions
+								</th>
+								<th  scope="col" align="left" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 13px;" class="editableTableTh">
+									Template Name
+								</th>
+								<th  scope="col" style=" width:121px; background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 13px;" >
+									Used in Surveys
+								</th>
+								
+								
+							</tr>
+							</thead>
+							<tbody id="dynamictable">
+								
+								
+								
+									
+							</tbody>
+							</table>	
+							</div>
+			</div>
+			
+			<div id="dialog" title="Survey List"   style="display: none;">
+				<table id="usedSurveyList">
+				</table>
+			</div>		
+			
+		
+</div>

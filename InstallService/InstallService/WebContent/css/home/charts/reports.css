@@ -1,0 +1,28 @@
+@CHARSET "ISO-8859-1";
+div.scroll-pane {
+    overflow: hidden;
+    border: 1px solid #BDBDBD;
+    /* border-radius:3px; */
+    /* padding: 15px; */
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-bottom: 0px;
+    padding-top: 10px;
+}
+div.scroll-pane:hover {
+    overflow: auto;
+}
+div.footer {
+    overflow: hidden;
+    padding-top: 10px;
+    padding-bottom: 5px;
+    padding-left: 20px;
+    font-size : 11px;
+    font-family: verdana;
+}
+
+div.mdr-scroll-pane {
+    overflow: hidden;
+	border-right:1px solid #b1b1b1;
+	border-bottom: 1px solid #b1b1b1;
+}

@@ -1,0 +1,310 @@
+<div style="width:100%;border: 0px;" class="container">
+	<div style="width:100%;display:none" class="row">
+		<div class="col-sm-6" style="width: 75%;padding-left: 20px;" align="left" >
+			<div style="width:100%">
+				<label class="headings" id="createProjectHeading">Create Survey</label>
+			</div>
+		</div>
+		<div class="col-sm-6" style="width: 25%;" align="right" id="copyBtn">
+			<div style="width:100%" class="cursor">
+				<img alt="Copy From Projects" src="../images/home/copyfrom_project_new.jpg" height="42px" width="227px;" style="border:  1px solid #CCCCCC">
+			 </div>
+		</div>
+	</div>
+		
+	<div style="width:101%" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width:100%;border-bottom:1px solid #CCCCCC" ></div>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 100%;" align="right">
+			<div style="width:100%">
+				<label class="mandatory">(*) Fields Required</label>
+			</div>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 33%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greyText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greyText" style="width:239px; border-bottom: 4px dotted #CCCCCC;text-decoration: none;">BASIC INFO</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greyCircle" style="width:100%;">1</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 33%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greenText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greenText" style="width: 246px; border-bottom: 4px dotted #CCCCCC;text-decoration: none;">QUESTIONS</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greenCircle" style="width:100%;">2</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+	</div>
+		<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 28%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="right"    id="createProjectSubHeading">
+						<label style="font-size: 20px">Define Question and Answers:</label>
+						
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" id="line" style="width: 42%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:98%;color:grey;height:1px;" ><hr align="right" style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%" id="buttonsTbl">
+				<tr height="50px">
+					<td align="right">
+						<a  onclick="deleteAllQuestion()" id="step1Cancel">Cancel</a>
+					</td>
+					<td align="right" width="50%" style="padding-left: 5px">
+						<input type="button" value="Publish" class="btn" onclick="updateSurvey(1)" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+					<td align="right" width="50%" style="padding-left: 5px; ">
+						<input type="button" value="Preview" class="btn" onclick="createSurveyPreview()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+					<td align="right" width="50%" style="padding-left: 5px">
+						<input type="button" value="Back" class="btn" onclick="surveyBack()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div class="row" style="width:100%;margin:0px" >
+		<div class="col-sm-6"  style="width: 100% ;margin:0px;padding:0px;">  
+			<table class="table table-striped table-bordered table-hover display " id="table_id" style="width:100%" >
+				<thead style="width:100%;" >
+					<tr height="30px">
+						<th  scope="col"  style="  background: #0062F1;color: #FFFFFF;font-size: 14px;padding-bottom:5px; width: 98px;" >
+							Question Id
+						</th>
+						<th  scope="col"  style=" background: #0062F1; color: #FFFFFF;font-size: 14px; padding-bottom:5px;width: 35px;" >
+							
+						</th>
+						<th  scope="col"  style=" background: #0062F1; color: #FFFFFF;font-size: 14px;padding-bottom:5px;width: 430px;" >
+							Questionnaire
+						</th>
+						<th  scope="col"  style="  background: #0062F1;color: #FFFFFF;font-size: 14px;padding-bottom:5px; width: 130px;" >
+							Response Type 
+						</th>
+						<th  scope="col" style=" background: #0062F1; color: #FFFFFF;font-size: 14px; padding-bottom:5px;text-align: center; max-width: 67px" >
+							Mandatory
+						</th>
+						<th  scope="col"  style=" background: #0062F1; color: #FFFFFF;font-size: 14px;padding-bottom:5px; width: 120px;" >
+							Reporting Tags
+						</th>
+						<th  scope="col"  style=" background: #0062F1; color: #FFFFFF;font-size: 14px;padding-bottom:5px; width: 120px;" >
+							Product Tags
+						</th>
+						<th  scope="col"  style=" background: #0062F1; color: #FFFFFF;font-size: 14px; padding-bottom:5px;width: 35px;" >
+							
+						</th>
+						<th  scope="col" style=" background: #0062F1; color: #FFFFFF;font-size: 14px; padding-bottom:5px;width: 35px;" >
+							
+						</th>
+						<th  scope="col"  style=" background: #0062F1; color: #FFFFFF;font-size: 14px; padding-bottom:5px;width: 35px;" >
+							Actions
+						</th>
+						
+					</tr>
+				</thead>
+				<tbody id="dynamictable">
+				</tbody>
+			</table>	
+		</div>
+	</div>
+	
+	<div style="margin: 10px" id="btnsDiv">
+		<table style="width: 100%">
+			<tr>
+				<td style="width: 30%">
+					<input type="button" value="Clear" class="btn" onclick="clearQuestion()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+				</td>
+				<td style="width: 70%; padding-right: 6%" align="right">
+					<input type="button" value="Add" class="btn" onclick="saveQuestion(1)" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+				</td>
+			</tr>
+		</table>
+		
+		
+	</div>
+	
+	<div class="container" style="width:100%;border: 0px;margin-bottom:50px;">
+		<div class="row" style="width:102%;margin-top:10px;padding-left: 20px;">
+			<div class="col-sm-6" style="width: 134px;margin: 2px;" align="left">
+				<label style="color: grey; font-size: 13px">Enter Question : </label>
+			</div> 
+			<div class="col-sm-6" style="width: 130px;margin: 2px;">
+				<input type="text" id="question" name="templatename" style="width: 800px;"> 
+			</div>
+		</div>
+		<div class="row" style="width:102%;margin-top:10px;padding-left: 20px;">
+			<div class="col-sm-6" style="width: 150px;margin: 2px;">
+				<label style="color: grey; font-size: 13px">Response Type : </label>
+			</div>
+			<div class="col-sm-6" style="width: 1px;margin: 2px; display: none" >
+			</div>
+				<select style="width:164px;" id="responseType" onchange="displayPopUp()" ></select>
+		</div>
+		<div class="row" style="width:102%;margin-top:10px; padding-left: 20px; display: none" id="maxAllowedImages">
+			<div class="col-sm-6" style="width: 136px;margin: 2px;" align="right">
+				<label style="align:right;color: grey; font-size: 13px">No. Of Pictures : </label>
+			</div> 
+			<div class="col-sm-6" style="width: 1px;margin: 2px;  margin-left:7px; ">
+				<select id="allowedImages"  style="width: 164px; padding-left:0px;"></select> 
+			</div>
+			
+		</div>
+		
+		<div class="row" style="width:102%;margin-top:10px;padding-left: 20px; display: none" id="resolution">
+			<div class="col-sm-6" style="width: 136px;margin: 2px;" align="right">
+				<label style="align:right;color: grey; font-size: 13px">Resolution : </label>
+				
+			</div> 
+			<div class="col-sm-6" style="width: 1px;margin: 2px;   margin-left:7px; ">	
+			<select style="width: 164px;"id="resolutionType"></select>		
+			</div>
+			
+		</div>
+		
+		<div class="row" style="width:102%;margin-top:10px; display: none" id="lovdisplay">
+			<div class="col-sm-6" style="width: 157px;padding-left: 7px;" align="left">
+				<label style="color: grey; font-size: 13px">Response Options : </label>
+			</div> 
+			<div class="col-sm-6" style="width: 130px;margin-left: 0px;padding-left:0px;">
+				<input type="text" id="lov" name="lov" style="width: 800px;"> 
+			</div>
+		</div>
+		<div class="row" style="width:50%;margin-top:10px; display: none" id="help">
+				<label style="color: grey;font-size: 13px;padding-left:157px;"> (Response options must be seperated by semicolon)</label>
+			</div>
+		<div class="row" style="width:102%;margin-top:10px;padding-left: 20px;">
+			<div class="col-sm-6" style="width: 132px;margin: 2px;" align="right">
+				<label style="align:right;color: grey; font-size: 13px">Is Mandatory : </label>
+			</div> 
+			<div class="col-sm-6" style="width: 70px;margin: 2px;">
+				<input type="radio"  id = "rad1" name="ismandatory" value="Y" checked="checked" style="width:17px;">Yes
+			</div>
+			<div class="col-sm-6" style="width: 130px;margin: 2px;">
+				<input type="radio"  id = "rad2" name="ismandatory" value="N" style="width:17px;">No
+			</div>
+		</div>
+		
+		<div class="row" style="width:102%;margin-top:10px;padding-left: 20px;" >
+			<div class="col-sm-6" style="width: 132px;margin: 2px;" align="right">
+				<label style="align:right;color: grey; font-size: 13px">Visiblity : </label>
+			</div> 
+			<div class="col-sm-6" style="width: 140px;margin: 2px;">
+				<input type="radio"  name="visiblity" value="Show Always" checked="checked" style="width:17px;">Show Always
+			</div>
+			<div class="col-sm-6" style="width: 130px;margin: 2px;">
+				<input type="radio"  name="visiblity" value="Hidden" style="width:17px;">Hidden
+			</div>
+		</div>
+		
+		<div class="row" style="width:102%;margin-top:10px;padding-left: 20px;">
+			<div class="col-sm-6" style="width: 223px;margin: 2px;" align="right">
+				<input type="radio"  name="visiblity" value="Hide If" style="width:17px;">Hide If
+			</div> 
+			<div class="col-sm-6" style="width: 130px;margin: 2px;">
+				<select style="width:120px;" id="parentquestion" onchange="populateanswer()">
+				 <option value=""></option>
+				</select>
+						    		 
+			</div>
+			<div class="col-sm-6" style="width: 130px;margin: 2px;">
+				<!--  <label style="align:right;">= </label> -->
+				<select style="width:120px;" id="operationName"  onchange="populateconditionforanswer()">
+				 <option value=""></option>
+				</select>
+			</div>
+			<div class="col-sm-6" style="width: 130px;margin: 2px; " id="parentquesvalueid">
+				  <select style="width:120px;" id="parentquesvalue">
+				 <option value=""></option> 
+				</select>  
+			</div>
+			<div class="col-sm-6" style="width: 130px;margin: 2px; ">
+				  <input type="text" style="width:130px; display: none" id="parentquesvalueTextBox">
+			</div>
+		</div>
+		<div  style="width:50%; display: none" id="conditionforanswerinput">
+				<label style="color: grey;font-size: 13px;padding-left:517px;"> (options must be seperated by semicolon)</label>
+		</div>		
+		<div class="row" style="width:102%;margin-top:10px;padding-left: 20px;">
+			<div class="col-sm-6" style="width: 138px;margin: 2px;padding-right: 20px" align="right">
+				<label style="align:right; color: grey; font-size: 13px">Reporting Tags : </label>
+			</div> 
+			<div class="col-sm-6" style="width: 120px;margin: 2px;">
+			<select style="width: 252px;"
+						id="reportingTags">
+			</select>
+
+			</div>
+			<!-- <div class="col-sm-6" style="width: 120px;margin: 2px;">
+				<input type="checkbox" id= "placement" > Placements
+			</div>
+			<div class="col-sm-6" style="width: 176px;margin: 2px;">
+				<input type="checkbox" id= "engaged" > Associates Engaged
+			</div>
+			<div class="col-sm-6" style="width: 167px;margin: 2px;">
+				<input type="checkbox" id= "content" > Content Refreshed
+			</div>
+			<div class="col-sm-6" style="width: 146px;margin: 2px;" align="right">
+				<input type="checkbox" id= "funded" > Funded Display
+			</div> 
+			<div class="col-sm-6" style="width: 167px;margin: 2px;">
+				<input type="checkbox" id= "trained" > Associates Trained
+			</div> -->
+		</div>
+		<div class="row" style="width:102%;margin-top:10px;padding-left: 20px;">
+			<div class="col-sm-6" style="width: 138px;margin: 2px;padding-right: 20px" align="right">
+				<label style="align:right; color: grey; font-size: 13px">Product Tags : </label>
+			</div> 
+			<div class="col-sm-6" style="width: 120px;margin: 2px;">
+			<select style="width: 252px;"
+						id="productTags">
+			</select>
+
+			</div>
+		</div>
+		<!-- <div class="row" style="width:102%;margin-top:10px;padding-left: 20px;margin-bottom: 55px">
+			<div class="col-sm-6" style="width: 288px;margin: 2px;" align="right">
+				<input type="checkbox" id= "demos" >  Customer Demos
+			</div> 
+			<div class="col-sm-6" style="width: 169px;margin: 2px;">
+				<input type="checkbox" id= "items" > Placed Items Count
+			</div>
+		</div> -->
+	</div>
+	
+</div>

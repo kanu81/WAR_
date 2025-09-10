@@ -1,0 +1,235 @@
+<link href="../css/custom.css" rel="stylesheet" />
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	<div style="width:100%;display:none;" class="row">
+		<div class="col-sm-6" style="width: 75%;padding-left: 20px;" align="left" >
+			<div style="width:100%">
+				<label class="headings" id="createProjectHeading">Create Survey</label>
+			</div>
+		</div>
+		<div class="col-sm-6" style="width: 25%;" align="right" id="copyBtn">
+			<div style="width:100%" class="cursor">
+				<img alt="Copy From Projects" src="../images/home/copyfrom_project_new.jpg" height="42px" width="227px;" style="border:  1px solid #CCCCCC">
+			 </div>
+		</div>
+	</div>
+	<div style="width:101%" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width:100%;border-bottom:1px solid #CCCCCC" ></div>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 100%;" align="right">
+			<div style="width:100%">
+				<label class="mandatory">(*) Fields Required</label>
+			</div>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 20%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greyText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greyText" style="width:134px; border-bottom: 4px dotted #CCCCCC;text-decoration: none;">BASIC INFO</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greyCircle" style="width:100%;">1</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 26%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greyText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greyText" style="width: 184px; border-bottom: 4px dotted #CCCCCC;text-decoration: none;">MISCELLANEOUS DATA</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greyCircle" style="width:100%;">2</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 23%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greenText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greenText" style="width: 191px; border-bottom: 4px dotted #CCCCCC;text-decoration: none;">SHIPPING ADDRESS</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greenCircle" style="width:100%;">3</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="right"  class="subHeading1"  id="createProjectSubHeading">
+						Shipping Address
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 65%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="right">
+						<a  onclick="createPeople2(1)" id="step1Cancel">Back</a>
+					</td>
+					<td align="right" width="50%">
+						<input type="button" value="Save" class="btn" onclick="update3()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 90px;">*</label> Address Line1
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="address" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 90px;"></label> Address Line2
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="address2" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="mandatory" style="width: 98px;">*</label> City
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="city" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+	<div class="col-sm-6" style="width: 20%;padding:0px;" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td id = "stateLabel" class="subHeading" align="right" style="padding-right: 4px">
+						
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select style="width:320px;" id="statprov" multiple="multiple"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td id = "zipLabel" class="subHeading" align="right" style="padding-right: 4px">
+						
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 40%;padding:0px;" align="center" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox " id="zipcode" onkeypress="return isNumberChk(event)" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+	<div class="col-sm-6" style="width: 20%;padding:0px;" >
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" align="right" style="padding-right: 4px">
+						<label class="nonmandatory"></label> Country
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select style="width:320px;" id="country" multiple=" multiple">
+							<!-- <option value="USA" id="USA" >USA</option> -->
+						</select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	</div>

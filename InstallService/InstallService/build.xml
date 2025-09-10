@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="InstallService" default="usage" basedir=".">
+
+    <!-- Default target -->
+	<target name="usage">
+		<echo message="************************************************************************************************"/>
+		<echo message=""/>
+		<echo message="For developers: "/>
+		<echo message="  ant clean"/>			
+		<echo message="  ant obfuscate"/>
+		<echo message="  ant buildWAR"/>
+		<echo message="  ant all     --> does 'ant clean obfuscate buildWAR'"/>
+		<echo message=""/>
+		<echo message="************************************************************************************************"/>
+	</target>
+	
+	<!-- Load the Project related properties like name & any other properties -->
+	<property file="build.properties" /> 
+	
+	<!-- Properties for all the important directories -->
+	<property name="dir.build"     			value="${basedir}/build"/>		
+	<property name="dir.dist"	   			value="${basedir}/dist"/>	
+	<property name="dir.obfuscate.lib" 		value="${dir.build}/lib"/>
+	<property name="dir.src"       			value="${basedir}/src"/>
+	<property name="dir.webcontent"	   		value="${basedir}/WebContent"/>
+	<property name="dir.webinf"	   			value="${dir.webcontent}/WEB-INF"/>
+	<property name="dir.lib"	   			value="${dir.webinf}/lib"/>
+	<property name="dir.metainf"	   		value="${dir.webcontent}/META-INF"/>
+	<property name="dir.build.webcontent"   value="${dir.build}/WebContent"/>	
+	<property name="dir.webcontent.lib"     value="${dir.webcontent}/lib"/>	
+	
+	<!-- Create a classpath ref -->	
+	<path id ="compile.classpath">
+		<fileset dir = "${dir.lib}">
+			<include name = "*.jar"/>
+		</fileset>
+		
+		<fileset dir = "${dir.webcontent.lib}">
+			<include name = "*.jar"/>
+		</fileset>
+	</path>
+	
+	<!-- target to clean the dist and build directories -->
+	<target name = "clean">
+		<delete dir = "${dir.dist}" quiet="true"/>
+		<delete dir = "${dir.build}" quiet="true"/>
+	</target>
+	
+	<!-- Initialize/Create required directories -->
+	<target name = "init" depends = "clean">
+		<mkdir dir = "${dir.build}"/>
+		<mkdir dir = "${dir.obfuscate.lib}"/>
+		<mkdir dir = "${dir.build}/classes"/>
+		<mkdir dir = "${dir.build.webcontent}"/>
+		<mkdir dir = "${dir.dist}"/>
+	</target>
+	
+	
+	<!-- target to compile the product source file the product jar file -->
+	<target name = "compile" depends = "init">
+		
+		<javac destdir = "${dir.build}/classes" debug = "on" srcdir = "${dir.src}" includeantruntime="false">
+			<classpath refid = "compile.classpath"/>
+		</javac>
+		
+		<!-- copy the ROAMAdmin queries.xml build directory -->	
+		<copy file = "${dir.src}/com/es/surfbi/dao/queries.xml" todir = "${dir.build}/classes/com/es/surfbi/dao"/>
+		
+		<!-- copy the WebContent dir to build directory excluded WebContent/lib directory -->
+		<copy todir="${dir.build.webcontent}">
+			<fileset dir="${dir.webcontent}" excludes="**/servlet-api.jar, **/proguard.jar, lib/" />
+		</copy>
+		
+		<!-- copy the WebContent/WEB-INF/lib dir to dir.obfuscate.lib dir inside build directory -->
+		<copy todir="${dir.obfuscate.lib}">
+			<fileset dir="${dir.lib}"/>		
+		</copy>
+		
+		<!-- copy the WebContent/lib dir to dir.obfuscate.lib dir-->
+		<copy  file = "${dir.webcontent.lib}/servlet-api.jar" todir="${dir.obfuscate.lib}" />
+		
+		<tstamp>
+	    	<format property="current.time" pattern="dd-MMM-yyyy hh:mm aa" />
+	  	</tstamp>
+
+  		<echo message="Current time : ${current.time}" />  
+		
+		<jar jarfile= "${dir.build.webcontent}/WEB-INF/lib/${project.artifact.name}-${roamadmin.product.version}.jar" basedir="${dir.build}/classes">
+		    <manifest>
+		        <attribute name="Built-By" value="${user.name}"/>
+		        <attribute name="ROAMAdmin-Product-Version" value="${roamadmin.product.version}"/>
+		        <attribute name="ROAMAdmin-Product-Build-Number" value="${roamadmin.product.build.number}"/>
+		        <attribute name="ROAMAdmin-Product-Build-Date" value="${current.time}"/>
+		        <attribute name="ROAMAdmin-Copyright" value="${roamadmin.copyright}"/>
+		    </manifest>	
+		</jar>
+		
+	</target>
+	
+	<!-- target to obfuscate the product jar file -->
+	<target name="obfuscate" depends = "compile">
+		
+		<echo>java.home = ${java.home}</echo>
+		
+		<taskdef resource="proguard/ant/task.properties" classpath="${dir.webcontent.lib}/proguard.jar" />		
+		
+		<proguard configuration="config.pro">
+			<injar name="${dir.build}/WebContent/WEB-INF/lib/${project.artifact.name}-${roamadmin.product.version}.jar"/>
+			<outjar name="${dir.build}/WebContent/WEB-INF/lib/${project.artifact.name}-obfuscated-${roamadmin.product.version}.jar"/>
+			<libraryjar dir="${dir.obfuscate.lib}"/>
+			<libraryjar name="${java.home}/lib/rt.jar"/>
+			<libraryjar name="${java.home}/lib/jce.jar"/>	
+		</proguard>
+		
+	</target>
+	
+	<!-- target to generate war file to deploy -->
+	<target name = "buildWAR" depends = "clean, obfuscate">
+		
+		<!-- Remove Original product jar file from the build area -->
+		<delete file="${dir.build.webcontent}/WEB-INF/lib/${project.artifact.name}-${roamadmin.product.version}.jar" quiet="true"/>	
+		
+		<!-- Rename the Obfuscated product jar file to Original product jar file in the build area -->
+		<move file="${dir.build.webcontent}/WEB-INF/lib/${project.artifact.name}-obfuscated-${roamadmin.product.version}.jar" tofile="${dir.build.webcontent}/WEB-INF/lib/${project.artifact.name}-${roamadmin.product.version}.jar"/>
+		
+		<war destfile = "${dir.dist}/${project.war.file.name}" webxml = "${dir.build.webcontent}/WEB-INF/web.xml">
+			<fileset dir = "${dir.build.webcontent}"/>
+		</war>
+		
+		<!-- Remove the WebContent and lib folders from the build -->
+		<delete dir = "${dir.build.webcontent}" quiet="true"/>	
+		<delete dir = "${dir.obfuscate.lib}" quiet="true"/>
+		
+	</target>
+
+	<!-- target for developers to get a quick build -->
+	<target name="all">
+		<antcall target="buildWAR"/>
+	</target>
+	
+
+</project>

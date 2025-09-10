@@ -1,0 +1,113 @@
+@CHARSET "ISO-8859-1";
+
+ @font-face {
+  font-family: "Helvetica_Neue";
+  src: url('../../../fonts/Helvetica_Neue.ttf') format('truetype'), url('../../../fonts/Helvetica_Neue.woff') format('woff');
+}
+   
+@font-face {
+  font-family: "HelveticaNeue_Light";
+  src: url('../../../fonts/HelveticaNeue_Light.ttf') format('truetype'), url('../../../fonts/HelveticaNeue_Light.woff') format('woff');
+}
+
+@font-face {
+  font-family: "helveticaneue_bold";
+  src: url('../../../fonts/helveticaneue_bold.ttf') format('truetype'), url('../../../fonts/helveticaneue_bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueThCn";
+  src: url('../../../fonts/HelveticaNeueLTCom-ThCn.ttf') format('truetype'), url('../../../fonts/HelveticaNeueLTCom-ThCn.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueLtCn";
+  src: url('../../../fonts/HelveticaNeueLTCom-LtCn.ttf') format('truetype'), url('../../../fonts/HelveticaNeueLTCom-LtCn.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueLtCnO";
+  src: url('../../../fonts/HelveticaNeueLTCom-LtCnO.ttf') format('truetype'), url('../../../fonts/HelveticaNeueLTCom-LtCnO.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueMdCn";
+  src: url('../../../fonts/HelveticaNeueLTCom-MdCn.ttf') format('truetype'), url('../../../fonts/HelveticaNeueLTCom-MdCn.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueBdCn";
+  src: url('../../../fonts/HelveticaNeueLTCom-BdCn.ttf') format('truetype'), url('../../../fonts/HelveticaNeueLTCom-BdCn.woff') format('woff');
+}
+
+
+.dashBoardDivShow {
+	width: 100%;
+	color: #000;
+}
+.dashBoardDivHide {
+	width: 100%;
+	color: #000;
+	display: none;
+}
+.dashBoardDivBlock1 {
+	padding-left: 10px;
+	width: 23%;
+	cursor: pointer;
+}
+
+.dashBoardDivBlock2 {
+	width: 62%;
+	cursor: pointer; 
+	font-weight: bold;
+	font-family: helvetica;
+	font-size: 14px;
+	color: #000000;
+}
+
+.expandedTable{
+	font-family: helvetica;
+	font-size: 18px;
+	margin-left:10px;
+	color: #ffffff;
+}
+.expandedTable td{
+	padding-top: 3px;
+}
+
+.dashBoardDivBlock3 {
+	width: 15%;
+	cursor: pointer;
+}
+
+.submenu {
+	display: block;
+	height: 23px;
+	margin-left: 50px;
+	padding-top: 2px;
+	padding-left: 7px;
+	padding-bottom: 5px;
+	/* font-family: verdana; */
+	color: #000000;
+	font-size: 13px;
+	moz-osx-font-smoothing:grayscale;webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+	font-family: Helvetica_Neue,Helvetica,"HelveticaNeueThCn","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+}
+.hide {
+	display: none;
+}
+
+.show {
+	display: block;
+}
+.dbListLeft{
+	background-image: url('../../../images/home/db_left_bg.jpg'); 
+	background-repeat: repeat-x;
+	background-color: #fff;
+	display: block; 
+	width: 20%;  
+	overflow:hidden ; 
+	float: left; color: #000; padding-left: 0px;
+	border-right: #c2c2c2 1px solid;
+	
+}

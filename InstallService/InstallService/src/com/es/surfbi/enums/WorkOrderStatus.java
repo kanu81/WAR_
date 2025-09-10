@@ -1,0 +1,32 @@
+package com.es.surfbi.enums;
+
+public enum WorkOrderStatus {
+	  Requested,
+      Submitted,
+	  ReadyToStart,
+	  Scheduled,
+	  Dispatched,
+	  Skipped,
+	  Enroute,
+	  EnrouteDelayed,
+	  OnSite,
+	  OnSiteDelayed,
+	  MeterValidationPending,
+	  MeterValidationCompleted,
+	  MeterValidationFailed,
+	  Complete,
+	  Incomplete,
+	  InProgress,
+	  Cancelled,
+	  PendingCompletion,
+	  OnHold,
+	  AppointmentToBeFixed,
+	  EnrouteOnTrack,
+	  OnSiteOnTrack,
+	  AwaitingParts,
+	  Waiting,
+	  Draft,
+	  PendingScheduled,
+	  Deleted,
+	  InPlanning;
+  }

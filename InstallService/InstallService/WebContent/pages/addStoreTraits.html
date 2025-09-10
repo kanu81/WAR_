@@ -1,0 +1,94 @@
+<link href="../css/custom.css" rel="stylesheet" />
+<div id = "cont" style="width: auto; border: 0px; padding: 0px" class="container">
+ 
+	<div style="width: 101%; display: none" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width: 100%; border-bottom: 1px solid #CCCCCC"></div>
+		</div>
+	</div>
+	<div style="width: 100%" class="row">
+		
+	</div>
+	<div>
+		<label id = "editStoreTraits" class="headings">Store Traits</label>
+	</div>
+	<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading" id="createStoreSubHeading" style="color: black;">Edit Store Traits</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 65%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width: 100%; color: grey; height: 1px;">
+							<hr style="color: grey">
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td align="right" style="padding-right: 5px;"><a onclick="showStoreList();"
+						id="traitsCancel">Cancel</a></td>
+					<td align="right" width="50%"><input  type="button"
+						value="Next" class="btn" onclick="saveTraits()"
+						style="height: 32px; padding-bottom: 10px; padding-top: 3px;">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div class="col-sm-6" style="width: 7%; padding: 0px;" align="center">
+	<!-- <a href="#" id="addT" onclick ="addtrait()" style="text-decoration: underline;">Add Trait</a> -->
+	<input class="btn" type="button" style="height: 32px; padding-bottom: 10px; padding-top: 3px;margin-bottom: 8px;" onclick="addtrait()" value="Add">
+	</div>
+		<div style="width:100%;padding-top:5px;" class="row">
+	<div  style="width: 100% ;overflow:hidden;margin-bottom:-5px;padding-left:15px;margin-left: 10px;">
+			<table id="divAddStoreTraits">
+			</table>
+				
+		</div>
+	
+	</div>
+	
+		<div style="width: 100%; padding: 0px;" class="row">
+		<div class="col-sm-6" style="width: 20%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="50px">
+					<td class="subHeading" id="createGeoStoreSubHeading" style="color: black;">Edit Geographical Traits</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%; padding: 0px;" align="center">
+			<table style="width: 100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width: 100%; color: grey; height: 1px;">
+							<hr style="color: grey">
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+	</div>
+	<div class="col-sm-6" style="width: 7%; padding: 0px;" align="center">
+	<!-- <a href="#" id="addGT" onclick ="addGeotrait()" style="text-decoration: underline;"><img  src="../images/home/add_icn.png">Add Trait</a> -->
+	<input class="btn" type="button" style="height: 32px; padding-bottom: 10px; padding-top: 3px;margin-bottom: 8px;" onclick="addGeotrait()" value="Add">
+	</div>
+	<div style="width:100%;padding-top:5px;" class="row">
+	<div  style="width: 100% ;overflow:hidden;margin-bottom:10px;padding-left:15px;margin-left: 10px;">
+			<table id="divAddGeoStoreTraits">
+			</table>
+				
+		</div>
+	
+	</div>
+	
+</div>

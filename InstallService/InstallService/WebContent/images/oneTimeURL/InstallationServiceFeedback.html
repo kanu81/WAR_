@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Service Feedback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: Roboto, Helvetica Neue Light, Helvetica Neue, Helvetica, Arial, Lucida Grande, sans-serif;
+        }
+
+        .rate {
+            float: left;
+            height: 46px;
+            padding: 0 10px;
+        }
+
+        .rate:not(:checked)>input {
+            position: absolute;
+            top: -9999px;
+        }
+
+        .rate:not(:checked)>label {
+            float: right;
+            width: 1em;
+            overflow: hidden;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 30px;
+            color: #ccc;
+        }
+
+        .rate:not(:checked)>label:before {
+            content: '★ ';
+        }
+
+        .rate>input:checked~label {
+            color: #ffc700;
+        }
+
+        .rate:not(:checked)>label:hover,
+        .rate:not(:checked)>label:hover~label {
+            color: #deb217;
+        }
+
+        .rate>input:checked+label:hover,
+        .rate>input:checked+label:hover~label,
+        .rate>input:checked~label:hover,
+        .rate>input:checked~label:hover~label,
+        .rate>label:hover~input:checked~label {
+            color: #c59b08;
+        }
+
+        .form-input-div {
+            padding-top: 10px;
+            padding-left: 15px;
+            display: block;
+            height: 70px;
+            margin: 5px 0px;
+        }
+
+        .container-content {
+            width: 70%;
+            margin: auto;
+            background-color: white;
+        }
+
+        .send-feedback {
+            background-color: #f25f29;
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .send-feedback:hover {
+            background-color: #3F51B5;
+        }
+
+        .header-h2 {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .header-p {
+            padding: 15px;
+        }
+
+        .container {
+            background-color: #EEEEEE;
+        }
+
+        .form-hr {
+            width: 98%;
+            margin: auto;
+        }
+
+        .form-submit-div {
+            text-align: center;
+        }
+
+        #container-response{
+            display: none;
+        }
+
+        .header-img-div{
+            text-align: center;
+            padding: 10px;
+        }
+
+        #container-response-h2{
+            padding-top: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="container-content">
+            <div id="container-request">
+                <header>
+                    <div class="header-img-div">
+                        <img src="https://demo.kloudgin.com/InstallService/images/oneTimeURL/kg-Logo.png" alt="product logo" />
+                    </div>
+                    <h2 class="header-h2">Installation service feedback</h2>
+                    <p class="header-p">Please spend 5 mins to share your feedback on the Installation service. On a
+                        scale of 1-5, please
+                        rate
+                        our service on following parameters ( 5 being the highest)</p>
+                </header>
+                <section>
+                    <form autocomplete="off" id="feedback-form" target="_blank" method="post" action="https://kgics.kloudgin.com/InstallService/images/oneTimeURL/InstallationServiceFeedback.html">
+                        <div class="form-input-div">
+                            <p class="form-input-question">1. Did the service personnel arrive on time ?</p>
+                            <div class="rate">
+                                <input type="radio" id="ques15" name="ques1" value="5" />
+                                <label for="ques15" title="text">5 stars</label>
+                                <input type="radio" id="ques14" name="ques1" value="4" />
+                                <label for="ques14" title="text">4 stars</label>
+                                <input type="radio" id="ques13" name="ques1" value="3" />
+                                <label for="ques13" title="text">3 stars</label>
+                                <input type="radio" id="ques12" name="ques1" value="2" />
+                                <label for="ques12" title="text">2 stars</label>
+                                <input type="radio" id="ques11" name="ques1" value="1" />
+                                <label for="ques11" title="text">1 star</label>
+                            </div>
+                        </div>
+                        <hr class="form-hr" />
+                        <div class="form-input-div">
+                            <p class="form-input-question">2. Is the Work Completed to your satisfaction ?</p>
+                            <div class="rate">
+                                <input type="radio" id="ques25" name="ques2" value="5" />
+                                <label for="ques25" title="text">5 stars</label>
+                                <input type="radio" id="ques24" name="ques2" value="4" />
+                                <label for="ques24" title="text">4 stars</label>
+                                <input type="radio" id="ques23" name="ques2" value="3" />
+                                <label for="ques23" title="text">3 stars</label>
+                                <input type="radio" id="ques22" name="ques2" value="2" />
+                                <label for="ques22" title="text">2 stars</label>
+                                <input type="radio" id="ques21" name="ques2" value="1" />
+                                <label for="ques21" title="text">1 star</label>
+                            </div>
+                        </div>
+                        <hr class="form-hr" />
+                        <div class="form-input-div">
+                            <p class="form-input-question">3. Please rate if the personnel was able to explain the Dos
+                                and
+                                Donts to keep the Solar Cells working properly ?</p>
+                            <div class="rate">
+                                <input type="radio" id="ques35" name="ques3" value="5" />
+                                <label for="ques35" title="text">5 stars</label>
+                                <input type="radio" id="ques34" name="ques3" value="4" />
+                                <label for="ques34" title="text">4 stars</label>
+                                <input type="radio" id="ques33" name="ques3" value="3" />
+                                <label for="ques33" title="text">3 stars</label>
+                                <input type="radio" id="ques32" name="ques3" value="2" />
+                                <label for="ques32" title="text">2 stars</label>
+                                <input type="radio" id="ques31" name="ques3" value="1" />
+                                <label for="ques31" title="text">1 star</label>
+                            </div>
+                        </div>
+                        <hr class="form-hr" />
+                        <div class="form-input-div">
+                            <p class="form-input-question">4. How would you rate the personnels ability to install the
+                                Solar
+                                panels in a visually ambient manner on your roofs ?</p>
+                            <div class="rate">
+                                <input type="radio" id="ques45" name="ques4" value="5" />
+                                <label for="ques45" title="text">5 stars</label>
+                                <input type="radio" id="ques44" name="ques4" value="4" />
+                                <label for="ques44" title="text">4 stars</label>
+                                <input type="radio" id="ques43" name="ques4" value="3" />
+                                <label for="ques43" title="text">3 stars</label>
+                                <input type="radio" id="ques42" name="ques4" value="2" />
+                                <label for="ques42" title="text">2 stars</label>
+                                <input type="radio" id="ques41" name="ques4" value="1" />
+                                <label for="ques41" title="text">1 star</label>
+                            </div>
+                        </div>
+                        <hr class="form-hr" />
+                        <div class="form-input-div">
+                            <p class="form-input-question">5. How would you rate your overall buying experience with our
+                                company ?</p>
+                            <div class="rate">
+                                <input type="radio" id="ques55" name="ques5" value="5" />
+                                <label for="ques55" title="text">5 stars</label>
+                                <input type="radio" id="ques54" name="ques5" value="4" />
+                                <label for="ques54" title="text">4 stars</label>
+                                <input type="radio" id="ques53" name="ques5" value="3" />
+                                <label for="ques53" title="text">3 stars</label>
+                                <input type="radio" id="ques52" name="ques5" value="2" />
+                                <label for="ques52" title="text">2 stars</label>
+                                <input type="radio" id="ques51" name="ques5" value="1" />
+                                <label for="ques51" title="text">1 star</label>
+                            </div>
+                        </div>
+                        <hr class="form-hr" />
+                        <div class="form-input-div form-submit-div">
+                            <button type="submit" class="send-feedback">Send Feedback</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+            <div id="container-response">
+                <header>
+                    <div class="header-img-div">
+                        <img src="https://demo.kloudgin.com/InstallService/images/oneTimeURL/kg-Logo.png" alt="product logo" />
+                    </div>
+                </header>
+                <h2 id="container-response-h2"></h2>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let feedbackForm = document.getElementById('feedback-form');
+        
+        feedbackForm.addEventListener('submit', onSubmit);
+
+        function onSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(feedbackForm);
+            const values = [...formData.entries()];
+
+            // if(values.length<5){
+            //     alert("All the Feedback Questions are mandatory");
+            //     return;
+            // }
+
+            // hide the request form
+            document.getElementById('container-request').style.display = "none";
+
+            let containerResponse = document.getElementById('container-response');
+            containerResponse.style.display = "block";
+            containerResponse.style.height = window.innerHeight + "px";
+
+            let containerResponseH2 = document.getElementById("container-response-h2");
+            containerResponseH2.innerHTML = "Thanks for your Feedback";
+            
+        }
+    </script>
+</body>
+
+</html>

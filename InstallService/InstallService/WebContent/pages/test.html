@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+        <script>
+        var dataFromDB;
+            $(document).ready(function(){
+                 //$("#users").change(function(){
+                     var value = $(this).val();
+                     console.log("Log:"+value);
+                     $.get("data.jsp",{q:value},function(data){
+                    	 console.log("data:"+data);
+                    	 dataFromDB = data;
+                    	 alert(dataFromDB);
+                      $("#javaquery").html(data);
+                     });
+                 //});
+             });
+        </script>
+    </head>
+    <body>
+        <select id = "users">
+           <option value="">Select Account ID</option>
+           <option value="0">0</option>
+           <option value="1">1</option>
+        </select>
+        <br />
+        <div id="javaquery"><b>Name will be displayed here</b></div>
+    </body>
+</html>

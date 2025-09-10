@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>ROAMAdmin</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="">
+<meta name="author" content="">
+<link rel="icon" type="image/ico" href="../images/surfbi-icon.ico"/>
+<link href="../css/bootstrap.css" rel="stylesheet">
+<link href="../scripts/bootstrap-switch/css/bootstrap3/bootstrap-switch.min.css" rel="stylesheet">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<!-- <script src="../scripts/jquery-1.11.1.min.js"></script> -->
+<script src="../scripts/jquery.toolbar.js"></script>
+<link href="../css/jquery.toolbars.css" rel="stylesheet" />
+<script src="../scripts/bootstrap.js"></script>
+<link href="../css/jquery.jscrollpane.css" rel="stylesheet" />
+<script src="../scripts/jquery.jscrollpane.min.js"></script>
+<script src="../scripts/jquery.slimscroll.js"></script>
+<script src="../scripts/data-tables/FixedColumns.min.js"></script>
+<script src="../scripts/bootstrap-switch/js/bootstrap-switch.min.js"></script>
+<script src="../scripts/jquery.mask.js"></script>
+<link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.4/css/jquery.dataTables.css">
+<script type="text/javascript" charset="utf8" src="//cdn.datatables.net/1.10.4/js/jquery.dataTables.js"></script>
+<script src="../scripts/data-tables/FixedColumns.min.js"></script>
+<!-- <script src="../scripts/home/canvas.js" type="text/javascript"></script> -->
+<script src="../scripts/Login/jquery.nicescroll.js" type="text/javascript"></script>
+
+<!-- ================For Writeback ==================== -->
+<link href="../css/writeback/writeback.css" rel="stylesheet" />
+<link href="../css/writeback/multiple-select.css" rel="stylesheet" />
+<link href="../css/writeback/simple-slider.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="../css/bootstrap-timepicker.css">
+<link rel="stylesheet" type="text/css" href="../css/datePickerOnly.css">
+<script src="../scripts/writeback/bootstrap-timepicker.js" type="text/javascript"></script>
+<script src="../scripts/writeback/bootstrap-datepicker.js" type="text/javascript"></script>
+<script src="../scripts/writeback/jquery.multiple.select.js" type="text/javascript"></script>
+<script src="../scripts/writeback/simple-slider.js" type="text/javascript"></script>
+
+<!-- =================================================================== -->
+
+<link href="../css/menuStyles.css" rel="stylesheet" />
+
+<!-- ===============	AmChart scripts inclusion will go here ========= -->
+<!-- =================================================================== -->
+
+<!-- ===============	Custom charts scripts & CSS inclusion will go here === -->
+<!-- =================================================================== -->
+
+<!-- ======	Custom Map scripts inclusion will go here ======= -->
+
+
+<!-- ======	Home screen dependent scripts inclusion will go here ======= -->
+
+
+<script src="../scripts/home/dashboard.js" type="text/javascript"></script>
+<script src="../scripts/home/leftNavPanel.js" type="text/javascript"></script>
+<script src="../scripts/home/page.js" type="text/javascript"></script>
+<script src="../scripts/home/project.js" type="text/javascript"></script>
+<script src="../scripts/home/template.js" type="text/javascript"></script>
+<script src="../scripts/home/survey.js" type="text/javascript"></script>
+<script src="../scripts/home/people.js" type="text/javascript"></script>
+<script src="../scripts/home/loader.js" type="text/javascript"></script>
+<script src="../scripts/home/tag.js" type="text/javascript"></script>
+
+
+<script src="../scripts/home/uploadStores.js" type="text/javascript"></script>
+<script src="../scripts/home/storeView.js" type="text/javascript"></script>
+<script src="../scripts/home/createProject.js" type="text/javascript"></script>
+<script src="../scripts/home/modelList.js" type="text/javascript"></script>
+<script src="../scripts/home/merchantList.js" type="text/javascript"></script>
+<script src="../scripts/home/createStore.js" type="text/javascript"></script>
+<script src="../scripts/home/assignStores.js" type="text/javascript"></script>
+<script src="../scripts/home/assignProjects.js" type="text/javascript"></script>
+<script src="../scripts/home/storesList.js" type="text/javascript"></script>
+<script src="../scripts/globalVariables.js" type="text/javascript"></script>
+<script src="../scripts/home/assignSurvey.js" type="text/javascript"></script>
+<script src="../scripts/home/publishProject.js" type="text/javascript"></script>
+<script src="../scripts/home/box.js" type="text/javascript"></script>
+<script src="../scripts/home/renderBoxIntegration.js" type="text/javascript"></script>
+
+
+<script src="../scripts/home/productHierarchy.js" type="text/javascript"></script>
+<script src="../scripts/home/uploadProductHierarchy.js" type="text/javascript"></script>
+
+<script src="../scripts/home/territoryList.js" type="text/javascript"></script>
+<script src="../scripts/home/createTerritory.js" type="text/javascript"></script>
+<script src="../scripts/home/viewTerritory.js" type="text/javascript"></script>
+
+<link href="../css/custom.css" rel="stylesheet" />
+<link href="../css/fixedheadertable.css" rel="stylesheet" />
+<script src="../scripts/jquery.fixedheadertable.js" type="text/javascript"></script>
+
+<link rel="stylesheet" type="text/css" href="../css/breadcrumb.css"> 
+<link rel="stylesheet" type="text/css" href="../css/datepicker.css">
+<!-- <script type='text/javascript' src="../scripts/datepicker.js"></script> -->
+
+<script src="../scripts/home/CustomAlerts/jquery.alerts.js" type="text/javascript"></script>
+<link href="../css/CustomAlerts/jquery.alerts.css" rel="stylesheet" type="text/css" media="screen" />
+<script src="../scripts/jquery-ui.js" type="text/javascript"></script>
+<link rel="stylesheet" type="text/css" href="../css/jquery-ui.css">
+
+ <style type='text/css'>
+    
+
+  /*table.ui-datepicker-calendar tbody td.highlight1 > a {
+    background: url("images/home/ui-bg_inset-hard_55_ffeb80_1x100.png") repeat-x scroll 50% bottom ;
+    color: #363636;
+    border-top: 1px solid lightgrey;
+	border-right: 1px solid lightgrey;
+	border-left : 1px solid lightgrey;
+	border-bottom:2px solid red;
+} */
+
+   /* #start {
+	
+    /* font-weight: bold; */
+    
+    height:30px;
+    padding-top:5px;
+    
+	/*} */
+	
+div.ui-datepicker{
+ font-size:2px;
+}
+
+table.inTab{
+
+width:70px;
+}
+  </style>
+  
+  
+  <style>
+#lightBoxFade , #lightBoxFade1 {
+    display: none;
+    position: fixed;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    z-index:1001;
+    -moz-opacity: 0.7;
+    opacity:.8;
+    filter: alpha(opacity=70);
+}
+#light , #light1 {
+    display: none;
+    position: absolute;
+  /*  top: 50%; */
+    height: auto;
+    /* margin-left: -150px;
+    margin-top: -100px;   */               
+    padding: 10px;
+    border-radius: 5px;
+ -weblit-border-radius: 5px;
+ -moz-border-radius: 5px;
+    background: #FFF;
+    z-index:1002;
+    overflow:visible;
+}
+#light {
+  width: 30%;
+  left: 45%;
+}
+#light1 {
+ width:85%; 
+ left: 8%;
+ top: 25%;
+}
+
+#ratingClose , #commentClose {
+position:absolute;
+color:#AAA5A5;
+font-weight:bold;
+cursor:pointer;
+right:5px;
+top:2px;
+}
+
+#commentFormDiv , #replyFormDiv {
+display: none;
+}
+.successMsg{
+ color: green;
+}
+.errorMsg{
+ color:red;
+}
+.rateStarImg{
+ width:30px;
+ cursor:pointer; 
+}
+.pullRight{
+ float:right;
+ margin: 5px; 
+}
+.hrDiv {
+ border-bottom: 1px solid #DDD;
+ padding: 3px 0px 3px 0px;
+}
+.anchor{
+ text-decoration: none; 
+}
+.width100 {
+ width:100%; 
+} 
+.width99{
+ width:99%; 
+}
+</style> 
+<!--  ================================================================== -->
+<!-- <script type='text/javascript' src='http://code.jquery.com/jquery-1.5.js'></script>
+ 
+  <link rel="stylesheet" type="text/css" href="http://ajax.microsoft.com/ajax/jquery.ui/1.8.7/themes/black-tie/jquery-ui.css">
+  <script type='text/javascript' src="http://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/jquery-ui.js"></script>
+   <style type='text/css'>
+    table.ui-datepicker-calendar tbody td.highlight > a {
+    background: url("images/ui-bg_inset-hard_55_ffeb80_1x100.png") repeat-x scroll 50% bottom #FFEB80;
+    color: #363636;
+    border: 1px solid #FFDE2E;
+}
+  </style> -->
+  <!-- =================================================================== -->
+
+
+<link href="../css/home/charts/leftNavPanel.css" rel="stylesheet" />
+<link href="../css/home/charts/reports.css" rel="stylesheet" />
+<!-- =================================================================== -->
+   
+
+<script type="text/javascript">
+var globalPageJson;
+var localPageJson;
+var customStatusPageJson;
+var globalPageId;
+var globalPromptsSlctd;
+var globalDrillRepUrl;
+var globalPromptsJsonForSearch;
+var fromDrillDown;//This is boolean variable to check if page is drilled
+var isPromptApplied = false;//This is boolean variable to check if prompts are applied
+var drillDownPhysicalColumnNamesMap = new Map();//This is a physical column name and values url for drill down url
+var cryFwdPrmptPhysicalColumnNamesMap = new Map();//This is a physical column name and values of carry fwd prompts
+var promptsMap = new Map();	////This is a prompts map
+var reportJsonMap = new Map();//this is report name and report Json
+var entityColDrillRepUrl ="";
+
+var CONST_DATATYPE_NUMBER	=	"number";
+var CONST_DATATYPE_CURRENCY	=	"currency";
+var CONST_DATATYPE_PERCENTAGE	=	"percentage";
+var CONST_DRILL_REP_COLS	=	"&drillRepCols=";
+var ALL_CHOICES = "All Choices"
+
+var	IS_CUSTOM_STATUS_INDICATOR_FIRST_TIME	=	"N";
+var IS_CUSTOM_STATUS_INDICATOR	=	"N";
+var CUSTOM_STATUS_INDICATOR_PAGE_ID;
+var CUSTOM_STATUS_INDICATOR_REPORT_ID;
+var CUSTOM_STATUS_INDICATOR_SHOW_POPUP;
+
+//For Back Button
+var pageNamesArray = new Array();
+var pageIdsArray = 	new Array();
+var frombackPageMenu = false;
+var backPagesMap = new Map();
+var detailTabIndex = new Map();
+var isCollapseRequired = new Map();
+//For Calender
+var calmonth;
+var calyear;
+
+//For Writeback device location
+var LatLongArray = new Array();
+
+jQuery(document).ready(function($) {
+	
+	$('#prompts-button-bottom').toolbar({
+		position : 'bottom',
+		type : 'prompts'
+	});
+	
+	/* $('#prompts-button-bottom').on('toolbarShown',
+			 function( event ) {
+		$("#prmptContentDiv").niceScroll({touchbehavior:false,cursorcolor:"#0000FF",cursoropacitymax:0.6,cursorwidth:10,cursorminheight:50});
+			  // this: the element the toolbar is attached to
+			 }
+			); */
+	$('#normal-button-bottom').toolbar({
+		content : '#abtUsDiv',
+		position : 'bottom',
+		type : 'normal'
+	});
+	$('#settings-tool-tip').toolbar({
+		content : '#settingsDiv',
+		position : 'bottom',
+		type : 'changePassword'
+	});
+	$('#custom-status-indicator').toolbar({
+		content : '#customStatusIndicator',
+		position : 'bottom',
+		type : 'customStatus'
+	});
+	
+	$('#boxIntegration-tool-tip').toolbar({
+		content : '#boxIntegrationWindow',
+		position : 'bottom',
+		type : 'boxIntegration'
+	});
+	
+	getDashboardsList();
+	/*  $("TH").click($(".dataTables_scrollBody table").find('#thead').css({"height":"0px"}));
+	 $("TH").click($(".dataTables_scrollBody table").find('#thead1').css({"height":"0px"})) */;
+	 //$('.table').on('page', function () {alert();$(".dataTables_scrollBody table").find('#thead').css({"height":"0px"})} );
+	 $('.dataTables_length select').live('change', function(){
+		 $(".dataTables_scrollBody table").find('#thead').css({"height":"0px"});
+		 $(".dataTables_scrollBody table").find('#thead1').css({"height":"0px"});
+	    });
+	 	
+	 
+	  $(window).on('scroll', function() {  
+		 /*  var height = $("#data").height();
+		  if($(window).height() > height)
+		  {
+			  height =$(window).height();
+			 // $('#data').css({'height': height+ 'px'});
+		  }
+		 
+		  $('#loaderdiv').css({'height': height +100+ 'px'}); 
+		  $('#dbListLeft').css({'height': height +20+ 'px'}); */
+		//$(".dbListLeft").height("433px");
+		 /*  $("TH").click($(".dataTables_scrollBody table").find('#thead').css({"height":"0px"}));
+		 $("TH").click($(".dataTables_scrollBody table").find('#thead1').css({"height":"0px"})); */ } );
+});
+
+var dlist = null;
+
+//Setup DB List left panel dynamic width
+function test() {
+
+	window.location.hash="no-back-button";
+	window.location.hash="Again-No-back-button";//again because google chrome don't insert first hash into history
+	window.onhashchange=function(){window.location.hash="no-back-button";};
+	
+	var windowHeight = $(window).height() - 125 + "px";
+	//var windowWidth = $(window).width() - 17 + "px";
+	//document.getElementById('dbListLeft').style.height = windowHeight;
+	document.getElementById('dbListLeftPanelDiv').style.height = windowHeight;
+	//document.getElementById('parentDiv').style.width = windowWidth;
+	//calcLoc();
+	//renderPasswordChange();
+	var boxAuthCode		= getUrlVar("code");
+	
+	renderBoxIntegration();
+	
+	localStorage.setItem("boxAuthCode", boxAuthCode);
+	
+	if(boxAuthCode != null && boxAuthCode != "") {
+		treeViewBox('CreateJSON', boxAuthCode, 'N', '0')
+	}
+	getBoxLoginDetails();
+}
+
+function getUrlVar(key) {
+	var result = new RegExp(key + "=([^&]*)", "i")
+			.exec(window.location.search);
+	return result && result[1] || "";
+}
+
+
+/* Show user name on top bar */
+function showUserNameOnTopBar(userName) {
+	var baseDiv = document.getElementById('userNameDiv');
+	baseDiv.innerHTML = "Welcome " + userName;
+}
+
+/* Show box options on top bar */
+function showBoxOptionsOnTopBar(isBoxConfigured) {
+	//alert(isBoxConfigured);
+	if(isBoxConfigured == "Y") {
+		document.getElementById('boxSignIn').style.display	=	"none";
+		document.getElementById('boxShowFiles').style.display	=	"block";
+		document.getElementById('boxDiffAcc').style.display	=	"block";
+	}
+	else {
+		document.getElementById('boxSignIn').style.display	=	"block";
+		document.getElementById('boxShowFiles').style.display	=	"none";
+		document.getElementById('boxDiffAcc').style.display	=	"none";
+	}
+}
+
+function performCollaboration(collabType, value) {
+	//alert("Collaboration type:" + collabType + "Value:" + value);
+}
+
+	
+</script>
+
+<script type="text/javascript">
+	function logout() {
+		clearSessionData();
+	}
+	
+	function clearSessionData() {
+		
+		$.ajax({
+			type : "GET",
+			dataType : 'text',
+			url : "../LogoutServlet",
+			headers : {
+				"cache-control" : "no-cache"
+			},
+			success : function(data, textStatus) {
+				
+			},
+			error : function(xhr, textStatus, errorThrown) {
+				
+			},
+			complete : function(){
+				window.location.href = "./login.html?error=Logout+Successful!";
+			}
+		});
+	}
+	
+	
+	
+	
+</script>
+
+<script type="text/javascript">
+function onlyAlphabets(e, t) {
+    try {
+        if (window.event) {
+            var charCode = window.event.keyCode;
+        }
+        else if (e) {
+            var charCode = e.which;
+        }
+        else { return true; }
+        
+        if ((charCode > 64 && charCode < 91) || (charCode > 96 && charCode < 123) || (charCode ==  8) || (charCode ==  0) || (charCode ==  32))
+            return true;
+        else
+            return false;
+    }
+    catch (err) {
+        alert(err.Description);
+    }
+}
+
+    </script>
+    
+
+<style type="text/css">
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+    outline: none;
+}
+
+</style>
+
+
+</head>
+
+<body border="0" margin="0" onload="test();">
+	<div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+		<div class="container-fluid navbar-bgimage " >
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle" data-toggle="collapse"
+					data-target=".navbar-collapse">
+					<span class="sr-only">Toggle navigation</span> <span
+						class="icon-bar"></span> <span class="icon-bar"></span> <span
+						class="icon-bar"></span>
+				</button>
+				<!-- <div
+					style="display: table-cell; height: 50px; vertical-align: middle;">
+					<img src="../images/home/img_escloud.png">
+				</div> -->
+			</div>
+			<div class="navbar-collapse collapse">
+				
+				<ul class="nav navbar-nav navbar-right">
+					<li style="top: 15px;"><div id="userNameDiv"
+							style="font-family: verdana;font-size: 13px;">Welcome</div></li>
+					<li id="promptsSeperator" style="display: none;"><a href="#"><img
+							src="../images/home/img_seperator_small.png"></a></li>
+					<li id="promptsTopBar" style="display: none;"><a href="#"><img
+							src="../images/home/icon_filter.png" id="prompts-button-bottom"></a>
+					</li>
+					<li style="display: none;" id="csiDivider"><a href="#"><img
+							src="../images/home/img_seperator_small.png"></a></li>
+					<li id="customStatusLI" style="display: none;"><a href="#"><img
+							src="../images/home/start-travel_icon.png" id="custom-status-indicator"></a>
+						<div id="customStatusIndicator" class="toolbar-icons"
+							style="display: none; color: #000;">
+						</div></li>
+					<li style="display: none;"><a href="#"><img
+							src="../images/home/img_seperator_small.png"></a></li>
+					<li style="display: none;"><a href="#"><img
+							src="../images/home/icon_refresh.png" id="refresh-top" title="Refresh" onclick="refresh()"></a></li>
+					<li style="display: none;"> <a href="#"><img
+							src="../images/home/img_seperator_small.png"></a></li>
+					<li style="display: none;"><a href="#"><img
+							src="../images/home/icon_settings.png" id="settings-tool-tip" title="Settings" ></a>
+						<div id="settingsDiv" class="toolbar-icons"
+							style="display: none; color: #000;">
+						</div></li>
+		
+						
+
+							<!-- 
+							<a style = "width:100%;height:100%;text-decoration: none;" href="#" >
+							<div style = "width: 100%;font-weight:bold; text-align : center;font-family:arial;color:#0099FF;font-size:15px;margin-bottom:2px;">Change Password</div>
+							<table style = "font-family: verdana; width: 100%; height: 60px; padding-left: -50px;cursor:pointer;border-collapse: separate;text-align: left;">
+							<tr style = "height : 35px">
+							<td style = "white-space: nowrap; font-size:13px; text-align:right;padding-right:10px;color:#606060; font-weight:bold; border-bottom:">Old Password</td>
+							<td>
+							<input id="oldPassword" name = "oldPassword" type = "password" style="-webkit-border-radius: 15px;-moz-border-radius: 15px;border-radius: 15px;width: 120px; border: 1px solid #808080;padding-left:10px;padding-right:10px;"></input>
+							</td>
+							</tr>
+							<tr style = "height : 35px">
+							<td style = "white-space: nowrap; font-size:13px; text-align:right;padding-right:10px;color:#606060; font-weight:bold; border-bottom:">New Password</td>
+							<td>
+							<input id="newPassword" name = "newPassword" type = "password" style="-webkit-border-radius: 15px;-moz-border-radius: 15px;border-radius: 15px;width: 120px; border: 1px solid #808080;padding-left:10px;padding-right:10px;"></input>
+							</td>
+							</tr>
+							<tr style = "height : 35px">
+							<td style = "white-space: nowrap; font-size:13px; text-align:right;padding-right:10px;color:#606060; font-weight:bold; border-bottom:">Confirm Password</td>
+							<td>
+							<input id="confirmPassword" name = "confirmPassword" type = "password" style="-webkit-border-radius: 15px;-moz-border-radius: 15px;border-radius: 15px;width: 120px; border: 1px solid #808080;padding-left:10px;padding-right:10px;"></input>
+							</td>
+							</tr>
+							</table>
+							<div style = "padding-right: 20px;padding-top: 5px; text-align: center;">
+							<input type = "button" style = "background-image : url('../images/home/btn_reset.png'); background-repeat: no-repeat;width:77px; height:40px;border:0px;background-color:#fff;" onclick="resetFields()"/>
+							<input type = "button" style = "background-image : url('../images/home/btn_go.png'); background-repeat: no-repeat;width:77px; height:40px;border:0px;background-color:#fff;" onclick="checkPasswords()"/>
+							</div>
+							
+							</a>
+							 -->
+
+					
+					<li><a href="#"><img
+							src="../images/home/img_seperator_small.png"></a></li>
+					<li id="boxIconId"><a href="#"><img
+							src="../images/home/box_topbar.jpg" id="boxIntegration-tool-tip" title="Box.net" class="toolbarButton"></a>
+						<div id="boxIntegrationWindow" class="toolbar-icons"
+							style="display: none; color: #000;"></div></li>										
+					<li><a href="#"><img
+							src="../images/home/img_seperator_small.png"></a></li>
+					<li><a href="#"><img
+							src="../images/home/icon_logout.png" id="refresh-top" title="Logout" onmousedown="logout()"></a></li>
+					<li><a href="#"><img
+							src="../images/home/img_seperator_small.png"></a></li>
+					
+					<li><a href="#"><img
+							src="../images/home/img_home_topbar_logo.png"
+							id="normal-button-bottom" title="App version" ></a>
+						<div id="abtUsDiv" class="toolbar-icons"
+							style="display: none; color: #000;">
+							<div>
+								<a
+									style="color: #000; text-decoration: none; font-family: verdana; font-weight: bold; white-space:nowrap; ">ES
+									Cloud 1.6 </a><br />
+							</div>
+						</div></li>
+				</ul>
+
+			</div>
+		</div>
+	</div>
+	<div id="parentDiv" class="parentDiv">
+		<div id="dbListLeft" class="dbListLeft">
+			<div style="margin-top: 0px; width: 100%;">
+				<table style="width: 100%;" id="expandedTable" class="expandedTable">
+					<tr>
+						<td width="80%" align="left"><b>Dashboards</b></td>
+						<td width="20%" align="right"><img id="loading-image"
+							src="../images/home/db_list_collapse.png" title="Collapse"
+							style="margin-right: 6px;cursor: pointer;" onclick="showOrHideDBList('icon');"></td>
+					</tr>
+				</table>
+				<table style="width: 100%; display: none;"
+					id="collapsedTable">
+					<tr>
+						<td><img id="loading-image"
+							src="../images/home/db_list_expand.png" title="Expand"
+							style="margin-right: 6px;cursor: pointer;" onclick="showOrHideDBList('icon');"></td>
+						<td align="right">&nbsp;</td>
+					</tr>
+				</table>
+			</div>
+			<!-- <div>
+				<img src="../images/home/db_seperation_list.png">
+			</div> -->
+			<div id="dbListLeftPanelDiv" class="dbListLeftPanelDiv" ></div>
+		</div>
+		<input type="hidden" id="projectIdHidden">
+		<div id="reportsListRight"
+			style="width: 80%; float: left; background-color: #e4e7ea; color: #000; height: 100%; ">
+			<div id="dbTitle" class="dbTitle">
+				<img id="loading-image" src="../images/home/loader_small.gif" hidden="true">
+			</div>
+			<div class="data" id="data" ><!-- margin-top: 5px;  -->
+				<table style='width:100%; height:100%;'><tr><td align='center' valign='center' style='width:100%;'><img id="loading-image" src="../images/home/loader_square1.gif"></td></tr></table>
+			</div>
+			
+		</div>
+		<div id="footer" class="footerDiv">
+				<span >&#169; 2015 Enterprise Signal Inc. All rights reserved</span>
+			</div>
+	</div>
+	<div id="light1">
+<span id="commentClose"><img src="../images/home/min_icon.jpg" /></span>
+     <div id="commentsDiv"> </div>
+</div>
+<div id="lightBoxFade1" ></div>
+<div id="loaderdiv" >
+    <img src="../images/home/loader_square.gif" class="ajax-loader"/>
+</div>
+</body>
+</html>

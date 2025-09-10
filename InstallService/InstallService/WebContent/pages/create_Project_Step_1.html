@@ -1,0 +1,285 @@
+<link href="../css/custom.css" rel="stylesheet" />
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	<div style="width:100%;display:none" class="row">
+		<div class="col-sm-6" style="width: 75%;padding-left: 20px;" align="left" >
+			<div style="width:100%">
+				<label class="headings" id="createProjectHeading">Create New Project</label>
+			</div>
+		</div>
+		<div class="col-sm-6" style="width: 25%;" align="right" id="copyBtn">
+			<div style="width:100%" class="cursor">
+				<img alt="Copy From Projects" src="../images/home/copyfrom_project_new.jpg" height="42px" width="227px;" style="border:  1px solid #CCCCCC">
+			 </div>
+		</div>
+	</div>
+	<div style="width:101%;display:none" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width:100%;border-bottom:1px solid #CCCCCC" ></div>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 100%;" align="right">
+			<div style="width:100%">
+				<label class="mandatory">(*) Fields Required</label>
+			</div>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 33%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greenText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greenText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">BASIC INFO</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greenCircle" style="width:100%;">1</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 33%;" align="center">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greyText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greyText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">STORES</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greyCircle" style="width:100%;">2</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 34%;" align="center">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greyText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greyText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">SURVEYS</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greyCircle" style="width:100%;">3</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" id="createProjectSubHeading">
+						New Project Configuration:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 65%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="right">
+						<input type="button" value="Back" class="btn" onclick="projectListLoad()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+					<td align="right" width="50%">
+						<input type="button" value="Next" class="btn" onclick="saveProject()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						<label class="mandatory">*</label> Project Type:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select onchange="enableRegen()" style="width:320px;" id="projectType"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						<label class="mandatory">*</label> Project Name:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="projectName" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" width="100%">
+						<label class="nonmandatory">*</label> Start Date:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 10%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="wbDatePicker" readonly id="startDate" style="width: 120px;background-color: white">
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%;padding:0px;" align="right">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" width="100%" align="right">
+						<label class="nonmandatory">*</label> End Date:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width:12%;padding:0px;" align="right">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%" align="right">
+						<input type="text" class="wbDatePicker" readonly id="endDate" style="width: 120px;background-color: white">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						<label class="nonmandatory">*</label> Estimated Completed Time:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox numbersOnly" id="estimatedCompletedTime" style="width:400px"> Minutes
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 19%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						 <label class="nonmandatory">*</label> Regenerate:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div id = "regen" class="col-sm-6" style="width: 81%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						<input type="checkbox" id="regenerate">
+					</td>
+					<td>
+						For
+					</td>
+					<td>
+						<input type="text" class="textBox numbersOnly" id="regenerateTimes" style="width:300px" > Times
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						<label class="nonmandatory">*</label> Store Project Documents in Box(Folder):
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="50%">
+						<input type="text" class="textBox" id="boxUrl" style="width:400px">
+					</td>
+					<td width="12%">
+						Is Public URL :
+					</td>
+					<td>
+						<input type="checkbox" id="publicUrl">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="150px"  valign="middle">
+					<td class="subHeading">
+						<label class="mandatory">*</label> Instructions:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="150px">
+					<td width="100%">
+						<textarea rows="5" cols="130" id="instructions"></textarea>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;height: 100px" class="row">
+		<input type="text" class="textBox" id="projectId" style="display: none">
+	</div>
+</div>

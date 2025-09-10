@@ -1,0 +1,71 @@
+
+	
+		.breadcrumb { 
+			list-style: none; 
+			overflow: hidden; 
+			font: 18px Helvetica, Arial, Sans-Serif;
+		}
+		.breadcrumb li { 
+			float: left; 
+		}
+		.breadcrumb li a {
+			color: white;
+			text-decoration: none; 
+			padding: 5px 0 5px 55px;
+			background: #4aa2cc;                   /* fallback color */
+			background: #4aa2cc; 
+			position: relative; 
+			display: block;
+			float: left;
+		}
+		.breadcrumb li a:after { 
+			content: " "; 
+			display: block; 
+			width: 0; 
+			height: 0;
+			border-top: 50px solid transparent;           /* Go big on the size, and let overflow hide */
+			border-bottom: 50px solid transparent;
+			border-left: 30px solid #4aa2cc;
+			position: absolute;
+			top: 50%;
+			
+			left: 100%;
+			z-index: 2; 
+		}	
+		.breadcrumb li a:before { 
+			content: " "; 
+			display: block; 
+			width: 0; 
+			height: 0;
+			border-top: 50px solid transparent;           /* Go big on the size, and let overflow hide */
+			border-bottom: 50px solid transparent;
+			border-left: 30px solid white;
+			position: absolute;
+			top: 50%;
+			
+			margin-left: 1px;
+			left: 100%;
+			z-index: 1; 
+		}	
+		.breadcrumb li:first-child a {
+			padding-left: 10px;
+		}
+		.breadcrumb li:nth-child(2) a       { background: #64afd1;}
+		.breadcrumb li:nth-child(2) a:after { border-left-color: #64afd1; }
+		.breadcrumb li:nth-child(3) a       { background: #80bfd9; }
+		.breadcrumb li:nth-child(3) a:after { border-left-color:#80bfd9; }
+		.breadcrumb li:nth-child(4) a       { background: #9acde1; }
+		.breadcrumb li:nth-child(4) a:after { border-left-color:#9acde1; }
+		.breadcrumb li:nth-child(5) a       { background: #f0f0f0; }
+		.breadcrumb li:nth-child(5) a:after { border-left-color: #f0f0f0; }
+		.breadcrumb li:last-child a {
+			background: transparent !important;
+			color: black;
+			pointer-events: none;
+ 			cursor: default;
+		}
+		.breadcrumb li:last-child a:after {background: transparent !important; border: 0; }
+		.breadcrumb li a:hover { background:#4aa2cc; }
+		.breadcrumb li a:hover:after { border-left-color:#4aa2cc !important; }
+		
+	

@@ -1,0 +1,782 @@
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	<div style="width:100%;display:none" class="row">
+		<div class="col-sm-6" style="width: 75%;padding-left: 20px;" align="left">
+			<div style="width:100%">
+				<label class="headings" id="createProjectHeading">Create New Project</label>
+			</div>
+		</div>
+		<div class="col-sm-6" style="width: 25%;" align="right">
+			<div style="width:100%" class="cursor">
+				<img alt="Copy From Projects" src="../images/home/copyfrom_project_new.jpg" height="42px" width="227px;" id="copyBtn" style="border:  1px solid #CCCCCC">
+			 </div>
+		</div>
+	</div>
+	<div style="width:100%;" class="row" >
+		<div class="col-sm-6" style="width: 33%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="blueText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="blueText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">BASIC INFO</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="blueCircle" style="width:100%;">1</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 33%;" align="center">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greenText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greenText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">STORES</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greenCircle" style="width:100%;">2</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 34%;" align="center">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greyText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greyText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">SURVEYS</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greyCircle" style="width:100%;">3</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td class="subHeading">
+						Store Selection:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 65%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td align="right">
+						<input type="button" value="Back" class="btn" onclick="projectCreate()" style="height: 32px;padding-bottom: 10px;padding-top:3px;">
+					</td>
+					<td align="right" width="50%">
+						<input type="button" value="Next" class="btn" onclick="assignSurveys()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div class="row" style="width:99%;padding:0px;border:0px;margin-left:0%;" align="center">
+	<div id="dataSourceTabs">
+		<ul id="defaultUl" style="border-bottom: 1px solid #CCCCCC;width:100%;padding-left:0px">
+			<li id="designerTabId" class="defaultLi"><a href="#designerTab" style="padding-left:15px;padding-right:15px;">Stores</a></li>
+			<li id="developerTabId" class="defaultLi"><a href="#developerTab" >Assigned Stores</a></li>
+		</ul>
+		<div id="designerTab" style="width:100%;border: 0px;padding-left:0px;padding-right:0px;" class="tabClear">
+			<div style="width:100%;border: 0px;padding:0px" class="container">
+					<!--Search for Stores  -->
+			<div class="row" style="width:100%;padding:0px;border:0px;" align="center">
+					<div style="width:100%;border: 0px;">
+						 <div style="width:100%;border: 0px;" align="left">
+						 	<div class="header" onclick=" $('.content').slideToggle();">
+								<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Search for Stores</span>
+							</div>
+		    			</div> 
+		    			<div class="searchDiv " style="width:100%;padding:15px;">
+							<div class="container content" style="width:100%;border: 0px;padding:0px">
+								<div style="width:100%;padding:0px;" class="row">
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="10px">
+												<td>
+													&nbsp;
+												</td>
+											</tr>
+											<tr height="40px">
+												<td class="subHeading" width="25%">
+													Merchant:
+												</td>
+												<td class="subHeading" width="25%">
+													<select style="width:320px;" id="merchant" ></select>
+												</td>
+											</tr>
+										</table>
+									</div>
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="10px">
+												<td>
+													&nbsp;
+												</td>
+											</tr>
+											<tr height="40px">
+												<td id = "stateSearchProject" class="subHeading" width="25%">
+													State:
+												</td>
+												<td class="subHeading" width="25%">
+													<select style="width:320px;" id="state" onchange="populateAssignedTerritoryList()"></select>
+												</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+								<div style="width:100%;padding:0px;" class="row">
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading" width="25%">
+													Territories:
+												</td>
+												<td class="subHeading" width="25%">
+													<select style="width:320px;" id="territory"></select>
+												</td>
+											</tr>
+										</table>
+									</div>
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading" width="25%">
+													PS Representative:
+												</td>
+												<td class="subHeading" width="25%">
+													<select style="width:320px;" id="merchandiser"></select>
+												</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+								<div style="width:100%;padding:0px;" class="row">
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading" width="25%">
+													Territory Status:
+												</td>
+												<td class="subHeading" width="25%">
+													<select style="width:320px;" id="territortyStatus"></select>
+												</td>
+											</tr>
+										</table>
+									</div>
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading" width="30%" >
+													Created Between:
+												</td>
+												<td class="subHeading" width="27%" style="padding-left:0px;">
+													<input type="text" class="wbDatePicker" readonly id="startCreation" style="width: 140px;background-color: white">
+												</td>
+												<td class="subHeading" width="5%" style="padding: 0px">
+													to
+												</td>
+												<td class="subHeading" width="30%" style="padding-left:0px;">
+													<input type="text" class="wbDatePicker" readonly id="endCreation" style="width: 140px;background-color: white">
+												</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+								<div style="width:100%;padding:0px;" class="row">
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading" width="25%">
+													Store Name:
+												</td>
+												<td class="subHeading" width="25%" align="left">
+													<input type="text" class="textBox" id="storeName" style="width:320px">
+												</td>
+											</tr>
+										</table>
+									</div>
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading">
+													
+												</td>
+												<td class="subHeading">
+													
+												</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+								 <div style="width:100%;padding:0px;" class="row">
+                                            <div class="col-sm-6" style="width: 100%;padding: 1px;" align="right">
+                                                    <table style="width:100%">
+                                                        <tr height="40px">
+                                                        <td class="subHeading" width="12%">
+                                            <label>Store Type : </label>
+                                        </td>
+                                        <td width="60%">
+                                            <div style="float: left;width: 100%">
+                                                <div style="float: left;width: 50%">
+                                                    <input name = "storeTypeProjects" type="radio" id="allStoresProjects" checked="checked"> ALL
+                                                     <input name = "storeTypeProjects" type="radio" id="merchandisedStoresProjects" > MERCHANDISED
+                                                    <input name = "storeTypeProjects" type="radio" id="remoteStoresProjects"  > REMOTE
+                                                    <input name = "storeTypeProjects" type="radio" id="nonMerchandisedStoresProjects" > NON-MERCH
+                                                
+                                                </div>
+                                                
+                                            </div>
+                                              
+                                        </td>
+
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                </div>
+								<div style="width:100%;padding:0px;height: 20px" class="row"></div>
+								<!--Interactive Traits Search  -->
+								<div class="row" style="width:100%;padding:0px;border:0px;" align="center">
+									<div style="width:100%;border: 0px;">
+										 <div style="width:100%;border: 0px;" align="left">
+										 	<div class="header" style="margin-left:-5px" onclick=" $('.content1').slideToggle();">
+												<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Interactive Traits</span>
+											</div>
+						    			</div> 
+						    			<div class="searchDiv1 " style="width:100%;padding:5px;">
+											<div class="container1 content1" style="width:100%;border: 0px;padding:0px;display:none">
+												<div style="width:100%;padding:0px;" class="row">
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="10px">
+																<td>
+																	&nbsp;
+																</td>
+															</tr>
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	Platform:
+																</td>
+																<td class="subHeading" width="25%">
+																	<select style="width:320px;" id="platform" onchange="populateAssignedModelList()"></select>
+																</td>
+															</tr>
+														</table>
+													</div>
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="10px">
+																<td>
+																	&nbsp;
+																</td>
+															</tr>
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	Model:
+																</td>
+																<td class="subHeading" width="25%">
+																	<select style="width:320px;" id="model"></select>
+																</td>
+															</tr>
+														</table>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div style="width:100%;padding:0px;height: 20px" class="row"></div>
+								<!--Store Traits Search  -->
+								<div class="row" style="width:100%;padding:0px;border:0px;" align="center">
+									<div style="width:100%;border: 0px;">
+										 <div style="width:100%;border: 0px;" align="left">
+										 	<div class="header" style="margin-left:-5px" onclick=" $('.content2').slideToggle();">
+												<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Store Traits</span>
+											</div>
+						    			</div> 
+						    			<div class="searchDiv1 " style="width:100%;padding:5px;">
+											<div class="container1 content2" style="width:100%;border: 0px;padding:0px;display:none">
+												<div style="width:100%;padding:0px;" class="row">
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="10px">
+																<td>
+																	&nbsp;
+																</td>
+															</tr>
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	ACV:
+																</td>
+																<td class="subHeading" width="25%">
+																	<input type="text" id="acv" class="textBox" style="width:320px">
+																</td>
+															</tr>
+														</table>
+													</div>
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="10px">
+																<td>
+																	&nbsp;
+																</td>
+															</tr>
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	Space Description:
+																</td>
+																<td class="subHeading" width="25%">
+																	<select style="width:320px;" id="spaceDesc"></select>
+																</td>
+															</tr>
+														</table>
+													</div>
+												</div>
+												<div style="width:100%;padding:0px;" class="row">
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	Customer Type:
+																</td>
+																<td class="subHeading" width="25%">
+																	<select style="width:320px;" id="customerType"></select>
+																</td>
+															</tr>
+														</table>
+													</div>
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	End Cap Size:
+																</td>
+																<td class="subHeading" width="25%">
+																	<select style="width:320px;" id="endCapSize"></select>
+																</td>
+															</tr>
+														</table>
+													</div>
+												</div>
+												<div style="width:100%;padding:0px;" class="row">
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	End Cap Desc:
+																</td>
+																<td class="subHeading" width="25%">
+																	<select style="width:320px;" id="endCapDesc"></select>
+																</td>
+															</tr>
+														</table>
+													</div>
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	Store Environment:
+																</td>
+																<td class="subHeading" width="25%">
+																	<input type="text" id="storeEnv" class="textBox" style="width:320px">
+																</td>
+															</tr>
+														</table>
+													</div>
+												</div>
+												<div style="width:100%;padding:0px;" class="row">
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	Store Profile Trait:
+																</td>
+																<td class="subHeading" width="25%" align="left">
+																	<select style="width:320px;" id="storeType"></select>
+																</td>
+															</tr>
+														</table>
+													</div>
+												</div>
+											</div>
+											<div style="width:100%;padding:0px;margin-top: 5px;" class="row">
+												<div class="col-sm-6" style="width: 100%;padding:0px;" align="right">
+													<table style="width:100%">
+														<tr height="40px">
+															<td class="subHeading" width="15%">
+																
+															</td>
+															<td class="subHeading" width="25%" align="right" style="padding-right: 30px">
+																<a onclick="onClearOnStoreListSearch()" >Clear</a>
+																<input type="button" value="Search" class="btn" onclick="onSearchAssignedStoreList()" style="height: 30px;padding-bottom: 10px;padding-top:3px;"> 
+															</td>
+														</tr>
+													</table>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+							</div>
+						</div>
+					</div>
+				</div>
+				<div style="width:100%;padding:0px;height: 20px" class="row"></div>
+				<!--Upload Stores Side Heading  -->
+					<div style="width:100%;padding:0px;" class="row">
+						<div class="col-sm-6" style="width: 22%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="60px">
+									<td class="headings" align="center">
+										Upload Selection:
+									</td>
+								</tr>
+							</table>
+						</div>
+						<div class="col-sm-6" style="width: 78%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="40px">
+									<td width="100%">
+										<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<!--Upload stores Excel  -->
+					<div style="width:100%;padding:0px;" class="row">
+						<div class="col-sm-6" style="width: 10%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="40px">
+									<td class="headings" align="center">
+										<img src="../images/home/export_img.png" height="29px" width="29px">
+									</td>
+								</tr>
+							</table>
+						</div>
+						<div class="col-sm-6" style="width: 90%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="40px">
+									<td width="100%">
+										<form>
+											<input type="file" style="display:none" id="uploadStoreExcel" onchange="document.getElementById('fileName').value = this.value; ">
+											<input type="text" id="fileName" class="textBox">
+											<input type="button" value="Browse" class="btn" onclick="document.getElementById('uploadStoreExcel').click();" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+											<input type="button" value="Upload" class="btn" onclick="onUploadExcel()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+											<a onclick="downloadStoreTemplate()" style="font-weight: bold;margin-left: 10px;text-decoration: underline;cursor:pointer;">Download Template</a>
+										</form>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				
+				
+				
+				<!--Stores Side Heading  -->
+				<div style="width:100%;padding:0px;" class="row">
+					<div class="col-sm-6" style="width:100%;padding:0px;" align="center">
+						<table style="width:100%">
+							<tr height="40px">
+								<td class="headings" align="left" style="padding-left:15px;" width="80%">
+									
+								</td>
+								<td width="20%" align="right">
+									<input type="button" value="Add" class="btn" onclick="assignStoresBtn()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+								</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<div class="row" style="width:100%" >
+						<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-left:10px;">
+							<table class="table table-striped table-bordered table-hover display " id="table_id" style="width:100%" >
+								<thead id="thead" style="width:100%;height: 40px;" class="editableTableTh">
+									<tr>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" align="center">
+											<input id="selectAll" type="checkbox" onchange="handleSelectAll(this)">
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh"  align="center">
+											Store
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 230px;"  align="center">
+											Address
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 130px;"  align="center">
+											City
+										</th>
+										<th  id = "stateProject" scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;min-width: 60px;"  align="center">
+											State
+										</th>
+										<th  id = "zipProject" scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 101px;"  align="center">
+											Zip Code
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 60px;" align="center">
+											Phone
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Territory
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Playstation Rep
+										</th>
+									</tr>
+								</thead>
+								<tbody id="tableBody">
+									
+								</tbody>
+							</table>	
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="developerTab" style="width:100%;border: 0px;padding-left:0px;padding-right:0px;" class="tabClear">
+				<div style="width:100%;border: 0px;padding:0px" class="container">
+					<div class="row" style="width:100%;padding:0px;border:0px;" align="center">
+						<div style="width:100%;border: 0px;">
+							 <div style="width:100%;border: 0px;" align="left">
+							 	<div class="header" onclick=" $('.content').slideToggle();">
+									<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Search for Stores</span>
+								</div>
+			    			</div> 
+			    			<div class="searchDiv " style="width:100%;padding:15px;">
+								<div class="container content" style="width:100%;border: 0px;padding:0px">
+									<div style="width:100%;padding:0px;" class="row">
+										<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+											<table style="width:100%">
+												<tr height="10px">
+													<td>
+														&nbsp;
+													</td>
+												</tr>
+												<tr height="40px">
+													<td class="subHeading" width="25%">
+														Name:
+													</td>
+													<td class="subHeading" width="25%">
+														<input type="text" class="textBox" id="name" style="width:326px">
+													</td>
+												</tr>
+											</table>
+										</div>
+										<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+											<table style="width:100%">
+												<tr height="10px">
+													<td>
+														&nbsp;
+													</td>
+												</tr>
+												<tr height="40px">
+													<td class="subHeading" width="25%">
+														Number:
+													</td>
+													<td class="subHeading" width="25%">
+														<input type="text" class="textBox" id="number" style="width:326px">
+													</td>
+												</tr>
+											</table>
+										</div>
+									</div>
+									<div style="width:100%;padding:0px;" class="row">
+										<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+											<table style="width:100%">
+												<tr height="40px">
+													<td class="subHeading" width="25%">
+														Merchant:
+													</td>
+													<td class="subHeading" width="25%">
+														<select style="width:320px;" id="assignedMerchant" ></select>
+													</td>
+												</tr>
+											</table>
+										</div>
+										<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+											<table style="width:100%">
+												<tr height="40px">
+													<td class="subHeading" width="25%">
+														Territory:
+													</td>
+													<td class="subHeading" width="25%">
+														<select style="width:320px;" id="assignedTerritory"></select>
+													</td>
+												</tr>
+											</table>
+										</div>
+									</div>
+									<div style="width:100%;padding:0px;" class="row">
+										<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+											<table style="width:100%">
+												<tr height="40px">
+													<td class="subHeading" width="25%">
+														City:
+													</td>
+													<td class="subHeading" width="25%">
+														<select style="width:320px;" id="city"></select>
+													</td>
+												</tr>
+											</table>
+										</div>
+										<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+											<table style="width:100%">
+												<tr height="40px">
+													<td class="subHeading" width="27%" >
+														DM:
+													</td>
+													<td class="subHeading" width="50%">
+														<input type="text" class="textBox" id="dm" style="width:326px">
+													</td>
+												</tr>
+											</table>
+										</div>
+									</div>
+									 <div style="width:100%;padding:0px;" class="row">
+                                            <div class="col-sm-6" style="width: 100%;padding: 1px;" align="right">
+                                                    <table style="width:100%">
+                                                        <tr height="40px">
+                                                        <td class="subHeading" width="12%">
+                                            <label>Store Type : </label>
+                                        </td>
+                                        <td width="60%">
+                                            <div style="float: left;width: 100%">
+                                                <div style="float: left;width: 50%">
+                                                    <input name = "storeTypeAssignedProjects" type="radio" id="allStoresAssignedProjects" checked="checked"> ALL
+                                                     <input name = "storeTypeAssignedProjects" type="radio" id="merchandisedStoresAssignedProjects" > MERCHANDISED
+                                                    <input name = "storeTypeAssignedProjects" type="radio" id="remoteStoresAssignedProjects"  > REMOTE
+                                                    <input name = "storeTypeAssignedProjects" type="radio" id="nonMerchandisedStoresAssignedProjects" > NON-MERCH                      
+                                                </div>
+                                                
+                                            </div>
+                                              
+                                        </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                </div>
+									<div style="width:100%;padding:0px;" class="row">
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="40px">
+																<td class="subHeading" width="25%">
+																	
+																</td>
+																<td class="subHeading" width="25%" align="left">
+																	
+																</td>
+															</tr>
+														</table>
+													</div>
+													<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+														<table style="width:100%">
+															<tr height="40px">
+																<td class="subHeading" width="15%">
+																	
+																</td>
+																<td class="subHeading" width="25%" align="right" style="padding-right: 30px">
+																	<a onclick="onClearOnAssignStoreListSearch()" >Clear</a>
+																	<input type="button" value="Search" class="btn" onclick="loadAssignedStoreList()" style="height: 30px;padding-bottom: 10px;padding-top:3px;"> 
+																</td>
+															</tr>
+														</table>
+													</div>
+												</div>
+									<div style="width:100%;padding:0px;height: 20px" class="row"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!--Stores Side Heading  -->
+					<div style="width:100%;padding:0px;" class="row">
+						<div class="col-sm-6" style="width:100%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="40px">
+									<td class="headings" align="left" style="padding-left:15px;" width="80%">
+										
+									</td>
+									<td width="20%" align="right">
+										<input type="button" value="Remove" class="btn" onclick="removeAssignStoresBtn()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<div class="row" style="width:100%" >
+						<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-left:10px;">
+							<table class="table table-striped table-bordered table-hover display " id="assigned_store_table" style="width:100%" >
+								<thead id="thead1" style="width:100%;height: 40px;" class="editableTableTh">
+									<tr>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" align="center">
+											<input id="assignedSelectAll" type="checkbox" onchange="handleAssignSelectAll(this)">
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh"  align="center">
+											Store
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 230px;"  align="center">
+											Address
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 130px;" align="center">
+											City
+										</th>
+										<th  id = "stateAssign" scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;min-width: 60px;"  align="center">
+											State
+										</th>
+										<th  id = "zipAssign" scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 85px;"  align="center">
+											Zip Code
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 60px;"  align="center">
+											Phone
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Territory
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Playstation Rep
+										</th>
+									</tr>
+								</thead>
+								<tbody id="tableBody1">
+									
+								</tbody>
+							</table>	
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+									
+<!-- HIDDEN / POP-UP DIV -->
+      <div id="pop-up">
+        <h3>Pop-up div Successfully Displayed</h3>
+        <p>
+          This div only appears when the trigger link is hovered over. Otherwise
+          it is hidden from view.
+        </p>
+      </div>

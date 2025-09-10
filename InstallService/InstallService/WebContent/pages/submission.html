@@ -1,0 +1,1031 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <meta name="HandheldFriendly" content="true" />
+    <title>Submission Form</title>
+    <link href='' rel='stylesheet' type='text/css'>
+    <link rel="icon" type="image/ico" href="../images/surfbi-icon.ico"/>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <style type="text/css">
+      @import url();
+      * {
+        -moz-box-sizing:border-box;
+        -webkit-box-sizing:border-box;
+        box-sizing:border-box;
+        *behavior:url(js/boxsizing.htc);
+      }
+      html, body { width:100%; margin:0px; padding:0px; }
+      body {
+        background:  #f5f5f5;
+        background-repeat: repeat;
+        background-attachment: scroll;
+        background-position: center top;
+        background-size: auto;
+        
+        font-family: Lucida Grande, sans-serif;
+        font-size: 14px;
+        color: #555;
+        text-align:center;
+      }
+      
+      .loaderflow{
+		position:absolute;
+		top : 50%;
+		left: 43%;
+		}
+		
+      .form-all {
+        background:  #fff;
+        background-repeat: repeat;
+        background-attachment: scroll;
+        background-position: center top;
+        background-size: auto;
+        
+        width: 100%;
+       /* max-width: 690px; */
+        max-width: 800px;
+        margin: 36px auto;
+        padding: 35px 29px ;
+        -webkit-box-shTadow: 0 4px 4px -1px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 4px -1px rgba(0,0,0,0.1);
+      }
+
+      #footer {
+        text-align: left;
+        /*margin: -35px auto 0;*/
+        font-size: 14px;
+        width: 690px;
+      }
+      
+      input[type=text], select {
+  width: 49%;
+  padding: 12px 20px;
+  margin: 3px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 1px 0;
+  display: block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-bottom: 40px;
+}
+
+.container {
+            max-width: 500px;
+            margin: 0px auto;
+            margin-top: 20px;
+			
+        }
+        .comment {
+            float: left;
+            width: 100%;
+            height: auto;
+        }
+        .commenter {
+            float: left;
+        }
+        .commenter img {
+            width: 35px;
+            height: 20px;
+        }
+        .comment-text-area {
+            float: left;
+            width: 100%;
+            height: auto;
+        }
+
+        .textinput {
+            float: left;
+            width: 100%;
+            min-height: 75px;
+            outline: none;
+            resize: none;
+            border: 1px solid grey;
+        }  
+      
+   
+      
+      
+      .submitButton {
+	-moz-box-shadow: 0px 10px 14px -7px #276873;
+	-webkit-box-shadow: 0px 10px 14px -7px #276873;
+	box-shadow: 0px 10px 14px -7px #276873;
+	background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #599bb3), color-stop(1, #408c99));
+	background:-moz-linear-gradient(top, #599bb3 5%, #408c99 100%);
+	background:-webkit-linear-gradient(top, #599bb3 5%, #408c99 100%);
+	background:-o-linear-gradient(top, #599bb3 5%, #408c99 100%);
+	background:-ms-linear-gradient(top, #599bb3 5%, #408c99 100%);
+	background:linear-gradient(to bottom, #599bb3 5%, #408c99 100%);
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#599bb3', endColorstr='#408c99',GradientType=0);
+	background-color:#599bb3;
+	-moz-border-radius:8px;
+	-webkit-border-radius:8px;
+	border-radius:8px;
+	display:block;
+	width: 100%;
+	cursor:pointer;
+	color:#ffffff;
+	font-family:Arial;
+	font-size:20px;
+	font-weight:bold;
+	padding:13px 32px;
+	text-decoration:none;
+	text-shadow:0px 1px 0px #3d768a;	
+}
+.submitButton:hover {
+	background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #408c99), color-stop(1, #599bb3));
+	background:-moz-linear-gradient(top, #408c99 5%, #599bb3 100%);
+	background:-webkit-linear-gradient(top, #408c99 5%, #599bb3 100%);
+	background:-o-linear-gradient(top, #408c99 5%, #599bb3 100%);
+	background:-ms-linear-gradient(top, #408c99 5%, #599bb3 100%);
+	background:linear-gradient(to bottom, #408c99 5%, #599bb3 100%);
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#408c99', endColorstr='#599bb3',GradientType=0);
+	background-color:#408c99;
+}
+.submitButton:active {
+	position:relative;
+	top:1px;
+}
+      
+      
+
+      #footer > div {
+        box-shadow: 0 4px 4px -1px rgba(0,0,0,0.1);
+        background-color: #fff;
+        padding: 12px 15px;
+        overflow: hidden;
+      }
+
+      #footer > div > div { padding: 10px 0 10px 5px }
+
+      .thankYouPage-footerJFLink span { display: none }
+
+      @media screen and (max-width: 690px), screen and (max-device-width: 768px) and (orientation: portrait), screen and (max-device-width: 415px) and (orientation: landscape) {
+        body {
+          background-color: #fff;
+        }
+        .form-all {
+          margin: 12px 3%;
+          border: 0;
+          -webkit-box-shadow: none;
+          box-shadow: none;
+          width: 94%;
+          max-width: initial;
+        }
+
+        .thankYouPage-footerJFLink img { display: none }
+        .thankYouPage-footerJFLink span { display: inline-block }
+
+        #footer {
+          width: 94%;
+          margin-top: 0;
+        }
+        #footer > div.summer-sale-2018 > div a { padding: 3px 0 0 1px; font-size: 10px; }
+        #footer > div > div { padding: 3px 0 0 5px; font-size: 12px; }
+
+
+        #footer > div > div span { display: block }
+        #footer > div > div span.footer-dash { display: none }
+      }
+      @media print {
+       body {
+        background: white;
+        color: black;
+       }
+
+       .form-all {
+        margin:0 auto;
+        max-width: 100%;
+        box-shadow: none;
+        background:white;
+        float:none;
+        width: 690px;
+       } 
+       img {
+        max-width: 100% !important;
+        page-break-inside: avoid;
+       }
+       
+       
+       /* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 5, 5S, 5C and 5SE ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+}
+
+/* ----------- iPhone 6, 6S, 7 and 8 ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 667px) 
+  and (-webkit-min-device-pixel-ratio: 2) { 
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 667px) 
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) { 
+
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 667px) 
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) { 
+
+}
+
+/* ----------- iPhone 6+, 7+ and 8+ ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 414px) 
+  and (max-device-width: 736px) 
+  and (-webkit-min-device-pixel-ratio: 3) { 
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 414px) 
+  and (max-device-width: 736px) 
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: portrait) { 
+
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 414px) 
+  and (max-device-width: 736px) 
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: landscape) { 
+
+}
+
+/* ----------- iPhone X ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 812px) 
+  and (-webkit-min-device-pixel-ratio: 3) { 
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 812px) 
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: portrait) { 
+
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 812px) 
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: landscape) { 
+
+}
+
+/* ----------- iPad 1, 2, Mini and Air ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (-webkit-min-device-pixel-ratio: 1) {
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (orientation: portrait) 
+  and (-webkit-min-device-pixel-ratio: 1) {
+
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (orientation: landscape) 
+  and (-webkit-min-device-pixel-ratio: 1) {
+
+}
+
+/* ----------- iPad 3, 4 and Pro 9.7" ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (orientation: portrait) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (orientation: landscape) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* ----------- iPad Pro 10.5" ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 834px) 
+  and (max-device-width: 1112px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+/* Declare the same value for min- and max-width to avoid colliding with desktops */
+/* Source: https://medium.com/connect-the-dots/css-media-queries-for-ipad-pro-8cad10e17106*/
+@media only screen 
+  and (min-device-width: 834px) 
+  and (max-device-width: 834px) 
+  and (orientation: portrait) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Landscape */
+/* Declare the same value for min- and max-width to avoid colliding with desktops */
+/* Source: https://medium.com/connect-the-dots/css-media-queries-for-ipad-pro-8cad10e17106*/
+@media only screen 
+  and (min-device-width: 1112px) 
+  and (max-device-width: 1112px) 
+  and (orientation: landscape) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* ----------- iPad Pro 12.9" ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 1024px) 
+  and (max-device-width: 1366px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Portrait */
+/* Declare the same value for min- and max-width to avoid colliding with desktops */
+/* Source: https://medium.com/connect-the-dots/css-media-queries-for-ipad-pro-8cad10e17106*/
+@media only screen 
+  and (min-device-width: 1024px) 
+  and (max-device-width: 1024px) 
+  and (orientation: portrait) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+}
+
+/* Landscape */
+/* Declare the same value for min- and max-width to avoid colliding with desktops */
+/* Source: https://medium.com/connect-the-dots/css-media-queries-for-ipad-pro-8cad10e17106*/
+@media only screen 
+  and (min-device-width: 1366px) 
+  and (max-device-width: 1366px) 
+  and (orientation: landscape) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+      }
+      
+      <div id="wait" style="display:none;width:69px;height:89px;border:1px solid black;position:absolute;top:50%;left:50%;padding:2px;"><img src='../images/oneTimeURL/demo_wait.gif' width="64" height="64" /><br>Loading..</div>
+
+
+    
+    
+    </style>
+	
+	
+<script >
+var dataGlobal;
+var scheduledTime;
+var tenantName;
+
+function formatAMPM(date) { // This is to display 12 hour format 
+	  var hours = date.getHours();
+	  var minutes = date.getMinutes();
+	  var ampm = hours >= 12 ? 'pm' : 'am';
+	  hours = hours % 12;
+	  hours = hours ? hours : 12; // the hour '0' should be '12'
+	  minutes = minutes < 10 ? '0'+minutes : minutes;
+	  var strTime = hours + ':' + minutes + ' ' + ampm;
+	  var strTime = hours + ':' + minutes;
+	  return strTime;
+	}
+
+function updateFunction() {
+	  var installDate = document.getElementById("date").value; //"07-31-2019"'
+	  
+	  var installDateSplit = installDate.split("-");
+	  var installDateFormatted = installDateSplit[2]+"/"+installDateSplit[0]+"/"+installDateSplit[1]; //2019-08-01
+	  console.log(installDateFormatted);
+	  //String[] monthArray  = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov","Dec"};
+	  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+	   var dateObj = new Date(installDateFormatted); 
+	  
+	  var dayIndex = dateObj.getDay();
+	  var day = days[dayIndex];
+	  var selectedIndex = document.getElementById("date").selectedIndex;
+	  if(selectedIndex == 0 ){
+		  document.getElementById("day").value = "";
+	 }
+	 else{
+		 document.getElementById("day").value = day;
+	}
+	  
+	  
+	  var date = document.getElementById("date").value;
+	 // var slots = dataGlobal[date];//.(document.getElementById("date").value);
+	// var selectedIndex = document.getElementById("date").selectedIndex;
+	 var slots;
+	 if(selectedIndex == 0 ){
+		  slots = "";
+	 }
+	 else{
+	   slots = dataGlobal[selectedIndex - 1][date];
+	}
+	  console.log(slots);
+	  //document.getElementById("hour").clear();
+	   
+	  var select = document.getElementById("hour");
+	  select.options.length = 0;
+	  var x = document.getElementById("hour");
+		var option = document.createElement("option");
+		option.text = "Hour";
+		x.add(option);
+		document.getElementById("hour").options[0].disabled = true;
+	  for(var i =0; i < slots.length; i++){
+		 // var whatEverString = slots[i];
+		  //var pattern = "/^[a-zA-Z]{1}/";
+		 // var result = pattern.test(whatEverString);
+		 // console.log(result);
+		  var x = document.getElementById("hour");
+ 			var option = document.createElement("option");
+ 			option.text = slots[i].split("::`::")[0];
+ 			option.value = slots[i].split("::`::")[1];
+ 			option.k
+ 			
+ 			x.add(option);
+	  }
+	 // document.getElementById("hour").value = slots;
+	  
+	  
+	  
+	}
+	
+function addToLocalStorage(requestedDate) {
+	//alert(requestedDate);
+	  localStorage.setItem("scheduledDate", requestedDate);
+	}
+function submitProfileToDB(isLinkUsed, requestedDate) {
+	$("#greenlightSpinner").show();
+	var url = window.location.href;
+	var arr = url.split("?");
+	//alert(arr[1].split("=")[1]);
+	var noteAdded = document.getElementById("notes").value;
+	$("#loginBtn").attr("disabled", true);
+	$.ajax({
+		type : "GET",
+		dataType : 'json',
+		async : true,
+		url : "../StoreBookedSlotServlet?token=" + arr[1].split("=")[1] + "&scheduledDate=" + requestedDate + "&noteAdded=" + noteAdded + "&tenantName=" + tenantName,
+		headers : {
+			"cache-control" : "no-cache"
+		},
+		success : function(data, textStatus) {
+			//alert(data);
+			var reportJson = data.msg;
+			//alert(reportJson);
+			$('#successRequest').show();
+			$("#greenlightSpinner").hide();
+			// localStorage.setItem("requestStatus", "T");
+			window.location.href = "../pages/thankYou.html";
+		},
+		error : function(xhr, textStatus, errorThrown) {
+			//alert('Error... Please check your Internet Connection')
+			$('#failedRequest').show();
+			$("#greenlightSpinner").hide();
+			console.log(errorThrown);
+			//localStorage.setItem("requestStatus", "F");
+		}
+	});
+	
+	addToLocalStorage(requestedDate);
+}
+
+		function loadAvailableSlots(){
+			$("#greenlightSpinner").hide();
+			$("#loginBtn").attr("disabled", true);
+			$('#failedRequest').hide();
+			$('#successRequest').hide();
+			
+			var url = window.location.href;
+			var arr = url.split("?");
+			//alert(arr[1].split("=")[1]);
+			
+			  $.ajax({
+				type : "GET",
+				//dataType : 'json',
+				async : true,
+				//data:"",
+				//url : "../PeopleServlet?token=" + arr[1].split("=")[1] + "&emailId=" + "achintyaj@kloudgin.com"+ "&emailId=" + "wo24234",
+				url : "../FetchSlotServlet?token=" + arr[1].split("=")[1],
+				 headers : {
+					"cache-control" : "no-cache"
+				}, 
+				beforeSend : function(){
+					$("#greenlightSpinner").show();
+				},
+				success : function(data, textStatus) {
+					//alert(textStatus);
+					//var obj = JSON.parse('{"result":{"date":"14-Mar-2019","sourceWorkOrderId":"WO00099","caseNumber":"","caseId":"","available":"1","activityTypeCode":"Install","slot":"12:00:00 to 14:00:00","workOrderId":"8a09574a273554e4bc6b9deff313dfd7","logicalPriority":"P3","day":"Thursday","customerName":"TIMOTHY SMITH"}}');
+					$("#greenlightSpinner").hide();
+					$("#loginBtn").attr("disabled", false);
+					if(data == "LinkExpired"){
+						location.href="sorry.html";
+	                  }else if(data == "Error"){
+	                	  location.href="error.html";
+	                  }
+					dataGlobal = data;
+					var reportJson = data;
+					var obj = JSON.parse(reportJson);
+					
+					tenantName = obj.msg.result.tenantName;
+					var dataResponse = obj.msg.result.response;
+					dataGlobal = dataResponse;
+					var len = Object.keys(obj.msg.result.response).length;
+					
+				
+					console.log(len);
+					//alert(reportJson);
+					
+					
+					
+					
+					
+				 	/*  var keys = [],
+ 					 var k;
+
+				for (var k2 in dataResponse) {
+ 					 //if (dataResponse.hasOwnProperty(k)) {
+   						 keys.push(k);
+ 					// }
+				}
+
+				keys.sort();
+
+				var len2 = keys.length;
+					
+					console.log(keys);  */
+					
+					
+					//for(var k in  dataResponse){//= 0; i< len ;i++){
+               		 for(var k = 0; k < len; k++){
+				  //console.log("data:"+data);
+               			/* var x = document.getElementById("day");
+               			var option = document.createElement("option");
+               			//add for loop and add data
+               			option.text = dataResponse.day;
+               			x.add(option); */
+               			
+               			/* var date = dataResponse.date;
+               			var dateObj = date.split("-");
+               			var x = document.getElementById("year");
+               			var option = document.createElement("option");
+               			//add for loop and add data
+               			option.text = dateObj[2];
+               			x.add(option); */
+               			
+               			//var dateToShow = dataResponse[k];
+               			var dateToShow = Object.keys(dataResponse[k]);
+               			//var date = dataResponse[i].date;
+               			//alert(date);
+               			 var x = document.getElementById("date");
+               			var option = document.createElement("option");
+               			//add for loop and add data
+               			option.text = dateToShow;
+               			x.add(option); 
+               			
+               			
+               			
+               			
+               			
+               			
+               			/* var slot = dataResponse[i].slot;
+               			//let Jan02_1970 = new Date(3600 * 1000);
+               			var x = document.getElementById("hour");
+               			var option = document.createElement("option");
+               			option.text = slot;
+               			x.add(option) */
+               			
+               			/* let start = Date.parse(date + " " + slot.split("to")[0].trim());
+               			let date1 = new Date(start);
+               			//alert(date1);
+               			let end = Date.parse(date + " " + slot.split("to")[1].trim());
+               			
+               			let date2 = new Date(end);
+               			//alert(date2);
+               			let diffDate = date2.getTime() - date1.getTime();
+               			
+               			var hours = Math.abs(date2 - date1) / 36e5;
+               			var hoursLoop = Math.round( hours);
+               			//alert(hours);
+               			//console.log("start " + start + " end " + end);
+               			//alert( Jan02_1970 );
+               			var s = slot.split("to")[0];
+               			var newDate1 = date1.setHours(date1.getHours()+0); */
+               			/* for(var j = 0; j < hoursLoop; j++){
+               				var x = document.getElementById("hour");
+               				var option = document.createElement("option");
+               				//add for loop and add data
+               				//date1.setHours(date1.getHours()+( i + 1));
+               				var ampmShiftStart = formatAMPM(date1);
+               				 shiftStart = date1.getHours() +":"+ (date1.getMinutes() < 10 ? "0" + date1.getMinutes() : date1.getMinutes() )+" - " ; 
+               				date1.setHours(date1.getHours()+( i + 1));
+               				var ampmShiftEnd = formatAMPM(date1);
+               				shiftEnd = date1.getHours() +":"+ (date1.getMinutes() < 10 ? "0" + date1.getMinutes() : date1.getMinutes() );
+               				
+               				option.text = ampmShiftStart + " - " +  ampmShiftEnd;
+               				x.add(option);
+               			} */
+               
+               		}
+				},
+				error : function(xhr, textStatus, errorThrown) {
+					// alert("failed");
+					$("#greenlightSpinner").hide();
+					 location.href="sorry.html"; 
+					//alert(xhr);
+					//alert(textStatus);
+					//alert(errorThrown);
+				}
+			});  
+		//var select = document.getElementById("day");
+		//select.options.length = 0;
+		//addDay();
+		
+		}
+		 function ReloadAvailableSlots(){			 
+			   	$("#loginBtn").attr("disabled", true);
+			   	$("#greenlightSpinner").show();
+				$('#failedRequest').hide();
+				$('#successRequest').hide();
+		     var url = window.location.href;
+				var arr = url.split("?");  
+				$.ajax({
+					type : "GET",
+					async : false,
+					url : "../FetchSlotServlet?token=" + arr[1].split("=")[1],
+					 headers : {
+						"cache-control" : "no-cache"
+					},success : function(data, textStatus) {
+						//alert(textStatus);
+						//var obj = JSON.parse('{"result":{"date":"14-Mar-2019","sourceWorkOrderId":"WO00099","caseNumber":"","caseId":"","available":"1","activityTypeCode":"Install","slot":"12:00:00 to 14:00:00","workOrderId":"8a09574a273554e4bc6b9deff313dfd7","logicalPriority":"P3","day":"Thursday","customerName":"TIMOTHY SMITH"}}');
+						 if(data == "LinkExpired"){
+							location.href="sorry.html";
+		                  }else if(data == "Error"){
+		                	  location.href="error.html";
+		                  }
+						var x = document.getElementById("date");
+						x.options.length = 0;
+						var option = document.createElement("option");
+						option.text = "Date (MM-dd-yyyy)";
+						x.add(option); 
+						document.getElementById("date").options[0].disabled = true;
+						var y = document.getElementById("hour");
+						y.options.length = 0;
+						var optiony = document.createElement("option");
+						optiony.text = "Hour";
+						y.add(optiony);
+						document.getElementById("hour").options[0].disabled = true;
+						document.getElementById("day").value = "";
+						dataGlobal = data;
+						var reportJson = data;
+						var obj = JSON.parse(reportJson);	
+						tenantName = obj.msg.result.tenantName; // store tenantname globally
+						var dataResponse = obj.msg.result.response;
+						dataGlobal = dataResponse;
+						var len = Object.keys(obj.msg.result.response).length;						
+						console.log(len);						
+						//alert(reportJson);					
+	               		 for(var k = 0; k < len; k++){
+					      var dateToShow = Object.keys(dataResponse[k]);
+	               			//alert(date);
+	               			 var x = document.getElementById("date");	               			 
+	               			 var option = document.createElement("option");
+	               			//add for loop and add data
+	               			option.text = dateToShow;
+	               			x.add(option);           			              
+	               		}
+					},error : function(xhr, textStatus, errorThrown) {
+						// alert("failed");
+						$("#greenlightSpinner").hide();
+						 location.href="sorry.html"; 
+						//alert(xhr);
+						//alert(textStatus);
+						//alert(errorThrown);
+					}
+				});
+		   }
+		 
+				
+		function validateForm() {
+			if(document.getElementById("date").value.trim() == "Date") {
+				alert('Please select Slot');
+				return false;
+			}
+			if(document.getElementById("hour").value == "Hour") {
+					alert('Please select Slot');
+				return false;
+			}
+		
+			var hour = document.getElementById("hour");
+			var resultHoursFull = hour.options[hour.selectedIndex].value;
+			var resultHour = hour.options[hour.selectedIndex].text;
+			var date = document.getElementById("date").value;
+			var day = document.getElementById("day").value;
+			var selectedIndex = document.getElementById("date").selectedIndex;		
+			//ReloadAvailableSlots();		
+			var slots;
+			slots = dataGlobal[selectedIndex - 1][date];
+			var match = 0;
+			for(var i =0; i < slots.length; i++){
+			if(slots[i].split("::`::")[0] == resultHour) {
+				match = 1;			
+				break;
+			  }
+			}
+			if(match == 0){			
+		     $("#greenlightSpinner").hide();
+			 $("#loginBtn").attr("disabled", false);
+			 alert('Dear Customer, the slot you are trying to book is no longer available. Please select another time');
+			 return false;			   
+			}
+			var requestedDate = date + " " + resultHoursFull.replace(/ /g, '') + " " + day;
+			submitProfileToDB(true,requestedDate);
+			
+			/*
+			scheduledTime = requestedDate;
+			var requestStatus = localStorage.getItem("requestStatus");
+			
+			if(requestStatus  != undefined && requestStatus != null && requestStatus === "T")
+			{
+				window.location.href = "../pages/thankYou.html";	
+			}else 
+				return false;*/
+		return true;
+	}
+	
+	
+	function addDay() {
+		var x = document.getElementById("day");
+		var option = document.createElement("option");
+		//add for loop and add data
+		option.text = "Kiwi";
+		x.add(option);
+	}
+	
+	//document.getElementById("day").addEventListener("onmouseover", addDay);
+
+function myFunction() {
+  document.getElementById("demo").innerHTML = "YOU CLICKED ME!";
+}
+	
+	function addHour() {
+		var x = document.getElementById("hour");
+		var option = document.createElement("option");
+		//add for loop and add data
+		option.text = "Kiwi";
+		x.add(option);
+	}
+
+	function OutputDeviceInformation() {
+		  let deviceWidth = window.screen.width;
+		  let deviceHeight = window.screen.height;
+		  let devicePixelAspectRation = window.devicePixelRatio;
+
+		  console.log('Width: ' + deviceWidth);
+		  console.log('Height: ' + deviceHeight);
+		  console.log('Pixel Aspect Ratio: ' + devicePixelAspectRatio);
+		}
+
+  </script>
+  </head>
+  
+  
+  <body class="thankyou" onload="loadAvailableSlots();">
+  <!-- 
+   <body class="thankyou">-->
+   <div class="alert alert-danger alert-dismissible fade show" id="failedRequest">
+    <button type="button" class="close" data-dismiss="alert">&times;</button>
+    <strong>Failed!</strong> Request Failed!. Please Refresh the Page and Try Again.
+  </div>
+  
+  <div class="alert alert-success alert-dismissible fade show" id="successRequest">
+    <button type="button" class="close" data-dismiss="alert">&times;</button>
+    <strong>Success!</strong> Request Posted Sucessfully.
+  </div>
+  
+<!-- <div class="spinner-border m-20 loaderflow text-info" id="greenlightSpinner"style="width: 9rem; height: 9rem;" role="status">
+  <span class="sr-only">Loading...</span>
+</div> -->
+
+	<div class="loaderflow text-info" id="greenlightSpinner">
+
+		<img src="../images/oneTimeURL/demo_wait.gif" alt="loading"
+			width="150" height="150" />
+	</div>
+
+	<div id="stage" class="form-all">
+       <!--<p style="text-align:center;"><img src="../images/oneTimeURL/kg-Logo.png" alt="" width="200" height="65" /></p>-->
+      <div style="text-align:center;"><h1 style="text-align:center;">Select  Appointment</h1>
+      <p style="text-align:center;">Please select preferred date and time for your appointment from the available slots</p>
+	  
+	  </div>
+	  
+	 <!--  <select name="year"  id="year">
+	  <option value="Year">Year</option> -->
+	  <!-- <option value="2019">2019</option>
+		<option value="2020">2020</option>
+		<option value="2021">2021</option>
+		<option value="2022">2022</option>
+		<option value="2023">2023</option>
+		<option value="2024">2024</option> -->
+		
+	<!-- </select>
+	  <select name="month"  id="month">
+	  <option value="Month">Month</option> -->
+		<!-- <option value="January">January</option>
+		<option value="Feburary">Feburary</option>
+		<option value="March">March</option>
+		<option value="April">April</option>
+		<option value="May">May</option>
+		<option value="June">June</option>
+		<option value="July">July</option>
+		<option value="August">August</option>
+		<option value="September">September</option>
+		<option value="October">October</option>
+		<option value="November">November</option>
+		<option value="December">December</option> -->
+	<!-- </select>
+	  
+	  <select name="day"  id="day">
+	  <option value="Day">Day</option> -->
+		<!-- <option value="Monday">Monday</option>
+		<option value="Tuesday">Tuesday</option>
+		<option value="Wednesday">Wednesday</option>
+		<option value="Wednesday">Thursday</option>
+		<option value="Friday">Friday</option>
+		<option value="Saturday">Saturday</option>
+		<option value="Sunday">Sunday</option> -->
+	<!-- </select> -->
+	<div>
+	<select name="date"  id="date" onchange="updateFunction()" >
+	  <option value="date" disabled selected>Date (mm-dd-yyyy)</option>
+	  <!-- <option value="08-02-2019">08-02-2019</option>
+	  <option value="08-04-2019">08-04-2019</option>
+	  <option value="08-06-2019">08-06-2019</option> 
+	   -->
+	 
+	</select> 
+	<select name="hour"  id="hour" >
+	<option value="Time" disabled selected>Time</option>
+		
+	</select>
+	<br>
+	<input type="text" name="day" id ="day" value=" " readonly >
+	
+	</div>
+	
+
+<br><br>
+		<table style="margin-left: 120px; margin-right: 120px">
+			<!-- <tr>
+				<td><label for="title" style="vertical-align: top;">Note:
+				</label></td>
+				<td><textarea rows="2" id="notes" name="notes" cols="46"
+						placeholder="Add special instructions/ notes for the technician(s).">
+				</textarea></td>
+			</tr> -->
+
+			<div class="container">
+				<div class="comment">
+					<textarea class="textinput" id="notes" name="notes" placeholder="Add special instructions/ notes for the technician(s)."></textarea>
+				</div>
+			</div>
+			
+			<p style="text-align:center;"> <button type="submit" id="loginBtn" name="submit" onclick="return validateForm();" class="submitButton"> Submit </button></p>
+
+		</table>
+
+		<div id="footer" class="form-footer">
+			<p style="text-align: center; padding-top:20px;">
+				<img src="../images/oneTimeURL/kg-Logo.png"
+					alt="" width="200" height="65" />
+			</p>
+
+		</div>
+
+	</div>
+   
+  </body>
+  <script type="text/javascript">
+    if (window.parent !== window) {
+      var stageMarginTop = ($('stage')) ? parseInt($('stage').getStyle('marginTop')) : 0;
+      var height = $$('body').first().getHeight() + stageMarginTop;
+      window.parent.postMessage('setHeight:' + height, '*');
+      window.parent.postMessage({ action: 'submission-completed' }, '*');
+    }
+    
+    
+    function preventBack() { window.history.forward(); }
+    setTimeout("preventBack()", 0);
+    window.onunload = function () { null };
+  </script>
+</html>

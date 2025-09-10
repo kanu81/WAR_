@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>GreenLight</title>
+
+<link rel="stylesheet" type="text/css" href="../css/login.css" />
+<link rel="stylesheet" type="text/css" href="../css/common.css" />
+<link rel="shortcut icon" href="../images/surfbi-icon.ico" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+<link rel="stylesheet" type="text/css" href="../css/Login/avgrund.css">
+<link rel="icon" type="image/ico" href="../images/surfbi-icon.ico"/>
+<script src="../scripts/Login/contact.js"></script>
+
+<style type="text/css">
+#boxscroll {
+	height: 300px;
+	width: 600px;
+};
+</style>
+<script>
+
+function closeDialog() {
+	//alert("closeDialog....");
+	$('body').removeClass('avgrund-active');
+}
+/*function addProfileOpen() {
+	//alert("addProfile....");
+	if($("#addNewProfileTable").is(":visible")) {
+		$("#addNewProfileTable").hide();
+	}
+	else {
+		$("#errMsg").hide();
+		$("#addNewProfileTable").show();
+	}
+	
+}*/
+
+function submitProfile() {
+	if(document.getElementById('profName').value == "") {
+		$("#errMsg").show();
+		document.getElementById('errMsgTD').innerHTML	=	"Please enter profile name";
+		return false;
+	}
+	if(document.getElementById('profIP').value == "") {
+		$("#errMsg").show();
+		document.getElementById('errMsgTD').innerHTML	=	"Please enter profile IP";
+		return false;
+	}
+	$("#errMsg").hide();
+	
+	var baseDiv = document.getElementById("profilesListTable");
+	
+	var tr = document.createElement("tr");
+	var td1 = document.createElement("td");
+	var td2 = document.createElement("td");
+	var img = document.createElement("img");
+	
+	img.setAttribute("src", "../images/login/img_tick.png");
+	
+	td1.innerHTML	=	document.getElementById('profName').value;
+	td2.appendChild(img);
+	
+	td1.setAttribute("style", "width:85%; height : 40px; border-bottom: solid 1px #dfdfdf !important;");
+	td1.setAttribute("align", "left");
+	td2.setAttribute("style", "width:15%; border-bottom: solid 1px #dfdfdf !important;");
+	td2.setAttribute("align", "center");
+	
+	tr.appendChild(td1);
+	tr.appendChild(td2);
+	
+	baseDiv.appendChild(tr);
+	
+	submitProfileToDB(document.getElementById('profName').value, document.getElementById('profIP').value);
+	//alert("New profile added");
+	document.getElementById('profName').value = ""
+	document.getElementById('profIP').value = "http://"
+	document.getElementById('production').src	=	"../images/login/img_tick_white.png";
+	$("#addNewProfileTable").hide();
+}
+
+function submitProfileToDB(profileName, profileIp) {
+	$.ajax({
+		type : "GET",
+		dataType : 'json',
+		async : true,
+		url : "../ProfilesServlet?profileName=" + profileName + "&profileIp=" + profileIp,
+		headers : {
+			"cache-control" : "no-cache"
+		},
+		success : function(data, textStatus) {
+		//	alert("success");
+			var reportJson = data.msg;
+		//	alert(reportJson);
+		},
+		error : function(xhr, textStatus, errorThrown) {
+		//	alert("fail");
+		}
+	});
+}
+
+
+
+	
+</script>
+<script type="text/javascript">
+	function onLoad() {
+		//setupProfileDefaultValues();
+		getDefaultTenant();
+		//getTimeZone();
+		
+		localStorage.setItem("isShowChngPass", "");
+		window.location.hash="no-back-button";
+		window.location.hash="Again-No-back-button";//again because google chrome don't insert first hash into history
+		window.onhashchange=function(){window.location.hash="no-back-button";};
+		
+		window.history.forward(-1);
+		var licenseMessage = getUrlVar("licenseMessage");
+		var error = getUrlVar("error");
+		var profile = getUrlVar("profile");
+		var forgotPasswordMsg = getUrlVar("forgotPasswordMsg");
+
+		var email = getUrlVar("email");
+		if (error != null && error != "") {
+			error = error.split('+').join(' ');
+			error = error.split('%2F').join('/');
+			document.getElementById('passwordUpdated').innerHTML = error;
+			document.getElementById('passwordUpdated').setAttribute("class",
+					"err_msg");
+		} else if (forgotPasswordMsg != null && forgotPasswordMsg != "") {
+			forgotPasswordMsg = decodeURIComponent(forgotPasswordMsg);
+			forgotPasswordMsg = forgotPasswordMsg.split('+').join(' ');
+			document.getElementById('passwordUpdated').innerHTML = forgotPasswordMsg;
+			document.getElementById('passwordUpdated').setAttribute("class",
+					"forgotPassword");
+		} else if (licenseMessage != null && licenseMessage != "") {
+			document.getElementById('passwordUpdated').innerHTML = decodeURIComponent(licenseMessage);
+			document.getElementById('passwordUpdated').setAttribute("class", "err_msg");
+		} else {
+			document.getElementById('passwordUpdated').innerHTML = '';
+			document.getElementById('passwordUpdated').setAttribute("class", "forgotPassword");
+		}
+
+		if (email != null) {
+			email = decodeURIComponent(email);
+			document.getElementById('username').value = email;
+		} else {
+			document.getElementById('username').value = '';
+		}
+		
+		if(profile != null && profile != "") {
+			if(profile.indexOf('secure') != -1) {
+				document.getElementById('profileip').value	=	productionUrl;
+			}
+			if(profile.indexOf('sandbox') != -1) {
+				document.getElementById('profileip').value	=	sandboxUrl;
+			}
+			if(profile.indexOf('demo') != -1) {
+				document.getElementById('profileip').value	=	demoUrl;
+			}
+			if(profile.indexOf('qa') != -1) {
+				document.getElementById('profileip').value	=	qaUrl;
+			}
+		}
+
+	}
+	function onReset() {
+		document.getElementById('passwordUpdated').innerHTML = '';
+		//document.getElementById('passwordUpdated').innerHTML = '';
+	}
+
+	function getUrlVar(key) {
+		var result = new RegExp(key + "=([^&]*)", "i")
+				.exec(window.location.search);
+		return result && result[1] || "";
+	}
+	
+	function validateForm() {
+		if(document.getElementById('username').value == "") {
+			document.getElementById('passwordUpdated').innerHTML = "Please enter user name";
+			document.getElementById('passwordUpdated').setAttribute("class", "err_msg");
+			return false;
+		}
+		
+		if(document.getElementById('password').value == "") {
+			document.getElementById('passwordUpdated').innerHTML = "Please enter password";
+			document.getElementById('passwordUpdated').setAttribute("class", "err_msg");
+			return false;
+		}
+		
+		if(document.getElementById('tenant').value == "") {
+			document.getElementById('passwordUpdated').innerHTML = "Please enter tenant name";
+			document.getElementById('passwordUpdated').setAttribute("class", "err_msg");
+			return false;
+		}
+		return true;
+	}
+	
+	/* function setupProfileDefaultValues() {
+		document.getElementById('profileip').value	=	qaUrl;
+		document.getElementById('tenant').value		=	"RMEDEV";
+	} */
+	
+</script>
+
+<style>
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #e4e7ea;
+}
+
+.container {
+	width: 100%;
+	background-color: #e4e7ea;
+}
+
+.container table{
+	margin-left: auto; margin-right: auto;
+}
+
+.btnLogin {
+	background: url("../images/login/btn_login.png") no-repeat scroll 0 0 transparent;
+	height: 39px;
+	width: 251px;
+	border: 0px;
+}
+.centered {
+    text-align: center;
+    font-size: 11px;
+}
+</style>
+</head>
+<body style="font-family:verdana;" id="body" onload="onLoad();">	
+
+	<form id="loginForm" action="../LoginServlet" method="post">
+		<div class="container">
+			<table
+				style="width: 70%;margin-top: 65px;margin-bottom: -10px;border-collapse: collapse;"><!--  margin-left: 15%; margin-right: 15%;  margin-left: auto; margin-right: auto;-->
+				<tr>
+					<td width=90% valign="top" >
+					<div class="buttons">
+							<img src="../images/home/img_setting_padding.png"/>
+						</div>
+					</td>
+					<td align="right">
+						<div class="buttons">
+							<img title="Choose profile" id="show" style="margin-right : 7px;margin-bottom : 6px;cursor: pointer;visibility: hidden;" src="../images/login/login_settings.jpg"/>
+						</div>
+					</td>
+
+				</tr>
+			</table>
+			
+			<table style="width: 70%;background-color: #fff; box-shadow: 0px 0px 10px #000; padding: 40px; border-radius: 6px;"><!--  margin-left: 15%; margin-right: 15%; margin-left: auto; margin-right: auto; -->
+				
+				<tr>
+				
+					<!-- <td><img src="../images/login/Img_logo.png" /></td> -->
+					<td><div id="stage" class="form-all">
+			
+			<p style="text-align:center;"><img src="../images/oneTimeURL/ .png" alt="" width="200" height="65" /></p>
+      <div style="text-align:center;"><h1 style="text-align:center;">Welcome to KloudGin Networks!</h1>
+      <p style="text-align:center; color: red;font-size: 20px">*Please provide the correct URL with Token Id!</p>
+      <p style="text-align: center;">
+					<img
+						src="../images/oneTimeURL/powered-by-kloudgin-sidebyside.png"
+						alt="poweredby_KloudGin" width="300" height="74" />
+				</p>
+	  
+	  </div>
+			</div></td>
+					<td style="padding: 20px;">
+						<!-- <table class="LoginInnerbox">
+							<tr>
+								<td colspan="2"><img
+									src="../images/login/img_strip_signin_verdana.png"
+									style="margin-left: -31px;" /></td>
+							</tr>
+							
+							<tr>
+								<td colspan="2" align="center"><label id="passwordUpdated" class="forgotPassword" ></label>&nbsp;</td>
+							</tr>
+							<tr>
+								<td style="width: 30%; padding-top: 20px; color: #424242; white-space:nowrap; font-family: Helvetica_Neue; font-size: 14px; ">User
+									Name</td>
+								<td style="width: 70%; padding-top: 20px;"><input
+									style="width: 90%; height: 25px;border:#a9adb0 solid 1px; padding-left: 5px;" type="text" id="username"
+									name="username"></td>
+									
+							</tr>
+							<tr>
+								<td style="width: 30%; padding-top: 10px; color: #424242; font-family: Helvetica_Neue; font-size: 14px;">Password</td>
+								<td style="width: 70%; padding-top: 10px;"><input
+									style="width: 90%; height: 25px; border:#a9adb0 solid 1px; padding-left: 5px;" type="password" id="password"
+									name="password"></td>
+							</tr>
+							<tr>
+								<td style="width: 30%; padding-top: 10px; color: #424242; font-family: Helvetica_Neue; font-size: 14px;">Tenant</td>
+								<td style="width: 70%; padding-top: 10px;"><input
+									style="width: 90%; height: 25px; border:#a9adb0 solid 1px; padding-left: 5px;" type="text" id="tenant"
+									name="tenant" value="">
+									<input
+									style="width: 90%; height: 25px; border:#a9adb0 solid 1px; padding-left: 5px;" type="hidden" id="profileip"
+									name="profileip" >
+									<input
+									style="width: 90%; height: 25px; border:#a9adb0 solid 1px; padding-left: 5px;" type="hidden" id="timezone"
+									name="timezone" >
+									</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td style="width: 30%; padding-top: 15px;"><input
+									type="submit" id="loginBtn" name="submit" class="btnLogin"
+									value="" style="cursor: pointer;" onclick="return validateForm();"></td>
+							</tr>
+						</table> -->
+					</td>
+					<td></td>
+				</tr>
+			</table>
+			<div class="centered">
+				<!-- <p>&#169; 2015 Enterprise Signal Inc. All rights reserved</p> -->
+				
+			</div>
+		</div>
+	</form>
+</body>
+
+</html>

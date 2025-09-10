@@ -1,0 +1,315 @@
+
+
+<div style="width:100%;border: 0px;padding-left:20px" class="container">
+	<div style="width:100%;padding:0px" class="row">
+			<div class="col-sm-6" style="width: 20%;padding:0px" align="left">
+				<div>
+					<label class="headings">Project List</label>
+				</div>
+			</div>
+			
+			<div class="col-sm-6" style="width: 80%;padding:0px" align="right">
+				<div style="width:100%;border: 0px;padding:0px" class="container" align="right">
+					<div style="width:100%;padding:0px" class="row" align="right">
+						<table style="width:100%">
+							<tr>
+								<td width="28%" align="right">
+									<div class="projectsScheduledToRun" style="width: 98%;cursor:pointer" onclick="onScheduledRun()">
+										<div align="left" style="float:left;width: 38%">
+												<label class="statisticsNumbers" id="scheduled"></label>
+										</div>
+										<div align="left" style="float:left;width: 62%">
+												<label class="normalText">Scheduled to run</label>
+										</div>
+									</div>		
+								</td>
+								<td width="25%" align="right">
+									<div class="projectsInProgress" style="width: 98%;cursor:pointer" onclick="onActive()">
+										<div align="left" style="float:left;width: 65%">
+													<label class="statisticsNumbers" id="progress"></label>
+										</div>
+										<div align="left" style="float:left;width: 35%">
+													<label class="normalText">Active</label>
+										</div>
+									</div>
+								</td>
+								<td  width="20%" align="right">
+									<div class="projectsClosed" style="width: 98%;cursor:pointer" onclick="onClosed()">
+										<div align="left" style="float:left;width: 60%">
+													<label class="statisticsNumbers" id="closed"></label>
+										</div>
+										<div align="left" style="float:left;width: 40%">
+													<label class="normalText">Closed</label>
+										</div>
+									</div>
+								</td>
+								<td  width="12%" align="right">
+									<div class="createProject" style="width: 126px;" onclick="action='add';projectCreate()"></div>
+								</td>
+								<td  width="12%" align="right">
+									<div class=" copyProjects" style="width: 118px;" onclick="copyProjectPopup();"></div>
+								</td>
+							</tr>
+						</table>
+					</div>	
+					
+					</div>
+				</div>
+			</div>
+			
+		<div class="row" style="width:100%;margin-top: 10px" align="left">
+			<div id="accordion" style="width:100%;border: 0px;">
+				 <div style="width:100%;border: 0px;" align="left">
+				 	<div class="header" style="width:13%;border: 0px;margin-left:30px; position: absolute;" onclick=" $('.content').slideToggle();">
+						<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Search for Projects</span>
+					</div>
+    			</div> 
+    			<div class="searchDiv " style="width:102%">
+					<div class="container content" style="width:100%;border: 0px;padding-left:30px">
+						<div class="row" style="width:100%;">
+							<div class="col-sm-6" style="width:50%;padding:0px" align="left">
+								<table style="width:100%">
+									<tr height="10px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr>
+										<td width="30%">
+											<label>Projects based on : </label>
+										</td>
+										<td width="35%">
+											<select style="width:98%;" id="Merchant"></select>
+										</td>
+										<td width="35%">
+											<select style="width:98%;" id="Merchandiser"></select>
+										</td>
+									</tr>
+								</table>
+							</div>
+							<div class="col-sm-6" style="width: 50%" align="left">
+								<table style="width:100%">
+									<tr height="10px">
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr>
+										<td width="25%">
+											<label>Projects Type : </label>
+										</td>
+										<td width="75%">
+											<div style="float: left;width: 100%">
+												<div style="float: left;width: 20%">
+													<input type="checkbox" id="special" checked="checked" class="checkBox"> Special
+												</div>
+												<div style="float: left;width: 20%">
+													<input type="checkbox" id="training" checked="checked" class="checkBox"> Training
+												</div>
+												<div style="float: left;width: 20%">
+													<input type="checkbox" id="general" checked="checked" class="checkBox"> General
+												</div>
+												<div style="float: left;width: 40%;display: none;" id="sosDiv" >
+													<input type="checkbox" id="sos" checked="checked" class="checkBox"> Share of Shelf
+												</div>
+											</div>
+										</td>
+									</tr>
+								</table>
+								
+							</div>
+						</div>
+						<div class="row" style="width:100%;">
+							<div class="col-sm-6" style="width: 100%;padding:0px" align="left">
+								<table style="width:100%">
+									<tr>
+										<td>
+											&nbsp;
+										</td>
+									</tr>	
+									<tr>
+										<td width="15%">
+											<label>Projects : </label>
+										</td>
+										<td width="20%">
+											<input type="radio" name="sex" value="created" onchange="searchType = 'created'" id="searchType1">Created
+											<input type="radio" name="sex" value="active" onchange="searchType = 'active'" id="searchType2">Active
+											 <label style="padding-left: 5px;">Between</label> 
+										</td>
+										<td width="15%">
+											<input type="text" class="wbDatePicker" readonly id="startCreation" style="width: 175px;background-color: white">
+										</td>
+										<td width="7%" align="center">
+											to 
+										</td>
+										<td width="45%">
+											<input type="text" class="wbDatePicker" readonly id="endCreation" style="width: 175px;background-color: white">
+										</td>
+									</tr>
+								</table>
+							</div> 
+							<!-- <div class="col-sm-6" style="width: 50%;" align="left">
+								<table style="width:100%">
+									<tr>
+										<td>
+											&nbsp;
+										</td>
+									</tr>	
+									<tr>
+										<td width="40%">
+											<label>Projects Active between : </label>
+										</td>
+										<td width="28%">
+											<input type="text" class="wbDatePicker" readonly id="startActive" style="width: 98%px;background-color: white">  
+										</td>
+										<td  width="7%" align="center">
+											to 
+										</td>
+										<td  width="25%">
+											<input type="text" class="wbDatePicker" readonly id="endActive" style="width: 120px;background-color: white">
+										</td>
+									</tr>
+								</table>
+							</div>  -->
+						</div>
+						<div class="row" style="width:100%;">
+							<div class="col-sm-6" style="width: 51%;padding:0px" align="left">
+								<table style="width:100%">
+									<tr>
+										<td>
+											&nbsp;
+										</td>
+									</tr>	
+									<tr>
+										<td width="25%">
+											<label>Status : </label>
+										</td>
+										<td width="60%">
+											<div style="float: left;width: 100%">
+												<div style="float: left;width: 20%">
+													<input type="checkbox" id="draft" checked="checked" class="checkBox"> Draft
+												</div>
+												<div style="float: left;width: 30%">
+													<input type="checkbox" id="published" checked="checked" class="checkBox"> Scheduled
+												</div>
+												<div style="float: left;width: 25%">
+													<input type="checkbox" id="active" checked="checked" class="checkBox"> Active
+												</div>
+												<div style="float: left;width: 25%">
+													<input type="checkbox" id="closedBox" checked="checked" class="checkBox"> Closed
+												</div>
+											</div>
+											  
+										</td>
+									</tr>
+								</table>
+							</div> 
+							<div class="col-sm-6" style="width: 48%;padding-left:5px;padding-right:0px">
+								<table style="width:99%">
+									<tr>
+										<td>
+											&nbsp;
+										</td>
+									</tr>
+									<tr>
+										<td width="10%" align="left">
+											<label>Keywords : </label>
+										</td>
+										<td width="10%" align="right">
+											<input type="text" id="keyword" class="textBox" style="width:140px">
+										</td>
+										<td width="40%" align="right">
+											<a onclick="document.getElementById('statusMsg').innerHTML = 'Currently Active Projects';onClearOnProjectList()" >Clear</a>
+											<input type="button" value="Search" class="btn sr" onclick="document.getElementById('statusMsg').innerHTML = '';onSearch('search');" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+										</td>
+									</tr>
+								</table>
+								
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+			<div style="width:100%;padding: 0px;margin: 0px;border: 0px;" class="row">
+				<div class="col-sm-6" style="width: 100%;margin-top:20px;">
+					<table style="width: 100%">
+						<tr>
+							<td width="98%" align="right">
+								<label  id="statusMsg">Currently Active Projects</label>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<div style="width:102%;display: none;" class="row">
+			<div class="col-sm-6" style="width: 800px;margin-top:20px;">
+				<div style="width: 800px;">
+					<label class="headings">Project List</label>
+				</div>
+			</div>
+		</div>	
+			<div class="row" style="width:99%;margin-left:2px;" >
+				<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;">
+					<table class="table table-striped table-bordered table-hover display " id="table_id" style="width:100%" >
+							<thead id="thead" style="width:100%;height: 40px;" class="editableTableTh">
+							<tr>
+							<th scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;min-width: 80px;" align="center" class="editableTableTh">
+									Actions
+								</th>
+								<th scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 50px;" align="center" onclick="adjustHeaderRow();" width="100px">
+									Project
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 400px;" class="editableTableTh" align="center">
+									Project Name
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 100px;" class="editableTableTh" align="center">
+									Project Type
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 75px;"  align="center">
+									Start Date
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 75px;"  align="center">
+									End Date
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 80px;"  align="center">
+									Status
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 50px;" align="center">
+									Stores
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;min-width: 54px"  align="center">
+									% Comp
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 90px;"  align="center">
+									Created On
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 120px;" align="center">
+									Last Modified By
+								</th>
+								
+								
+							</tr>
+							</thead>
+							<tbody id="tableBody" class="tableBody">
+							</tbody>
+						</table>	
+					</div>
+			</div>
+			<div id="dialog" title="Copy Project" style="display: none;">
+				<table style="width:100%">
+					<tr height="150px" valign="top">
+						<td width="30%" style="color:#000000;font-family: helvetica;font-weight: bold;">
+							Select Project
+						</td>
+						<td width="70%">
+							<select id="copyPrjDropDown" style="width:98%;"></select>
+							
+						</td>
+					</tr>
+				</table>
+			</div>			
+			
+		
+</div>

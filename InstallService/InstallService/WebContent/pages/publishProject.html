@@ -1,0 +1,334 @@
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	<div style="width:100%;display:none;" class="row">
+		<div class="col-sm-6" style="width: 75%;padding-left: 20px;" align="left">
+			<div style="width:100%">
+				<label class="headings" id="createProjectHeading">Create New Project</label>
+			</div>
+		</div>
+		<div class="col-sm-6" style="width: 25%;" align="right">
+			<div style="width:100%" class="cursor">
+				<img alt="Copy From Projects" src="../images/home/copyfrom_project_new.jpg" height="42px" width="227px;" id="copyBtn" style="border:  1px solid #CCCCCC">
+			 </div>
+		</div>
+	</div>
+	<div style="width:101%;display:none" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width:100%;border-bottom:1px solid #CCCCCC" ></div>
+		</div>
+	</div>
+	<div style="width:100%;" class="row" >
+		<div class="col-sm-6" style="width: 33%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="blueText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="blueText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">BASIC INFO</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="blueCircle" style="width:100%;">1</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 33%;" align="center">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="blueText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="blueText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">STORES</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="blueCircle" style="width:100%;">2</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 34%;" align="center">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="blueText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="blueText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">SURVEYS</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="blueCircle" style="width:100%;">3</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 12%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td class="subHeadingBlue">
+						View Project:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 71%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 17%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td align="right">
+						<input type="button" value="Back" class="btn" onclick="assignSurveys()" style="height: 32px;padding-bottom: 10px;padding-top:3px;">
+					</td>
+					<td align="right" >
+						<input type="button" id="publishBtn" value="Publish" class="btn" onclick="publishProjectInPublish()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding-top:5px;" class="row">
+		<div class="col-sm-6" style="width: 45%;padding:0px;" align="right">
+			<table style="width:100%">
+				<tr height="40px">
+					<td class="subHeadingNormal" width="100%" align="right">
+						Project Name:
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeadingNormal" width="100%" align="right">
+						Project Start Date:
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeadingNormal" width="100%" align="right">
+						Project End Date:
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeadingNormal" width="100%" align="right">
+						Project Type:
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeadingNormal" width="100%" align="right">
+						Total Stores:
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeadingNormal" width="100%" align="right">
+						Project Instructions:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 55%;padding:0px;" align="left">
+			<table style="width:100%">
+				<tr height="40px">
+					<td class="subHeading" width="100%" align="left">
+						<label id="projectName"></label>
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeading" width="100%" align="left">
+						<label id="startDate"></label>
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeading" width="100%" align="left">
+						<label id="endDate"></label>
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeading" width="100%" align="left">
+						<label id="status"></label>
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeading" width="100%" align="left">
+						<label id="stores"></label>
+					</td>
+				</tr>
+				<tr height="40px">
+					<td class="subHeading" width="100%" align="left">
+						<label id="instructions"></label>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	
+	
+	<!-- Surveys heading -->
+	
+	<div style="width:100%;padding:0px;margin-top:0px" class="row">
+		<div class="col-sm-6" style="width: 14%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td class="subHeadingBlue">
+						Box Files:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 86%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+						
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	<div class="row" style="width:100%" >
+		<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-left:15px;">
+			<div id="boxFiles" style="width: 100% ;">
+				<table style="width:100%">
+					<tr>
+						<td class="subHeadingNormal"  width="50%" align="right">
+							Box Url : 
+						</td>
+						<td>
+							<a id="boxUrlInPreview" href="http://www.box.com" style="font-weight: bold;margin-left: 10px;text-decoration: underline;cursor:pointer;" target="_blank">View Files</a>							
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+	
+	
+	<!-- Surveys heading -->
+	
+	<div style="width:100%;padding:0px;margin-top:0px" class="row">
+		<div class="col-sm-6" style="width: 14%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td class="subHeadingBlue">
+						Attached Surveys:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 86%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	<!-- Stores Table -->
+	
+	<div class="row" style="width:100%" >
+		<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-left:15px;">
+			<table class="table table-striped table-bordered table-hover display " id="assigned_survey_table" style="width:100%" >
+				<thead id="thead" style="width:100%;height: 40px;" class="editableTableTh">
+					<tr>
+					<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;width:10px"  align="center">
+							Action
+						</th>
+						<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh"  align="center">
+							Survey
+						</th>
+						<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;width:130px"  align="center">
+							Display in Project
+						</th>
+						
+						<!-- <th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+							Available Until
+						</th> -->
+					</tr>
+				</thead>
+				<tbody id="tableBody1">
+					
+				</tbody>
+			</table>	
+		</div>
+	</div>
+	
+	<!-- Stores heading -->
+	
+	<div style="width:100%;padding:0px;margin-top:5px" class="row">
+		<div class="col-sm-6" style="width: 14%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td class="subHeadingBlue">
+						Attached Stores:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 86%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<!-- Stores Table -->
+	<div style="width:100%;padding:0px;margin-top:5px;margin-bottom: 70px;" class="row">
+		<div class="col-sm-6" style="width: 100%;padding:0px;" align="center">
+			<div  style="width: 100% ;overflow:hidden;padding-left:15px;">
+				<table class="table table-striped table-bordered table-hover display " id="assigned_store_table" style="width:100%" >
+					<thead id="thead1" style="width:100%;height: 40px;" class="editableTableTh">
+						<tr>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh"  align="center">
+								Store
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 230px;" class="editableTableTh" align="center">
+								Address
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 130px;" class="editableTableTh" align="center">
+								City
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;min-width: 60px;" class="editableTableTh" align="center">
+								State
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 80px;" class="editableTableTh" align="center">
+								Zip Code
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+								Territory
+							</th>
+							<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+								Playstation Rep
+							</th>
+						</tr>
+					</thead>
+					<tbody id="tableBody">
+						
+					</tbody>
+				</table>	
+			</div>
+		</div>
+		
+	</div>
+	
+</div>
+
+									

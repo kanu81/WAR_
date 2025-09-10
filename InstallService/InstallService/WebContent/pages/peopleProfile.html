@@ -1,0 +1,284 @@
+<div style="width:100%;border: 0px;" class="container">
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 75%;padding-left: 0px;" align="left" >
+			<div style="width:100%">
+				<label class="headings" id="createProjectHeading">Profile</label>
+			</div>
+		</div>
+		<div class="col-sm-6" style="width: 15%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="33px">
+					<td align="right" style= "padding-right: 9px;">
+						<input type="button" value="Edit Profile" class="btn" onclick="editPeople(0)" style="height: 32px;padding-bottom: 10px;padding-top:3px;">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+		
+
+<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 13%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="left"   width="50px" id="createProjectSubHeading">
+						<label style="color: blue;">Basic Information:</label>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 41%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="left"   width="50px" id="createProjectSubHeading">
+						<label style="color: blue;">Territory Information:</label>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width:31%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	
+	
+		
+	
+</div>
+
+<div class="row" style="width:100%;">
+	<div class="col-sm-6" style="width: 165px;margin: 2px;" align="left">
+		<label >First Name : </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="firstname"></label>
+	</div> 
+	<div class="col-sm-6" style="width: 216px;margin: 2px; " align="left">
+		<label >Assigned Territory: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 216px;margin: 2px; " align="left">
+		<label id="assignedterr"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >Last Name : </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="lastname"></label>
+	</div> 
+	<div class="col-sm-6" style="width: 216px;margin: 2px; " align="left">
+		<label ># Stores in territory: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 216px;margin: 2px; " align="left">
+		<label id="nofostores"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >Employee #: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="employee"></label>
+	</div> 
+	<div class="col-sm-6" style="width: 216px;margin: 2px; " align="left">
+		<label >States/Prov. covered: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 216px;margin: 2px; " align="left">
+		<label id="stateterr"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >Title: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="title"></label>
+	</div> 
+	<div class="col-sm-6" style="width: 216px;margin: 2px; " align="left">
+		<label >Country: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 216px;margin: 2px; " align="left">
+		<label id="country"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >Email: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="email"></label>
+	</div> 
+	<div class="col-sm-6" style="width: 216px;margin: 2px; " align="left">
+		<label >Assigned on: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 216px;margin: 2px; " align="left">
+		<label id="assignedon"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >Status: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="status"></label>
+	</div> 
+	<div class="col-sm-6" style="width: 216px;margin: 2px; " align="left">
+		<label >Assigned By: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 216px;margin: 2px; " align="left">
+		<label id="createdby"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<!-- <label >Status Type: </label> -->
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="status"></label>
+	</div> 
+	<div class="col-sm-6" style="width: 216px;margin: 2px; " align="left">
+		<label >District Manager: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 216px;margin: 2px; " align="left">
+		<label id="distmngr"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label > </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label ></label>
+	</div> 
+	<div class="col-sm-6" style="width: 216px;margin: 2px; " align="left">
+		<label >National Field Mgr: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 216px;margin: 2px; " align="left">
+		<label id="nationalmngr"></label>
+	</div> 
+</div>
+
+
+<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 17%;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="left"   width="50px" id="createProjectSubHeading">
+						<label style="color: blue;">Other Information:</label>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 83%;" align="center">
+			<table style="width:100%">
+				<tr height="46px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+</div>
+
+<div class="row" style="width:100%;">
+	<div class="col-sm-6" style="width: 165px;margin: 2px;" align="left">
+		<label >PSN ID: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="psnid"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >T Shirt Size: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="shirtsize"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >Contact Phone: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="phone"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >Shipping Address: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="adress"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 167px;margin: 2px; " align="left">
+		<label >Shipping Address2: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="adress2"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >City: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="city"></label>
+	</div> 
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label id="stateProfile" >State/Prov: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="stateprov"></label>
+	</div> 	
+</div>
+
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label id="zipProfile" >Zip Code: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="zipcode"></label>
+	</div> 	
+</div>
+<div class="row" style="width:100%; ">
+	<div class="col-sm-6" style="width: 165px;margin: 2px; " align="left">
+		<label >Country: </label>
+	</div> 
+	<div class="col-sm-6"  style="width: 397px;margin: 2px; " align="left">
+		<label id="pcountry"></label>
+	</div> 	
+</div>

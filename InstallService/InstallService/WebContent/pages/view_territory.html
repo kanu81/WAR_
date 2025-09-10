@@ -1,0 +1,77 @@
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	<div style="width:100%;border: 0px;padding:0px" class="container">
+		<div style="width:99%;padding:0px;height:40px" class="row">
+			<div class="col-sm-6" style="width: 100%;padding-left:14px" align="left">
+				<div>
+					<div class="headings" style="font-weight: bold;font-size: 20px;">View Territory : Code - <label id="code"></label></div>
+				</div>
+			</div>
+		</div>
+		<div style="width:99%;padding:0px;height:40px" class="row" align="left">
+			<div class="col-sm-6" style="width: 50%;margin-left:50px" align="left">
+				<div>
+					<div class="headings4" style="font-weight: bold;">Name : <label id="name" class="headings4" ></label></div>
+				</div>
+			</div>
+			<div class="col-sm-6" style="width: 40%;padding:0px" align="left">
+				<div>
+					<div class="headings4" style="font-weight: bold;">District :<label id="district" class="headings4"></label></div>
+				</div>
+			</div>
+		</div>
+		<div style="border-bottom: 1px solid #CCCCCC;width: 99%;margin-bottom: 3px;"></div>
+				<!--Search for Stores  -->
+
+			<div class="row" style="width:99%;padding:0px;border:0px;margin:0px;" >
+				<div class="col-sm-6" style="width: 100%;padding:0px" align="center">
+					<table style="width: 100%;padding:0px">
+						<tr>
+							<td width="50%" align="left">
+								<div class="headings1">Stores List</div>
+							</td>
+							<td width="50%" align="right">
+								<div class=" exportStores" style="width: 143px;" onclick="downloadTerritoryStores();"></div>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<div class="row" style="width:99%;padding:0px;border:0px;margin:0px" >
+					<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;">
+						<table class="table table-striped table-bordered table-hover display " id="table_id" style="width:100%" >
+							<thead id="thead" style="width:100%;height: 40px;" class="editableTableTh">
+								<tr>
+									<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 130px;"  align="center">
+										Store
+									</th>
+									<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 230px;"  align="center">
+										Address
+									</th>
+									<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 130px;"  align="center">
+										City
+									</th>
+									<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 60px;"  align="center">
+										State
+									</th>
+									<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 80px;"  align="center">
+										Zip Code
+									</th>
+									<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 60px;"  align="center">
+										Phone
+									</th>
+									<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;min-width: 140px;"  align="center">
+										PS Representative
+									</th>
+								</tr>
+							</thead>
+							<tbody id="tableBody">
+								
+							</tbody>
+						</table>	
+					</div>
+				</div>
+			</div>
+			
+</div>
+
+									

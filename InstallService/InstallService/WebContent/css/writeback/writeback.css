@@ -1,0 +1,418 @@
+@CHARSET "ISO-8859-1";
+    
+@font-face {
+  font-family: "HelveticaNeueThCn";
+  src: url('../../fonts/HelveticaNeueLTCom-ThCn.ttf') format('truetype'), url('../../fonts/HelveticaNeueLTCom-ThCn.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueLtCn";
+  src: url('../../fonts/HelveticaNeueLTCom-LtCn.ttf') format('truetype'), url('../../fonts/HelveticaNeueLTCom-LtCn.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueLtCnO";
+  src: url('../../fonts/HelveticaNeueLTCom-LtCnO.ttf') format('truetype'), url('../../fonts/HelveticaNeueLTCom-LtCnO.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueMdCn";
+  src: url('../../fonts/HelveticaNeueLTCom-MdCn.ttf') format('truetype'), url('../../fonts/HelveticaNeueLTCom-MdCn.woff') format('woff');
+}
+
+@font-face {
+  font-family: "HelveticaNeueBdCn";
+  src: url('../../fonts/HelveticaNeueLTCom-BdCn.ttf') format('truetype'), url('../../fonts/HelveticaNeueLTCom-BdCn.woff') format('woff');
+}
+
+.writeBackButtonsTable{
+	width:100%;
+	/* border-top: 1px solid #b1b1b1;
+	border-left: 1px solid #b1b1b1;
+	border-right: 1px solid #b1b1b1; */
+}
+
+.tabTitleDivChild1{
+	width:49%;
+	float: left;
+	color: #1387f4;
+	padding-top: 7px;
+	padding-left: 5px; 
+	font-size: 17px;
+	moz-osx-font-smoothing:grayscale;
+    webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.tabTitleDivChild2{
+	width:50%;
+	float: right;
+}
+
+.writebackFieldLabel {
+	width: 40%;
+	text-align: left;
+	color: #000000;
+    font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    text-decoration: none;
+    padding-right: 10px;
+    padding-left: 35px;
+    v-align:middle;
+    background: url('../../images/home/icon_list.png') left no-repeat;moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.writebackNonEditableFieldLabel {
+	width: 40%;
+	text-align: left;
+	color: #000000;
+     font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    text-decoration: none;
+    padding-right: 5px;
+    padding-left: 35px;
+    v-align:middle;
+    background: url('../../images/home/icon_list.png') left no-repeat;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.writebackFieldLabelDropDown {
+	width: 40%;
+	text-align: left;
+	color: #000000;
+    font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    text-decoration: none;
+    padding-right: 10px;
+    padding-left: 35px;
+    v-align:middle;
+    background: url('../../images/home/dropdown.jpg') left no-repeat;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.writebackNonEditableFieldLabelDropDown {
+	width: 40%;
+	text-align: left;
+	color: #000000;
+     font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    text-decoration: none;
+    padding-right: 5px;
+    padding-left: 35px;
+    v-align:middle;
+    background: url('../../images/home/dropdown.jpg') left no-repeat;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.writebackFieldLabelDate {
+	width: 40%;
+	text-align: left;
+	color: #000000;
+    font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    text-decoration: none;
+    padding-right: 10px;
+    padding-left: 35px;
+    v-align:middle;
+    background: url('../../images/home/icon_calender.png') left no-repeat;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.writebackNonEditableFieldLabelDate {
+	width: 40%;
+	text-align: left;
+	color: #000000;
+     font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    text-decoration: none;
+    padding-right: 5px;
+    padding-left: 35px;
+    v-align:middle;
+    background: url('../../images/home/icon_calender.png') left no-repeat;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.writebackFieldLabelTime {
+	width: 40%;
+	text-align: left;
+	color: #000000;
+    font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    text-decoration: none;
+    padding-right: 10px;
+    padding-left: 35px;
+    v-align:middle;
+    background: url('../../images/home/wb_time.jpg') left no-repeat;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.writebackNonEditableFieldLabelTime {
+	width: 40%;
+	text-align: left;
+	color: #000000;
+     font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    text-decoration: none;
+    padding-right: 5px;
+    padding-left: 35px;
+    v-align:middle;
+    background: url('../../images/home/wb_time.jpg') left no-repeat;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.writebackField {
+	width: 59%;
+	text-align: left;
+	font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+	moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+
+.WBControlsTable{
+	width: 100%; 
+	padding-left: 10px; 
+	cursor:pointer;
+	border-collapse: separate;
+	border-top: solid 1px #e5e5e5;
+	padding-top: 5px;
+}
+
+/* input:focus {
+    background-color: yellow;
+} */
+.WBTabDiv{
+	float: left; width: 100%;background-color: #fff;
+	margin-bottom: 0px;
+	/* border-top: 1px solid #b1b1b1;
+	border-left: 1px solid #b1b1b1;
+	border-right: 1px solid #b1b1b1; */
+	
+}
+.writebackField input[type="text"]:focus{
+	width:90%;
+	border-radius: 5px;
+	padding-left: 5px;
+	text-align: left;
+	background-color: #dbeaff; 
+	height: 30px;
+	border: 1px solid #0066f5;
+	font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+	moz-osx-font-smoothing:grayscale;
+   	webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.WBInputNonEditable{
+	border: 1px solid #b9b9b9;
+	background-color: #f3f3f3;
+	color: #b9b9b9;
+}
+.writebackField input[type="text"]{
+	width:90%;
+	border-radius: 5px;
+	padding-left: 5px;
+	text-align: left;
+	/* background-color: #ffffff;  */
+	height: 30px;
+	border: 1px solid #6a6a6a;
+	font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+	moz-osx-font-smoothing:grayscale;
+}
+.writebackFieldNonEditable {
+	width: 59%;
+	text-align: left;
+	border: 1px solid #b9b9b9;
+	font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+	moz-osx-font-smoothing:grayscale;
+   	webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+	color: #b9b9b9;
+	background-color: #f3f3f3;
+}
+
+
+
+.dynamicWritebackFieldLabel {
+	width: 70%;
+	text-align: left;
+	color: #000000;
+    font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+    font-size: 14px;
+    line-height: 26px;
+    text-decoration: none;
+    padding-right: 5px;
+}
+.dynamicWritebackNonEditableFieldLabel {
+	width: 70%;
+	text-align: left;
+	color: #000000;
+    font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+    moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+    font-size: 14px;
+    line-height: 26px;
+    text-decoration: none;
+    padding-right: 5px;
+}
+.dynamicWritebackField {
+	width: 29%;
+	text-align: left;
+	font-family: "Helvetica_Neue","HelveticaNeueW01-47LtCn 692686",Helvetica, sans-serif;
+	moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.DynamicWBTable{
+	font-family: Helvetica_Neue; font-size: 13px; width: 100%; text-align:left; margin-top:5px;margin-bottom:5px;
+	moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+}
+.wbDatePicker{
+	width:90%;
+	height: 30px;
+	border-radius: 5px;
+	border:#a9adb0 solid 1px; 
+	padding-left: 5px;
+	background: url('../../images/home/date_pik.png') right top no-repeat;
+	moz-osx-font-smoothing:grayscale;
+   webkit-font-smoothing:antialiased;webkit-text-size-adjust:none;
+	cursor:pointer;
+}
+.dynamicWBReport{
+	float: left;
+	width: 100%;
+	background-color:#FFFFFF;
+	margin-bottom: 5px;
+	margin-top: 15px;
+}
+.dynamicWBTabs{
+	float: left; 
+	width: 100%;
+	background-color: #FFFFFF;
+	margin-bottom: 5px;
+}
+.dynamicWBTabTitle{
+	height: 40px;
+	width: 100%;
+	color: #FFFFFF; 
+	background-color: #0d73ff;
+	text-align: left;
+	font-weight:bold;
+	font-size:16px;
+	v-align:middle;
+	padding-left: 10px;
+	padding-top:10px
+}
+.ajax-loader {
+	position: absolute;
+	left: 10%;
+    top: 10%;
+    margin-left: -35px;
+    margin-top: -35px;
+	/* 
+    margin-left: -35px; -1 * image width / 2
+    margin-top: -50px;  -1 * image height / 2
+    display: block;      */
+}
+input[type="range"] {
+	float: right;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+  width: 100px;
+  height: 20px;
+  margin: 0;
+  border: none;
+  border: 10px solid rgba(0, 0, 0, 0.3);
+  padding: 1px 2px;
+  /* border-radius: 14px; */
+  background: #ffffff;
+  /* box-shadow: inset 0 1px 0 0 #0d0e0f, inset 0 -1px 0 0 #3a3d42;
+  -webkit-box-shadow: inset 0 1px 0 0 #0d0e0f, inset 0 -1px 0 0 #3a3d42; */
+  outline: none; /* no focus outline */
+}
+input[type=range] {
+    /*removes default webkit styles*/
+    -webkit-appearance: none;
+    
+    /*fix for FF unable to apply focus style bug */
+    border: 1px solid white;
+    
+    /*required for proper track sizing in FF*/
+    width: 300px;
+}
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 5px;
+    background: #ddd;
+    border: none;
+    border-radius: 3px;
+}
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    border: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    /* background: goldenrod; */
+   background: #8a9099;
+    margin-top: -4px;
+}
+input[type=range]:focus {
+    outline: none;
+}
+input[type=range]:focus::-webkit-slider-runnable-track {
+    background: #ccc;
+}
+input[type=range]::-moz-range-track {
+    width: 100%;
+    height: 5px;
+    background: #ddd;
+    border: none;
+    border-radius: 3px;
+}
+input[type=range]::-moz-range-thumb {
+    border: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    /* background: goldenrod; */
+    background: #8a9099;
+}
+
+/*hide the outline behind the border*/
+input[type=range]:-moz-focusring{
+    outline: 1px solid white;
+    outline-offset: -1px;
+}
+input[type=range]::-ms-track {
+    width: 100%;
+    height: 16px;
+    background: #ddd;
+    border: none;
+    border-radius: 10px;
+    /*remove default tick marks*/
+    color: transparent;
+}
+input[type=range]::-ms-fill-lower {
+    outline: none;
+    /* background: #777; */
+    border-radius: 10px 0 0 10px;
+}
+input[type=range]::-ms-thumb {
+    border: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    /* background: goldenrod; */
+    background: #8a9099;
+}
+input[type=range]:focus::-ms-track {
+    background: #ccc;
+}
+input[type=range]:focus::-ms-fill-lower {
+    background: #888;
+}

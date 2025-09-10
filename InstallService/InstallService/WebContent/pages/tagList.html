@@ -1,0 +1,102 @@
+<div style="width:100%;border: 0px;" class="container">
+	<div style="width:100%;padding:0px" class="row">
+			<div class="col-sm-6" style="width: 20%;padding:0px" align="left">
+				<div>
+					<label class="headings">Tag List</label>
+				</div>
+			</div>
+			
+			<div class="col-sm-6" style="width: 80%;padding:0px" align="right">
+				<div style="width:100%;border: 0px;padding:0px" class="container" align="right">
+					<div style="width:100%;padding:0px" class="row" align="right">
+						<table style="width:100%">
+							<tr>
+								<td  width="50%" align="right">
+								
+								</td>
+								<td  width="50%" align="right">
+								<div class="createPeople" onclick="saveTag()"> </div>
+								</td>
+								<td width="50%">
+											<form>									
+												<input type="button"  id="tagType" value="Upload" class="btn" onclick="uploadTags()" style="height: 43px; width: 160px;margin: 2px;padding-bottom: 10px;padding-top:3px;">
+											</form>
+										</td>
+							</tr>
+						</table>
+					</div>	
+					
+				</div>
+			</div>
+			
+				
+			</div>
+			
+		
+			
+			<div class="row" style="width:100%;margin-top: 10px;" >
+				<div  style="width: 103% ;overflow:hidden;margin-bottom:50px;">
+					<table class="table table-striped table-bordered table-hover display " id="tag_table" style="width:100%" >
+							<thead id="thead" style="width:100%;height: 40px;" class="editableTableTh">
+							<tr>
+							<th scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;width: 1px;" align="center" >
+									Actions
+								</th>
+								<th scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;width: 80px" align="center" onclick="adjustHeaderRow();" >
+									Tag Value
+								</th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;width: 5px;display:true;"  align="center" id="isPhotoTagVisible">
+                                    Show Tag
+                                </th>
+								<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;width: 5px;"  align="center">
+									Creation Date
+								</th>
+								
+							</tr>
+							</thead>
+							<tbody id="tableBody" class="tableBody">
+							</tbody>
+						</table>	
+					</div>
+			</div>
+					
+			
+			<div id="dialog" title="Add Tag" style="display: none;">
+			<hr>
+				<table style="width:100%;margin-top:20px">
+				<tr ><td width="40%" style="color:#000000;font-family: helvetica;font-weight: bold;padding-bottom: 15px;"><label class="mandatory" style="padding-right:5px;">*</label>Tag Value :</td>
+				<td width="60%"> <input type="text" class="textBox" id="tagName" style="text-transform: uppercase;width: 350px"></td></tr>
+				<tr>
+				    <td>
+				        &nbsp;
+				    </td>
+				</tr>
+					<tr  valign="top" style="padding-top: 10px;">
+						<td width="38%" style="color:#000000;font-family: helvetica;font-weight: bold;">
+							Creation Date :
+						</td>
+						<td width="62%">
+							<input type="text" class="wbDatePicker" readonly id="creationDate" style="width: 100%;background-color: white;">
+						</td>
+						
+					</tr>
+					                                    <tr>
+                    <td>
+                        &nbsp;
+                    </td>
+                </tr>    
+                
+                <tr id="isVisibleTagId"  valign="top" style="padding-top: 10px;display:true;">
+                        <td width="38%" style="color:#000000;font-family: helvetica;font-weight: bold;">
+                            Show Tag :
+                        </td>
+                        <td width="62%">
+                            <input type="checkbox"  id="isVisibleTag" style="width: 5%;background-color: white;">
+                        </td>
+                        
+                    </tr>
+					
+				</table>
+			</div>
+		
+</div>

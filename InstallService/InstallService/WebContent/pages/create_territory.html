@@ -1,0 +1,169 @@
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	<div style="width:101%;display:none" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width:100%;border-bottom:1px solid #CCCCCC" ></div>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" id="createProjectSubHeading">
+						New Territory Info:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 65%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 15%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td align="right">
+						<input type="button" value="Back" class="btn" onclick="terrirtoryListLoad()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+					<td align="right" width="50%">
+						<input type="button" value="Save" class="btn" onclick="saveTerritory()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%" class="row">
+		<div class="col-sm-6" style="width: 100%;" align="right">
+			<div style="width:100%">
+				<label class="mandatory">(*) Fields Required</label>
+			</div>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						<label class="mandatory">*</label> TID :
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="tid" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						<label class="mandatory">*</label> Territory Name:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<input type="text" class="textBox" id="territoryName" style="width:400px">
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading" width="100%">
+						District:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 10%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select id="districts" style="width:400px"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;display:none" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						 Region:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select id="regions"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						 Country:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select id="tCountry" style="width:400px"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td class="subHeading">
+						Merchandiser:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 80%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="50px">
+					<td width="100%">
+						<select id="merchandiser" style="width:400px"></select>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;height: 100px" class="row">
+		<input type="text" class="textBox" id="territoryId" style="display: none">
+	</div>
+</div>

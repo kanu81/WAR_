@@ -1,0 +1,41 @@
+<configuration scan="true" scanPeriod="10 seconds" debug="true">
+
+        <property name="log.base.location" value="/mnt/ext-dir/logs"></property>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <Pattern>
+                %d{yyyy-MM-dd'T'HH:mm:ss.SSSZZ}: %-5p [%t] [%c] %m%n
+            </Pattern>
+        </layout>
+    </appender>
+
+    <!-- A standard RollingFileAppender, the log file is based on 'logFileName' at runtime  -->
+    <appender name="TENANT-FILE" class="ch.qos.logback.classic.sift.SiftingAppender">
+        <discriminator>
+            <key>tenantName</key>
+            <defaultValue>KGICS</defaultValue>
+        </discriminator>
+        <sift>
+            <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+                <file>${log.base.location}/InstallService/InstallService.log</file>
+
+                <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                    <!-- daily roll-over -->
+                    <fileNamePattern>${log.base.location}/InstallService/InstallService.%d{yyyy-MM-dd}.log</fileNamePattern>
+                    <maxHistory>7</maxHistory>
+                </rollingPolicy>
+                <append>true</append>
+                <encoder>
+                    <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSZZ}: %-5p [%t] [%c] %m%n</pattern>
+                </encoder>
+            </appender>
+        </sift>
+    </appender>
+
+    <root level="info">
+       <!--  <appender-ref ref="CONSOLE" /> -->
+        <appender-ref ref="TENANT-FILE" />
+    </root>
+
+</configuration>

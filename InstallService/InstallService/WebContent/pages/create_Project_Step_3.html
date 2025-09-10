@@ -1,0 +1,319 @@
+<div style="width:100%;border: 0px;padding:0px" class="container">
+	<div style="width:100%;display:none" class="row">
+		<div class="col-sm-6" style="width: 75%;padding-left: 20px;" align="left">
+			<div style="width:100%">
+				<label class="headings" id="createProjectHeading">Create New Project</label>
+			</div>
+		</div>
+		<div class="col-sm-6" style="width: 25%;" align="right">
+			<div style="width:100%" class="cursor">
+				<img alt="Copy From Projects" src="../images/home/copyfrom_project_new.jpg" height="42px" width="227px;" id="copyBtn" style="border:  1px solid #CCCCCC">
+			 </div>
+		</div>
+	</div>
+	<div style="width:101%;display:none" class="row">
+		<div class="col-sm-6" style="width: 75%;" align="right" id="mainLable">
+			<div style="width:100%;border-bottom:1px solid #CCCCCC" ></div>
+		</div>
+	</div>
+	<div style="width:100%;" class="row" >
+		<div class="col-sm-6" style="width: 33%;" align="left">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="blueText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="blueText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">BASIC INFO</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="blueCircle" style="width:100%;">1</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 33%;" align="center">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="blueText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="blueText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">STORES</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="blueCircle" style="width:100%;">2</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 34%;" align="center">
+			<table>
+				<tr valign="middle">
+					<td>
+						<div class="greenText">STEP</div>
+					</td>
+					<td rowspan="2" style="padding-left:15px;">
+						<label class="greenText" style="border-bottom: 4px dotted #CCCCCC;text-decoration: none;">SURVEYS</label>
+					</td>
+				</tr>
+				<tr>
+					<td align="center">
+						<div class="greenCircle" style="width:100%;">3</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div style="width:100%;padding:0px;" class="row">
+		<div class="col-sm-6" style="width: 12%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td class="subHeading">
+						Attach Survey:
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 68%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td width="100%">
+						<div style="width:100%;color:grey;height:1px;"><hr style="color:grey"></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class="col-sm-6" style="width: 20%;padding:0px;" align="center">
+			<table style="width:100%">
+				<tr height="40px">
+					<td align="right">
+						<input type="button" value="Back" class="btn" onclick="assignStores()" style="height: 32px;padding-bottom: 10px;padding-top:3px;">
+					</td>
+					<td align="right" >
+						<input type="button" value="View Project" class="btn" onclick="publishProject()" style="height: 32px;padding-bottom: 10px;padding-top:3px;"> 
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div class="row" style="width:99%;padding:0px;border:0px;margin-left:0%;" align="center">
+	<div id="dataSourceTabs">
+		<ul id="defaultUl" style="border-bottom: 1px solid #CCCCCC;width:100%;padding-left:0px">
+			<li id="designerTabId" class="defaultLi"><a href="#designerTab">Search Surveys</a></li>
+			<li id="developerTabId" class="defaultLi"> <a href="#developerTab">Assigned Surveys</a></li>
+		</ul>
+		<div id="designerTab" style="width:100%;border: 0px;padding-left:0px;padding-right:0px;" class="tabClear">
+			<div style="width:100%;border: 0px;padding:0px" class="container">
+					<!--Search for Stores  -->
+			<div class="row" style="width:100%;padding:0px;border:0px;" align="center">
+					<div style="width:100%;border: 0px;">
+						 <div style="width:100%;border: 0px;" align="left">
+						 	<div class="header" onclick=" $('.content').slideToggle();">
+								<img style="padding-bottom: -8px;" src="../images/home/search_icon.png"><span>Search for Survey</span>
+							</div>
+		    			</div> 
+		    			<div class="searchDiv " style="width:100%;padding:15px;">
+							<div class="container content" style="width:100%;border: 0px;padding:0px">
+								<div style="width:100%;padding:0px;" class="row">
+									<div class="col-sm-6" style="width: 100%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="10px">
+												<td>
+													&nbsp;
+												</td>
+											</tr>
+											<tr height="40px">
+												<td class="subHeading" width="14%">
+													Survey Name:
+												</td>
+												<td class="subHeading" width="75%">
+													<input type="text" style="width:97%" class="textBox" id="surveyName">
+												</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+								<div style="width:100%;padding:0px;" class="row">
+									<!-- <div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading" width="30%" >
+													Active Between:
+												</td>
+												<td class="subHeading" width="30%">
+													<input type="text" class="wbDatePicker" readonly id="startActive" style="width: 140px;background-color: white">
+												</td>
+												<td class="subHeading" width="5%" style="padding: 0px">
+													to
+												</td>
+												<td class="subHeading" width="30%">
+													<input type="text" class="wbDatePicker" readonly id="endActive" style="width: 140px;background-color: white">
+												</td>
+											</tr>
+										</table>
+									</div> -->
+									<div class="col-sm-6" style="width: 50%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading" width="30%" >
+													Created Between:
+												</td>
+												<td class="subHeading" width="30%">
+													<input type="text" class="wbDatePicker" readonly id="startCreation" style="width: 140px;background-color: white">
+												</td>
+												<td class="subHeading" width="5%" style="padding: 0px">
+													to
+												</td>
+												<td class="subHeading" width="30%">
+													<input type="text" class="wbDatePicker" readonly id="endCreation" style="width: 140px;background-color: white">
+												</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+								<div style="width:100%;padding:0px;height:40px" class="row">
+									<!-- <div class="col-sm-6" style="width: 60%;height:40px;margin: 2px;" align="left">
+										<table style="width:100%">
+											<tr height="40px">
+												<td width="27%" class="subHeading" style="padding-left:0px;">
+													<label>Status : </label>		
+												</td>
+												<td width="25%">
+													<input type="checkbox" id="draft" checked="checked" class="checkBox"> Draft
+												</td>
+												<td width="25%">
+													<input type="checkbox" id="published" checked="checked" class="checkBox"> Active
+												</td>
+												<td width="40%">
+													<input type="checkbox" id="closedBox" checked="checked" class="checkBox"> Closed
+												</td>
+											</tr>
+										</table>
+											
+									</div> -->
+									<div class="col-sm-6" style="width: 97%;padding:0px;" align="center">
+										<table style="width:100%">
+											<tr height="40px">
+												<td class="subHeading" align="right" width="80%">
+													<a onclick="onClearOnSurveyList()" >Clear</a>
+													<input type="button" value="Search" class="btn" onclick="loadSurveyList('')" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+												</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+								<div style="width:100%;padding:0px;height: 20px" class="row"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div style="width:100%;padding:0px;height: 20px" class="row"></div>
+				<!--Stores Side Heading  -->
+				<div style="width:100%;padding:0px;" class="row">
+					<div class="col-sm-6" style="width:100%;padding:0px;" align="center">
+						<table style="width:100%">
+							<tr height="40px">
+								<td class="headings" align="left" style="padding-left:15px;" width="80%">
+									
+								</td>
+								<td width="20%" align="right">
+									<input type="button" value="Add" class="btn" onclick="assignSurveysBtn()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+								</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<div class="row" style="width:100%" >
+						<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-left:10px;">
+							<table class="table table-striped table-bordered table-hover display " id="table_id" style="width:100%" >
+								<thead id="thead" style="width:100%;height: 40px;" class="editableTableTh">
+									<tr>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;width:20px" align="center">
+											<input id="selectAll" type="checkbox" onchange="handleSelectAll(this)">
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh"  align="center">
+											Survey
+										</th>
+										<!-- <th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Published On
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Available Until
+										</th> -->
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat;color: #FFFFFF;font-size: 14px;width:40px;" align="center">
+											Action
+										</th>
+									</tr>
+								</thead>
+								<tbody id="tableBody">
+									
+								</tbody>
+							</table>	
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="developerTab" style="width:100%;border: 0px;padding-left:0px;padding-right:0px;" class="tabClear">
+				<div style="width:100%;border: 0px;padding:0px" class="container">
+					<div class="row" style="width:100%;padding:0px;border:0px;" align="center"> </div>
+					<!--Stores Side Heading  -->
+					<div style="width:100%;padding:0px;" class="row">
+						<div class="col-sm-6" style="width:100%;padding:0px;" align="center">
+							<table style="width:100%">
+								<tr height="40px">
+									<td class="headings" align="left" style="padding-left:15px;" width="80%">
+										
+									</td>
+									<td width="20%" align="right">
+										<input type="button" value="Remove" class="btn" onclick="removeAssignSurveysBtn()" style="height: 30px;padding-bottom: 10px;padding-top:3px;">
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<div class="row" style="width:100%" >
+						<div  style="width: 100% ;overflow:hidden;margin-bottom:50px;padding-left:10px;">
+							<table class="table table-striped table-bordered table-hover display " id="assigned_store_table" style="width:100%" >
+								<thead id="thead1" style="width:100%;height: 40px;" class="editableTableTh">
+									<tr>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;width:5%;" align="center">
+											<input id="assignedSelectAll" type="checkbox" onchange="handleAssignSelectAll(this)">
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;width:95%"  align="center">
+											Survey
+										</th>
+										<!-- <th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Published On
+										</th>
+										<th  scope="col" style=" background-image: url('../images/home/table_head_bg.jpg');background-repeat: repeat; color: #FFFFFF;font-size: 14px;" class="editableTableTh" align="center">
+											Available Until
+										</th> -->
+									</tr>
+								</thead>
+								<tbody id="tableBody1">
+									
+								</tbody>
+							</table>	
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+									
+									
+<!-- HIDDEN / POP-UP DIV -->
+      <div id="pop-up">
+        <h3>Pop-up div Successfully Displayed</h3>
+        <p>
+          This div only appears when the trigger link is hovered over. Otherwise
+          it is hidden from view.
+        </p>
+      </div>

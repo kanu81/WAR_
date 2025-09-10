@@ -1,0 +1,44 @@
+package com.es.surfbi.enums;
+
+public enum WorkOrderTransactionType {
+	  ACTIVITY_STEP,
+	  COMPLETION,
+	  INCOMPLETION,
+	  ON_HOLD,
+	  CANCELLATION,
+	  PENDING_COMPLETION,
+	  COMMENT,
+	  MATERIAL_UPDATE,
+	  MATERIAL_RETURN,
+	  EMERGENCY_ACKNOWLEDGMENT,
+	  METER_VALIDATION,
+	  ABORT,
+	  REASSIGN,
+	  UNASSIGN,
+	  RESOURCE_CHARGE,
+	  FIRM,
+	  UNFIRM,
+	  SKIPSCHEDULE,
+	  ENABLESCHEDULE,
+	    EQUIPMENT_CHARGE,
+	    OPERATION_TRANSACTION,
+	    ISSUE, // Will need to be remove this
+	    MISCISSUE,
+	    DIRECTRECEIVE, // Will need to be remove this
+	    MISCRECEIVE,
+	    PORECEIVE,
+	    TRANSFER, // Will need to be remove this
+	    SUBINVTRANSFER,
+	    INTERORGTRANSFER,
+	    JOBISSUE,
+	    PROJECTISSUE,
+	    ADJUSTMENT,
+	    RISK,
+	    DELETION,
+	    AUTO_COMPLETE,
+	    RESERVE,
+	    COASSIGN,
+	    CANCELRESERVATION,
+	    PORETURN,
+	    CASL;
+}

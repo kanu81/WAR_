@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  installservice:
+    build: .
+    container_name: installservice-app
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
